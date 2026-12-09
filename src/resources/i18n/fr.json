@@ -891,15 +891,33 @@
 			"elderly": "Âgé"
 		},
 		"lab": {
-			"undefined": { "txt": "Indéfini" },
-			"blood": { "txt": "Sang" },
-			"cfs": { "txt": "CFS" },
-			"film": { "txt": "FILM" },
-			"sputum": { "txt": "Sputum" },
-			"stool": { "txt": "Excréments" },
-			"swabs": { "txt": "Écouvillons" },
-			"tissues": { "txt": "Tissus" },
-			"urine": { "txt": "Urine" }
+			"undefined": {
+				"txt": "Indéfini"
+			},
+			"blood": {
+				"txt": "Sang"
+			},
+			"cfs": {
+				"txt": "CFS"
+			},
+			"film": {
+				"txt": "FILM"
+			},
+			"sputum": {
+				"txt": "Sputum"
+			},
+			"stool": {
+				"txt": "Excréments"
+			},
+			"swabs": {
+				"txt": "Écouvillons"
+			},
+			"tissues": {
+				"txt": "Tissus"
+			},
+			"urine": {
+				"txt": "Urine"
+			}
 		},
 		"common": {
 			"thecodeisalreadyinuse": {
@@ -1289,8 +1307,8 @@
 	},
 	"maternity": {
 		"title": "Maternité",
-		"pregnancy_care": "Soins prénataux",
+		"pregnancy_care": "Soins prénatals",
 		"hiv_followup": "Suivi VIH",
-		"family_planning": "Planification familiale"
+		"family_planning": "Planning familiale"
 	}
 }
