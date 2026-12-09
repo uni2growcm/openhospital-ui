@@ -1308,7 +1308,11 @@
 		"title": "ክፍሊ ሕርሲ",
 		"pregnancy_care": "ክንክን ጥንሲ",
 		"hiv_followup": "ክትትል ኤች.ኣይ.ቪ",
-		"family_planning": "ውጥን ስድራቤት"
+		"family_planning": "ውጥን ስድራቤት",
+		"subtitle": "ቅድመ ሕርሲ ክትትል፣ ሕርስታትን ድሕረ ሕርሲ ክንክንን",
+		"export_excel": "ናብ ኤክሴል ኣውጽእ",
+		"reports": "ጸብጻባት",
+		"new_pregnancy": "ሓዲሽ ጥንሲ"
 	},
 	"articleFamily": {
 		"id": "መፍለዪ ናይ ኣቕሓ ስድራቤት",

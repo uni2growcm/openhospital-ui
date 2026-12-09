@@ -178,7 +178,11 @@
 		"title": "Porodnice",
 		"pregnancy_care": "Péče v těhotenství",
 		"hiv_followup": "Sledování HIV",
-		"family_planning": "Plánované rodičovství"
+		"family_planning": "Plánované rodičovství",
+		"subtitle": "Prenatální sledování, porody a poporodní péče",
+		"export_excel": "Exportovat do Excelu",
+		"reports": "Zprávy",
+		"new_pregnancy": "Nové těhotenství"
 	},
 	"errors": {
 		"articlefamily": {

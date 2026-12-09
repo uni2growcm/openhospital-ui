@@ -956,7 +956,11 @@
 		"title": "Materniteti",
 		"pregnancy_care": "Kujdesi për shtatzëninë",
 		"hiv_followup": "Ndjekja e HIV",
-		"family_planning": "Planifikimi familjar"
+		"family_planning": "Planifikimi familjar",
+		"subtitle": "Ndjekja paralindore, lindjet dhe kujdesi paslindor",
+		"export_excel": "Eksporto në Excel",
+		"reports": "Raporte",
+		"new_pregnancy": "Shtatzëni e re"
 	},
 	"country": {
 		"id": "Country ID",

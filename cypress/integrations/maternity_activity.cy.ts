@@ -39,4 +39,26 @@ describe('Maternity Activity specs', () => {
 				);
 			});
 	});
+
+	it('should navigate to pregnancies header page when clicking pregnancy care card', () => {
+		cy.authenticate('/maternity');
+		cy.dataCy('card-pregnancy-care').should('be.visible').click();
+		cy.url().should('include', '/maternity/pregnancies');
+		cy.dataCy('pregnancies-activity').should('be.visible');
+		cy.dataCy('pregnancies-title').should('contain.text', 'Maternity');
+		cy.dataCy('pregnancies-subtitle').should(
+			'contain.text',
+			'Antenatal follow-up, deliveries and postnatal care',
+		);
+		cy.dataCy('export-excel-button')
+			.should('be.visible')
+			.and('contain.text', 'Export Excel');
+		cy.dataCy('reports-button')
+			.should('be.visible')
+			.and('contain.text', 'Reports');
+		cy.dataCy('new-pregnancy-button')
+			.should('be.visible')
+			.and('contain.text', 'New pregnancy');
+		cy.dataCy('app-header').should('contain.text', 'Pregnancy care');
+	});
 });

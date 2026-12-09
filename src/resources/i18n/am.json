@@ -1308,7 +1308,11 @@
 		"title": "የወሊድ ክፍል",
 		"pregnancy_care": "የእርግዝና እንክብካቤ",
 		"hiv_followup": "የኤች.አይ.ቪ ክትትል",
-		"family_planning": "የቤተሰብ ምጣኔ"
+		"family_planning": "የቤተሰብ ምጣኔ",
+		"subtitle": "የቅድመ ወሊድ ክትትል፣ ወሊዶች እና የድህረ ወሊድ እንክብካቤ",
+		"export_excel": "ወደ ኤክሴል ላክ",
+		"reports": "ሪፖርቶች",
+		"new_pregnancy": "አዲስ እርግዝና"
 	},
 	"articleFamily": {
 		"id": "የዕቃ ቤተሰብ መለያ",

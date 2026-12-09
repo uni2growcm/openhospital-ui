@@ -556,7 +556,11 @@
 		"title": "Maternidade",
 		"pregnancy_care": "Cuidados na gravidez",
 		"hiv_followup": "Acompanhamento do HIV",
-		"family_planning": "Planejamento familiar"
+		"family_planning": "Planejamento familiar",
+		"subtitle": "Acompanhamento pré-natal, partos e cuidados pós-natais",
+		"export_excel": "Exportar Excel",
+		"reports": "Relatórios",
+		"new_pregnancy": "Nova gravidez"
 	},
 	"errors": {
 		"articlefamily": {

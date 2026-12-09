@@ -1,0 +1,108 @@
+@import "../../../../styles/variables";
+@import "../../../../../node_modules/susy/sass/susy";
+
+.pregnancies {
+  display: flex;
+  flex-direction: column;
+  margin: 0px;
+  min-height: calc(100vh - 120px);
+  @include susy-media($smartphone) {
+    height: 100%;
+  }
+
+  .pregnancies__background {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    background-color: $c-color-secondary;
+    padding: 24px 0px;
+  }
+
+  .pregnancies__content {
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+    align-items: center;
+    padding: 16px 48px;
+    width: 100%;
+    @include susy-media($smartphone) {
+      padding: 8px 16px;
+    }
+  }
+
+  .pregnancies__container {
+    display: flex;
+    flex-direction: column;
+    max-width: 1280px;
+    width: 100%;
+  }
+
+  .pregnancies__header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 16px;
+    width: 100%;
+  }
+
+  .pregnancies__header__info {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+  }
+
+  .pregnancies__header__title {
+    margin: 0;
+    font-size: 28px;
+    font-weight: 700;
+    line-height: 1.2;
+    color: $c-black;
+  }
+
+  .pregnancies__header__subtitle {
+    margin: 0;
+    font-size: 13px;
+    color: $c-grey-light;
+  }
+
+  .pregnancies__header__actions {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 10px;
+  }
+
+  .pregnancies__action-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    text-transform: none;
+    font-weight: 600;
+    font-size: 13px;
+    border-radius: 6px;
+    padding: 8px 16px !important;
+    line-height: 1.4;
+
+    &--secondary {
+      background-color: $c-white;
+      color: $c-black;
+      border-color: #d9d9d9;
+
+      &:hover {
+        background-color: #f5f5f5;
+        border-color: #bfbfbf;
+      }
+    }
+
+    &--primary {
+      background-color: $c-color-primary;
+      color: $c-white;
+
+      &:hover {
+        background-color: darken($c-color-primary, 8%);
+      }
+    }
+  }
+}

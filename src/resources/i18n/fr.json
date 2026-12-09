@@ -1401,7 +1401,11 @@
 		"title": "Maternité",
 		"pregnancy_care": "Soins prénatals",
 		"hiv_followup": "Suivi VIH",
-		"family_planning": "Planning familiale"
+		"family_planning": "Planning familiale",
+		"subtitle": "Suivi prénatal, accouchements et soins postnatals",
+		"export_excel": "Exporter Excel",
+		"reports": "Rapports",
+		"new_pregnancy": "Nouvelle grossesse"
 	},
 	"reductionPlan": {
 		"addReductionPlan": "Ajouter un plan de réduction",

@@ -178,7 +178,11 @@
 		"title": "产科",
 		"pregnancy_care": "孕期保健",
 		"hiv_followup": "艾滋病随访",
-		"family_planning": "计划生育"
+		"family_planning": "计划生育",
+		"subtitle": "产前随访、分娩和产后护理",
+		"export_excel": "导出 Excel",
+		"reports": "报告",
+		"new_pregnancy": "新建妊娠记录"
 	},
 	"errors": {
 		"articlefamily": {
