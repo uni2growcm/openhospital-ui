@@ -117,6 +117,7 @@ const TypologyForm: FC<ITypologyFormProps> = ({
 							errorText={getErrorText('code')}
 							onBlur={formik.handleBlur}
 							type="text"
+							maxLength={20}
 							disabled={isLoading || !creationMode}
 						/>
 					</div>
