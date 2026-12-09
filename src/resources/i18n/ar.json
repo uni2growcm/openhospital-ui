@@ -556,7 +556,11 @@
 		"title": "قسم الولادة",
 		"pregnancy_care": "رعاية الحمل",
 		"hiv_followup": "متابعة فيروس نقص المناعة البشرية",
-		"family_planning": "تنظيم الأسرة"
+		"family_planning": "تنظيم الأسرة",
+		"subtitle": "متابعة ما قبل الولادة والولادات ورعاية ما بعد الولادة",
+		"export_excel": "تصدير إلى إكسل",
+		"reports": "التقارير",
+		"new_pregnancy": "حمل جديد"
 	},
 	"errors": {
 		"articlefamily": {

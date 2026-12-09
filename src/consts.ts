@@ -19,6 +19,7 @@ export const PATHS = {
 	laboratory_new: '/laboratory/new',
 	laboratory_edit: '/laboratory/:id/edit',
 	maternity: '/maternity',
+	maternity_pregnancies: '/maternity/pregnancies',
 	dashboard: '/dashboard',
 	admin: '/admin',
 	admin_types_base: '/admin/types',

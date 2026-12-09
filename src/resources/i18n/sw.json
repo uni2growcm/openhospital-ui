@@ -556,7 +556,11 @@
 		"title": "Uzazi",
 		"pregnancy_care": "Huduma ya ujauzito",
 		"hiv_followup": "Ufuatiliaji wa VVU",
-		"family_planning": "Uzazi wa mpango"
+		"family_planning": "Uzazi wa mpango",
+		"subtitle": "Ufuatiliaji kabla ya kujifungua, kujifungua na huduma baada ya kujifungua",
+		"export_excel": "Hamisha Excel",
+		"reports": "Ripoti",
+		"new_pregnancy": "Ujauzito mpya"
 	},
 	"errors": {
 		"articlefamily": {

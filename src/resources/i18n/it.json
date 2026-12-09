@@ -1325,7 +1325,11 @@
 		"title": "Maternità",
 		"pregnancy_care": "Assistenza alla gravidanza",
 		"hiv_followup": "Follow-up HIV",
-		"family_planning": "Pianificazione familiare"
+		"family_planning": "Pianificazione familiare",
+		"subtitle": "Follow-up prenatale, parti e assistenza postnatale",
+		"export_excel": "Esporta Excel",
+		"reports": "Report",
+		"new_pregnancy": "Nuova gravidanza"
 	},
 	"country": {
 		"id": "ID Paese",

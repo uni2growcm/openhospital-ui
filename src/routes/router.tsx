@@ -97,6 +97,15 @@ export const useAppRouter = () => {
 									Component: module.MaternityActivity,
 								})),
 						},
+						{
+							path: 'maternity/pregnancies',
+							lazy: async () =>
+								import(
+									'../components/activities/maternityActivity/pregnanciesActivity/PregnanciesActivity'
+								).then((module) => ({
+									Component: module.PregnanciesActivity,
+								})),
+						},
 						...patientRoutes,
 						...remotes
 							.filter(

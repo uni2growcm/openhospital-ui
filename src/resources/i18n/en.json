@@ -1406,7 +1406,11 @@
 		"title": "Maternity",
 		"pregnancy_care": "Pregnancy care",
 		"hiv_followup": "HIV follow up",
-		"family_planning": "Family planning"
+		"family_planning": "Family planning",
+		"subtitle": "Antenatal follow-up, deliveries and postnatal care",
+		"export_excel": "Export Excel",
+		"reports": "Reports",
+		"new_pregnancy": "New pregnancy"
 	},
 	"reductionPlan": {
 		"addReductionPlan": "Add Reduction Plan",

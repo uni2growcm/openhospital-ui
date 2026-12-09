@@ -956,7 +956,11 @@
 		"title": "Entbindungsstation",
 		"pregnancy_care": "Schwangerschaftsvorsorge",
 		"hiv_followup": "HIV-Nachsorge",
-		"family_planning": "Familienplanung"
+		"family_planning": "Familienplanung",
+		"subtitle": "Schwangerschaftsvorsorge, Entbindungen und Nachsorge",
+		"export_excel": "Excel exportieren",
+		"reports": "Berichte",
+		"new_pregnancy": "Neue Schwangerschaft"
 	},
 	"country": {
 		"id": "Länder-ID",
