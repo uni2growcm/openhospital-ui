@@ -1,19 +1,27 @@
-import { Button as MaterialComponent } from '@mui/material';
+import { Button } from '@mui/material';
 import type { FunctionComponent } from 'react';
 import './styles.scss';
 import type { IProps } from './types';
 
-const LargeButton: FunctionComponent<IProps> = ({ children, handleClick }) => {
+const LargeButton: FunctionComponent<IProps> = ({
+	children,
+	handleClick,
+	onClick,
+	variant = 'contained',
+	className = '',
+	'data-cy': dataCy = 'large-button',
+	...props
+}) => {
 	return (
-		<div>
-			<MaterialComponent
-				className="largeButton"
-				variant="contained"
-				onClick={handleClick}
-			>
-				{children}
-			</MaterialComponent>
-		</div>
+		<Button
+			data-cy={dataCy}
+			className={`largeButton ${className}`}
+			variant={variant}
+			onClick={handleClick ?? onClick}
+			{...props}
+		>
+			{children}
+		</Button>
 	);
 };
 
