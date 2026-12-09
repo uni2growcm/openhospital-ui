@@ -560,7 +560,12 @@
 		"subtitle": "Acompanhamento pré-natal, partos e cuidados pós-natais",
 		"export_excel": "Exportar Excel",
 		"reports": "Relatórios",
-		"new_pregnancy": "Nova gravidez"
+		"new_pregnancy": "Nova gravidez",
+		"hiv_infants_subtitle": "Bebês expostos ao HIV",
+		"family_planning_subtitle": "Registro de planejamento familiar: métodos, consultas e acompanhamento",
+		"enrol_infant": "Inscrever bebê",
+		"register_report": "Relatório do registro",
+		"new_fp_record": "Novo registro de planejamento familiar"
 	},
 	"errors": {
 		"articlefamily": {

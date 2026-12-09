@@ -31,4 +31,9 @@ describe('Maternity Activity configuration and actions', () => {
 			expect(action.Icon).toBeDefined();
 		});
 	});
+
+	it('should navigate HIV follow up and family planning cards to their registers', () => {
+		expect(MATERNITY_ACTIONS[1].path).toBe('/maternity/hiv-infants');
+		expect(MATERNITY_ACTIONS[2].path).toBe('/maternity/family-planning');
+	});
 });

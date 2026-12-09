@@ -560,7 +560,12 @@
 		"subtitle": "Seguimiento prenatal, partos y cuidados posnatales",
 		"export_excel": "Exportar a Excel",
 		"reports": "Informes",
-		"new_pregnancy": "Nuevo embarazo"
+		"new_pregnancy": "Nuevo embarazo",
+		"hiv_infants_subtitle": "Lactantes expuestos al VIH",
+		"family_planning_subtitle": "Registro de planificación familiar: métodos, consultas y seguimiento",
+		"enrol_infant": "Inscribir lactante",
+		"register_report": "Informe del registro",
+		"new_fp_record": "Nuevo registro de planificación familiar"
 	},
 	"errors": {
 		"articlefamily": {

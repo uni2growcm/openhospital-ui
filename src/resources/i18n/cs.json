@@ -182,7 +182,12 @@
 		"subtitle": "Prenatální sledování, porody a poporodní péče",
 		"export_excel": "Exportovat do Excelu",
 		"reports": "Zprávy",
-		"new_pregnancy": "Nové těhotenství"
+		"new_pregnancy": "Nové těhotenství",
+		"hiv_infants_subtitle": "Kojenci vystavení HIV",
+		"family_planning_subtitle": "Registr plánovaného rodičovství: metody, návštěvy a následná péče",
+		"enrol_infant": "Zaregistrovat kojence",
+		"register_report": "Zpráva registru",
+		"new_fp_record": "Nový záznam plánovaného rodičovství"
 	},
 	"errors": {
 		"articlefamily": {
