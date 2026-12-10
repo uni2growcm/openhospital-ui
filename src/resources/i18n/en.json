@@ -1411,6 +1411,11 @@
 		"export_excel": "Export Excel",
 		"reports": "Reports",
 		"new_pregnancy": "New pregnancy",
+		"hiv_infants_subtitle": "HIV-exposed infants",
+		"family_planning_subtitle": "Family planning register: methods, visits and follow-up",
+		"enrol_infant": "Enrol infant",
+		"register_report": "Register report",
+		"new_fp_record": "New FP record",
 		"fp": {
 			"title": "Family planning",
 			"filters": "Family planning filters",

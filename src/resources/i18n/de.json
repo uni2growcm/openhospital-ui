@@ -960,7 +960,12 @@
 		"subtitle": "Schwangerschaftsvorsorge, Entbindungen und Nachsorge",
 		"export_excel": "Excel exportieren",
 		"reports": "Berichte",
-		"new_pregnancy": "Neue Schwangerschaft"
+		"new_pregnancy": "Neue Schwangerschaft",
+		"hiv_infants_subtitle": "HIV-exponierte Säuglinge",
+		"family_planning_subtitle": "Familienplanungsregister: Methoden, Besuche und Nachsorge",
+		"enrol_infant": "Säugling aufnehmen",
+		"register_report": "Registerbericht",
+		"new_fp_record": "Neuer Eintrag zur Familienplanung"
 	},
 	"country": {
 		"id": "Länder-ID",

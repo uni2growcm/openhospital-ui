@@ -1312,7 +1312,12 @@
 		"subtitle": "የቅድመ ወሊድ ክትትል፣ ወሊዶች እና የድህረ ወሊድ እንክብካቤ",
 		"export_excel": "ወደ ኤክሴል ላክ",
 		"reports": "ሪፖርቶች",
-		"new_pregnancy": "አዲስ እርግዝና"
+		"new_pregnancy": "አዲስ እርግዝና",
+		"hiv_infants_subtitle": "ለኤች.አይ.ቪ የተጋለጡ ሕፃናት",
+		"family_planning_subtitle": "የቤተሰብ ምጣኔ መዝገብ፦ ዘዴዎች፣ ጉብኝቶች እና ክትትል",
+		"enrol_infant": "ሕፃን መዝግብ",
+		"register_report": "የመዝገብ ሪፖርት",
+		"new_fp_record": "አዲስ የቤተሰብ ምጣኔ መዝገብ"
 	},
 	"articleFamily": {
 		"id": "የዕቃ ቤተሰብ መለያ",

@@ -1,5 +1,7 @@
 import AddIcon from '@mui/icons-material/Add';
 import DeleteOutlineIcon from '@mui/icons-material/DeleteOutline';
+import DescriptionOutlinedIcon from '@mui/icons-material/DescriptionOutlined';
+import DownloadOutlinedIcon from '@mui/icons-material/DownloadOutlined';
 import EditOutlinedIcon from '@mui/icons-material/EditOutlined';
 import SearchIcon from '@mui/icons-material/Search';
 import { format, subMonths } from 'date-fns';
@@ -29,6 +31,7 @@ import { customConfiguration } from '../../../../libraries/apiUtils/configuratio
 import { wrapper } from '../../../../libraries/apiUtils/wrapper';
 import AppHeader from '../../../accessories/appHeader/AppHeader';
 import Footer from '../../../accessories/footer/Footer';
+import { MaternityRegisterHeader } from '../registerActivity/MaternityRegisterActivity';
 import './styles.scss';
 
 type StatusFilter = 'ALL' | FPStatus;
@@ -442,13 +445,35 @@ export const FamilyPlanningActivity = () => {
 		modal?.kind === 'delete-record' || modal?.kind === 'delete-visit';
 
 	return (
-		<div className="family-planning">
+		<div className="family-planning maternityRegister">
 			<AppHeader
 				userCredentials={userCredentials}
 				breadcrumbMap={{
 					[t('nav.maternity')]: PATHS.maternity,
 					[t('maternity.family_planning')]: PATHS.maternity_family_planning,
 				}}
+			/>
+			<MaternityRegisterHeader
+				subtitleKey="maternity.family_planning_subtitle"
+				actions={[
+					{
+						labelKey: 'maternity.export_excel',
+						Icon: DownloadOutlinedIcon,
+						dataCy: 'export-excel-button',
+					},
+					{
+						labelKey: 'maternity.register_report',
+						Icon: DescriptionOutlinedIcon,
+						dataCy: 'register-report-button',
+					},
+					{
+						labelKey: 'maternity.new_fp_record',
+						Icon: AddIcon,
+						dataCy: 'new-fp-record-button',
+						primary: true,
+						onClick: () => showModal('new-record'),
+					},
+				]}
 			/>
 			<main className="family-planning__page">
 				<section className="fp-filters" aria-label={t('maternity.fp.filters')}>
@@ -611,15 +636,6 @@ export const FamilyPlanningActivity = () => {
 					<section className="fp-list" aria-label={t('maternity.fp.records')}>
 						<header className="fp-list__header">
 							<h1>{t('maternity.fp.title')}</h1>
-							<button
-								className="fp-button fp-button--primary"
-								data-cy="fp-new-record"
-								type="button"
-								onClick={() => showModal('new-record')}
-							>
-								<AddIcon fontSize="small" />
-								{t('maternity.fp.new_record')}
-							</button>
 						</header>
 						{loading ? (
 							<p className="fp-empty" data-cy="fp-loading">

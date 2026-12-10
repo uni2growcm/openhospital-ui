@@ -1406,6 +1406,11 @@
 		"export_excel": "Exporter Excel",
 		"reports": "Rapports",
 		"new_pregnancy": "Nouvelle grossesse",
+		"hiv_infants_subtitle": "Nourrissons exposés au VIH",
+		"family_planning_subtitle": "Registre de planification familiale : méthodes, visites et suivi",
+		"enrol_infant": "Inscrire un nourrisson",
+		"register_report": "Rapport du registre",
+		"new_fp_record": "Nouveau dossier PF",
 		"fp": {
 			"title": "Planification familiale",
 			"filters": "Filtres de planification familiale",

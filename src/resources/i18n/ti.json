@@ -1312,7 +1312,12 @@
 		"subtitle": "ቅድመ ሕርሲ ክትትል፣ ሕርስታትን ድሕረ ሕርሲ ክንክንን",
 		"export_excel": "ናብ ኤክሴል ኣውጽእ",
 		"reports": "ጸብጻባት",
-		"new_pregnancy": "ሓዲሽ ጥንሲ"
+		"new_pregnancy": "ሓዲሽ ጥንሲ",
+		"hiv_infants_subtitle": "ብኤች.ኣይ.ቪ ዝተቓልዑ ህጻናት",
+		"family_planning_subtitle": "መዝገብ ውጥን ስድራቤት፦ ሜላታት፣ ምብጻሕን ክትትልን",
+		"enrol_infant": "ህጻን መዝግብ",
+		"register_report": "ጸብጻብ መዝገብ",
+		"new_fp_record": "ሓዲሽ መዝገብ ውጥን ስድራቤት"
 	},
 	"articleFamily": {
 		"id": "መፍለዪ ናይ ኣቕሓ ስድራቤት",
