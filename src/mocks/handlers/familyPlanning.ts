@@ -315,7 +315,7 @@ export const familyPlanning = [
 		const record: FamilyPlanningDTO = {
 			id: Math.max(0, ...familyPlannings.map((item) => item.id ?? 0)) + 1,
 			patient: makePatient(body.patientCode, 'New', 'Patient', 24),
-			status: FPStatus.Active,
+			status: body.status ?? FPStatus.Active,
 			currentMethod: method(body.methodCode),
 			registrationDate: body.registrationDate,
 			notes: body.notes,
@@ -345,6 +345,7 @@ export const familyPlanning = [
 			);
 		}
 		record.registrationDate = body.registrationDate;
+		record.status = body.status ?? record.status;
 		record.notes = body.notes;
 		return HttpResponse.json(responseFor(record));
 	}),

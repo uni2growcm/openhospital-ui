@@ -1,0 +1,70 @@
+/// <reference types="cypress" />
+
+describe('Family Planning Activity specs', () => {
+	it('opens the visits list through its family planning record', () => {
+		cy.authenticate('/maternity/family-planning');
+		cy.dataCy('fp-filter-visit-from').should('not.exist');
+		cy.get('.fp-record-pagination').should('be.visible');
+		cy.get('.fp-record-pagination .pagination_pageSize input')
+			.should('have.value', '20')
+			.clear()
+			.type('1')
+			.blur();
+		cy.get('.fp-record-pagination .pagination_info').should(
+			'contain.text',
+			'1 / 5',
+		);
+		cy.dataCy('fp-record-card').first().click();
+		cy.dataCy('fp-open-visits').click();
+
+		cy.url().should('include', '/maternity/family-planning/118/visits');
+		cy.dataCy('fp-visits-record').should(
+			'contain.text',
+			'Family planning record',
+		);
+		cy.dataCy('fp-visits').should(
+			'contain.text',
+			'Counselled, implant inserted',
+		);
+		cy.get('.fp-visits-pagination').should('be.visible');
+		cy.get('.fp-visits-pagination .pagination_pageSize input').should(
+			'have.value',
+			'20',
+		);
+		cy.dataCy('fp-back-to-records').click();
+		cy.url().should('include', '/maternity/family-planning');
+	});
+
+	it('does not show visits when the parent family planning record is missing', () => {
+		cy.authenticate('/maternity/family-planning/999/visits');
+
+		cy.dataCy('fp-missing-record').should('be.visible');
+		cy.dataCy('fp-visits').should('not.exist');
+		cy.dataCy('fp-back-to-records').click();
+		cy.url().should('include', '/maternity/family-planning');
+	});
+
+	it('filters visits within the selected family planning record', () => {
+		cy.authenticate('/maternity/family-planning/118/visits');
+
+		cy.dataCy('fp-visits-filter-type').select('FOLLOWUP');
+		cy.dataCy('fp-visits-filter-form').submit();
+		cy.dataCy('fp-empty-visits').should('be.visible');
+
+		cy.dataCy('fp-visits-reset').click();
+		cy.dataCy('fp-visits').should(
+			'contain.text',
+			'Counselled, implant inserted',
+		);
+	});
+
+	it('shows the status field when creating a family planning record', () => {
+		cy.authenticate('/maternity/family-planning');
+		cy.dataCy('new-fp-record-button').click();
+
+		cy.dataCy('fp-form-status')
+			.should('be.visible')
+			.select('CHANGED')
+			.should('have.value', 'CHANGED');
+	});
+});

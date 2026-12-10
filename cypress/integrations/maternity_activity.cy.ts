@@ -61,4 +61,5 @@ describe('Maternity Activity specs', () => {
 			.and('contain.text', 'New pregnancy');
 		cy.dataCy('app-header').should('contain.text', 'Pregnancy care');
 	});
+
 });

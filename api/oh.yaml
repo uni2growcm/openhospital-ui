@@ -7518,24 +7518,24 @@ paths:
           $ref: "#/components/schemas/FPStatus"
       - name: registrationFrom
         in: query
+        description: Registration start date in ISO format (yyyy-MM-dd).
         schema:
           type: string
-          format: date
       - name: registrationTo
         in: query
+        description: Registration end date in ISO format (yyyy-MM-dd).
         schema:
           type: string
-          format: date
       - name: visitFrom
         in: query
+        description: Visit start date in ISO format (yyyy-MM-dd).
         schema:
           type: string
-          format: date
       - name: visitTo
         in: query
+        description: Visit end date in ISO format (yyyy-MM-dd).
         schema:
           type: string
-          format: date
       - name: visitTypeCode
         in: query
         schema:
@@ -7824,6 +7824,8 @@ components:
           format: int32
         methodCode:
           type: string
+        status:
+          $ref: "#/components/schemas/FPStatus"
         registrationDate:
           type: string
           format: date-time

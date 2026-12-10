@@ -2,17 +2,18 @@ import AddIcon from '@mui/icons-material/Add';
 import DeleteOutlineIcon from '@mui/icons-material/DeleteOutline';
 import DescriptionOutlinedIcon from '@mui/icons-material/DescriptionOutlined';
 import DownloadOutlinedIcon from '@mui/icons-material/DownloadOutlined';
-import EditOutlinedIcon from '@mui/icons-material/EditOutlined';
 import SearchIcon from '@mui/icons-material/Search';
-import { format, subMonths } from 'date-fns';
+import { format } from 'date-fns';
 import {
 	type FormEvent,
 	useCallback,
 	useEffect,
 	useMemo,
+	useRef,
 	useState,
 } from 'react';
 import { useTranslation } from 'react-i18next';
+import { useNavigate } from 'react-router-dom';
 import { firstValueFrom } from 'rxjs';
 import {
 	FamilyPlanningApi,
@@ -32,6 +33,7 @@ import { customConfiguration } from '../../../../libraries/apiUtils/configuratio
 import { wrapper } from '../../../../libraries/apiUtils/wrapper';
 import AppHeader from '../../../accessories/appHeader/AppHeader';
 import Footer from '../../../accessories/footer/Footer';
+import Pagination from '../../../accessories/pagination/Pagination';
 import PatientPicker from '../../../accessories/patientPicker/PatientPicker';
 import { MaternityRegisterHeader } from '../registerActivity/MaternityRegisterActivity';
 import './styles.scss';
@@ -50,16 +52,14 @@ type ModalKind =
 interface FilterValues {
 	patient: string;
 	methodCode: string;
-	visitFrom: string;
-	visitTo: string;
 	registrationFrom: string;
 	registrationTo: string;
-	visitTypeCode: string;
 }
 
 interface FormValues {
 	patientCode: string;
 	methodCode: string;
+	status: FPStatus;
 	registrationDate: string;
 	visitDate: string;
 	visitTypeCode: string;
@@ -75,20 +75,19 @@ interface ModalState {
 }
 
 const today = () => format(new Date(), 'yyyy-MM-dd');
+const RECORD_PAGE_SIZE = 20;
 
 const defaultFilters = (): FilterValues => ({
 	patient: '',
 	methodCode: '',
-	visitFrom: '',
-	visitTo: '',
-	registrationFrom: format(subMonths(new Date(), 6), 'yyyy-MM-dd'),
-	registrationTo: today(),
-	visitTypeCode: '',
+	registrationFrom: '',
+	registrationTo: '',
 });
 
 const initialFormValues = (): FormValues => ({
 	patientCode: '',
 	methodCode: '',
+	status: FPStatus.Active,
 	registrationDate: today(),
 	visitDate: today(),
 	visitTypeCode: '',
@@ -100,6 +99,13 @@ const initialFormValues = (): FormValues => ({
 
 const statusOptions: Array<{ value: StatusFilter; label: string }> = [
 	{ value: 'ALL', label: 'all' },
+	{ value: FPStatus.Active, label: 'active' },
+	{ value: FPStatus.Changed, label: 'changed' },
+	{ value: FPStatus.Stopped, label: 'stopped' },
+	{ value: FPStatus.LostToFollowup, label: 'lost' },
+];
+
+const creationStatusOptions: Array<{ value: FPStatus; label: string }> = [
 	{ value: FPStatus.Active, label: 'active' },
 	{ value: FPStatus.Changed, label: 'changed' },
 	{ value: FPStatus.Stopped, label: 'stopped' },
@@ -140,14 +146,33 @@ const displayDate = (value?: string) => {
 };
 
 const errorText = (error: unknown) => {
-	if (error && typeof error === 'object' && 'message' in error) {
-		return String(error.message);
+	const asRecord = (value: unknown): Record<string, unknown> | undefined =>
+		typeof value === 'object' && value !== null
+			? (value as Record<string, unknown>)
+			: undefined;
+	const getMessage = (value: unknown) =>
+		typeof value === 'string' && value.trim() && value !== 'ajax error'
+			? value
+			: undefined;
+	const errorRecord = asRecord(error);
+	const response = asRecord(errorRecord?.response);
+	const responseData = asRecord(response?.data);
+	const errorData = asRecord(errorRecord?.data);
+	const message =
+		getMessage(responseData?.message) ??
+		getMessage(response?.message) ??
+		getMessage(errorData?.message) ??
+		getMessage(errorRecord?.message) ??
+		getMessage(errorRecord?.error);
+	if (message) {
+		return message;
 	}
 	return 'The request could not be completed. Please try again.';
 };
 
 export const FamilyPlanningActivity = () => {
 	const { t } = useTranslation();
+	const navigate = useNavigate();
 	const familyPlanningApi = useMemo(
 		() => new FamilyPlanningApi(customConfiguration()),
 		[],
@@ -159,6 +184,12 @@ export const FamilyPlanningActivity = () => {
 	const [statusFilter, setStatusFilter] = useState<StatusFilter>('ALL');
 	const [records, setRecords] = useState<FamilyPlanningDTO[]>([]);
 	const [counts, setCounts] = useState<Record<string, number>>({});
+	const [page, setPage] = useState(0);
+	const [pageSize, setPageSize] = useState(RECORD_PAGE_SIZE);
+	const pageSizeRef = useRef(pageSize);
+	pageSizeRef.current = pageSize;
+	const [totalPages, setTotalPages] = useState(0);
+	const [totalElements, setTotalElements] = useState(0);
 	const [methods, setMethods] = useState<TypologyDTO[]>([]);
 	const [visitTypes, setVisitTypes] = useState<TypologyDTO[]>([]);
 	const [selected, setSelected] = useState<FamilyPlanningDTO | null>(null);
@@ -183,8 +214,11 @@ export const FamilyPlanningActivity = () => {
 			currentFilters: FilterValues,
 			currentStatus: StatusFilter,
 			preferredId?: number,
+			requestPage = 0,
+			requestSize = pageSizeRef.current,
 		) => {
 			setLoading(true);
+			setPage(requestPage);
 			setError('');
 			try {
 				const result = await firstValueFrom(
@@ -195,17 +229,17 @@ export const FamilyPlanningActivity = () => {
 							status: currentStatus === 'ALL' ? undefined : currentStatus,
 							registrationFrom: currentFilters.registrationFrom || undefined,
 							registrationTo: currentFilters.registrationTo || undefined,
-							visitFrom: currentFilters.visitFrom || undefined,
-							visitTo: currentFilters.visitTo || undefined,
-							visitTypeCode: currentFilters.visitTypeCode || undefined,
-							page: 0,
-							size: 200,
+							page: requestPage,
+							size: requestSize,
 						}),
 					),
 				);
 				const nextRecords = result.data ?? [];
+				const nextTotalElements = result.totalElements ?? nextRecords.length;
 				setRecords(nextRecords);
 				setCounts(result.counts ?? {});
+				setTotalElements(nextTotalElements);
+				setTotalPages(Math.ceil(nextTotalElements / requestSize));
 				const nextSelectedId =
 					nextRecords.find((record) => record.id === preferredId)?.id ??
 					nextRecords[0]?.id;
@@ -218,6 +252,8 @@ export const FamilyPlanningActivity = () => {
 				setError(errorText(requestError));
 				setRecords([]);
 				setSelected(null);
+				setTotalElements(0);
+				setTotalPages(0);
 			} finally {
 				setLoading(false);
 			}
@@ -254,7 +290,7 @@ export const FamilyPlanningActivity = () => {
 		const initialFilters = defaultFilters();
 		setFilters(initialFilters);
 		void loadTypologies();
-		void loadRecords(initialFilters, 'ALL');
+		void loadRecords(initialFilters, 'ALL', undefined, 0);
 	}, [loadRecords, loadTypologies]);
 
 	const updateFilter = (key: keyof FilterValues, value: string) => {
@@ -266,6 +302,7 @@ export const FamilyPlanningActivity = () => {
 		if (kind === 'edit-record' && selected) {
 			initial.patientCode = String(selected.patient?.code ?? '');
 			initial.methodCode = selected.currentMethod?.code ?? '';
+			initial.status = selected.status ?? FPStatus.Active;
 			initial.registrationDate = dateOnly(selected.registrationDate);
 			initial.notes = selected.notes ?? '';
 		}
@@ -291,7 +328,7 @@ export const FamilyPlanningActivity = () => {
 	};
 
 	const reload = async (preferredId = selected?.id) => {
-		await loadRecords(filters, statusFilter, preferredId);
+		await loadRecords(filters, statusFilter, preferredId, page);
 	};
 
 	const submitModal = async (event: FormEvent<HTMLFormElement>) => {
@@ -306,10 +343,27 @@ export const FamilyPlanningActivity = () => {
 		setSaving(true);
 		setError('');
 		try {
+			if (modal.kind === 'new-record' && form.status === FPStatus.Active) {
+				const activeRecords = await firstValueFrom(
+					wrapper(() =>
+						familyPlanningApi.search({
+							patient: form.patientCode,
+							status: FPStatus.Active,
+							page: 0,
+							size: 1,
+						}),
+					),
+				);
+				if ((activeRecords.totalElements ?? 0) > 0) {
+					setError(t('maternity.fp.already_active_record'));
+					return;
+				}
+			}
 			if (modal.kind === 'new-record' || modal.kind === 'edit-record') {
 				const request: FamilyPlanningRequestDTO = {
 					patientCode: Number(form.patientCode),
 					methodCode: form.methodCode,
+					status: form.status,
 					registrationDate: localDateTime(form.registrationDate),
 					notes: form.notes || undefined,
 				};
@@ -331,7 +385,19 @@ export const FamilyPlanningActivity = () => {
 								),
 							);
 				setModal(null);
-				await reload(saved.id);
+				if (modal.kind === 'new-record') {
+					const nextFilters: FilterValues = {
+						patient: form.patientCode,
+						methodCode: '',
+						registrationFrom: '',
+						registrationTo: '',
+					};
+					setFilters(nextFilters);
+					setStatusFilter('ALL');
+					await loadRecords(nextFilters, 'ALL', saved.id, 0);
+				} else {
+					await reload(saved.id);
+				}
 			} else if (modal.kind === 'new-visit' || modal.kind === 'edit-visit') {
 				if (!selected?.id) {
 					return;
@@ -488,7 +554,7 @@ export const FamilyPlanningActivity = () => {
 						data-cy="fp-filter-form"
 						onSubmit={(event) => {
 							event.preventDefault();
-							void loadRecords(filters, statusFilter, selected?.id);
+							void loadRecords(filters, statusFilter, selected?.id, 0);
 						}}
 					>
 						<label className="fp-field fp-field--patient">
@@ -520,28 +586,6 @@ export const FamilyPlanningActivity = () => {
 							</select>
 						</label>
 						<label className="fp-field">
-							<span>{t('maternity.fp.visit_from')}</span>
-							<input
-								data-cy="fp-filter-visit-from"
-								type="date"
-								value={filters.visitFrom}
-								onChange={(event) =>
-									updateFilter('visitFrom', event.target.value)
-								}
-							/>
-						</label>
-						<label className="fp-field">
-							<span>{t('maternity.fp.visit_to')}</span>
-							<input
-								data-cy="fp-filter-visit-to"
-								type="date"
-								value={filters.visitTo}
-								onChange={(event) =>
-									updateFilter('visitTo', event.target.value)
-								}
-							/>
-						</label>
-						<label className="fp-field">
 							<span>{t('maternity.fp.registration_from')}</span>
 							<input
 								data-cy="fp-filter-registration-from"
@@ -563,23 +607,6 @@ export const FamilyPlanningActivity = () => {
 								}
 							/>
 						</label>
-						<label className="fp-field">
-							<span>{t('maternity.fp.visit_type')}</span>
-							<select
-								data-cy="fp-filter-visit-type"
-								value={filters.visitTypeCode}
-								onChange={(event) =>
-									updateFilter('visitTypeCode', event.target.value)
-								}
-							>
-								<option value="">{t('maternity.fp.all_visit_types')}</option>
-								{visitTypes.map((visitType) => (
-									<option key={visitType.code} value={visitType.code}>
-										{visitType.description}
-									</option>
-								))}
-							</select>
-						</label>
 						<div className="fp-filters__actions">
 							<button
 								className="fp-button fp-button--primary fp-search"
@@ -597,7 +624,7 @@ export const FamilyPlanningActivity = () => {
 									const reset = defaultFilters();
 									setFilters(reset);
 									setStatusFilter('ALL');
-									void loadRecords(reset, 'ALL');
+									void loadRecords(reset, 'ALL', undefined, 0);
 								}}
 							>
 								{t('maternity.fp.reset')}
@@ -617,7 +644,7 @@ export const FamilyPlanningActivity = () => {
 								aria-pressed={statusFilter === option.value}
 								onClick={() => {
 									setStatusFilter(option.value);
-									void loadRecords(filters, option.value, selected?.id);
+									void loadRecords(filters, option.value, selected?.id, 0);
 								}}
 							>
 								{t(`maternity.fp.status_${option.label}`)} ·{' '}
@@ -688,6 +715,26 @@ export const FamilyPlanningActivity = () => {
 								))}
 							</div>
 						)}
+						<Pagination
+							page={page}
+							totalPages={totalPages}
+							totalElements={totalElements}
+							pageSize={pageSize}
+							setPageSize={(nextPageSize) => {
+								pageSizeRef.current = nextPageSize;
+								setPageSize(nextPageSize);
+							}}
+							className="fp-record-pagination"
+							setPage={(nextPage) =>
+								void loadRecords(
+									filters,
+									statusFilter,
+									undefined,
+									nextPage,
+									pageSizeRef.current,
+								)
+							}
+						/>
 					</section>
 
 					<section className="fp-detail" aria-label={t('maternity.fp.details')}>
@@ -741,11 +788,20 @@ export const FamilyPlanningActivity = () => {
 								<div className="fp-actions">
 									<button
 										className="fp-button fp-button--primary"
-										data-cy="fp-new-visit"
+										data-cy="fp-open-visits"
 										type="button"
-										onClick={() => showModal('new-visit')}
+										onClick={() =>
+											selected.id &&
+											navigate(
+												PATHS.maternity_family_planning_visits.replace(
+													':id',
+													String(selected.id),
+												),
+											)
+										}
 									>
-										{t('maternity.fp.new_visit')}
+										{t('maternity.fp.open_visits')} (
+										{selected.visits?.length ?? 0})
 									</button>
 									<button
 										className="fp-button"
@@ -811,63 +867,6 @@ export const FamilyPlanningActivity = () => {
 											</p>
 										)}
 									</section>
-									<section className="fp-history__visits">
-										<h3>{t('maternity.fp.visits')}</h3>
-										{selected.visits?.length ? (
-											<ul className="fp-visits" data-cy="fp-visits">
-												{[...selected.visits]
-													.sort((a, b) =>
-														(b.visitDate ?? '').localeCompare(
-															a.visitDate ?? '',
-														),
-													)
-													.map((visit) => (
-														<li key={visit.id}>
-															<div className="fp-visits__content">
-																<strong>{displayDate(visit.visitDate)}</strong>
-																<span>{visit.visitType?.description}</span>
-																{visit.notes && <small>{visit.notes}</small>}
-																{visit.nextAppointmentDate && (
-																	<small>
-																		{t('maternity.fp.next')}:{' '}
-																		{displayDate(visit.nextAppointmentDate)}
-																	</small>
-																)}
-															</div>
-															<div className="fp-visits__actions">
-																<button
-																	className="fp-icon-button"
-																	type="button"
-																	data-cy="fp-edit-visit"
-																	aria-label={t('maternity.fp.edit_visit')}
-																	onClick={() => showModal('edit-visit', visit)}
-																>
-																	<EditOutlinedIcon fontSize="small" />
-																</button>
-																<button
-																	className="fp-icon-button fp-icon-button--danger"
-																	type="button"
-																	data-cy="fp-delete-visit"
-																	aria-label={t('maternity.fp.delete_visit')}
-																	onClick={() =>
-																		showModal('delete-visit', visit)
-																	}
-																>
-																	<DeleteOutlineIcon fontSize="small" />
-																</button>
-															</div>
-														</li>
-													))}
-											</ul>
-										) : (
-											<p
-												className="fp-history__empty"
-												data-cy="fp-empty-visits"
-											>
-												{t('maternity.fp.empty_visits')}
-											</p>
-										)}
-									</section>
 								</div>
 							</>
 						) : (
@@ -901,6 +900,15 @@ export const FamilyPlanningActivity = () => {
 									×
 								</button>
 							</header>
+							{error && (
+								<p
+									className="fp-modal__error"
+									role="alert"
+									data-cy="fp-modal-error"
+								>
+									{error}
+								</p>
+							)}
 							{isDelete ? (
 								<p className="fp-modal__confirm">
 									{modal.kind === 'delete-record'
@@ -975,6 +983,28 @@ export const FamilyPlanningActivity = () => {
 													}
 												/>
 											</label>
+											{modal.kind === 'new-record' && (
+												<label className="fp-field">
+													<span>{t('maternity.fp.status')}</span>
+													<select
+														data-cy="fp-form-status"
+														required
+														value={form.status}
+														onChange={(event) =>
+															setForm((current) => ({
+																...current,
+																status: event.target.value as FPStatus,
+															}))
+														}
+													>
+														{creationStatusOptions.map((status) => (
+															<option key={status.value} value={status.value}>
+																{t(`maternity.fp.status_${status.label}`)}
+															</option>
+														))}
+													</select>
+												</label>
+											)}
 										</>
 									)}
 									{(modal.kind === 'new-visit' ||
@@ -1140,11 +1170,6 @@ export const FamilyPlanningActivity = () => {
 										</label>
 									)}
 								</div>
-							)}
-							{error && (
-								<p className="fp-modal__error" role="alert">
-									{error}
-								</p>
 							)}
 							<footer className="fp-modal__actions">
 								<button
