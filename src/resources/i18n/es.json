@@ -560,7 +560,62 @@
 		"subtitle": "Seguimiento prenatal, partos y cuidados posnatales",
 		"export_excel": "Exportar a Excel",
 		"reports": "Informes",
-		"new_pregnancy": "Nuevo embarazo"
+		"new_pregnancy": "Nuevo embarazo",
+		"kpi": {
+			"ongoing_pregnancies": "Embarazos en curso",
+			"high_risk": "Alto riesgo",
+			"due_in_14_days": "Parto en 14 días",
+			"visits_this_week": "Visitas esta semana",
+			"and": "y"
+		},
+		"filters": {
+			"patient": "Paciente",
+			"patient_placeholder": "Nombre o código de paciente",
+			"lmp_from": "FUM desde",
+			"lmp_to": "FUM hasta",
+			"risk_level": "Nivel de riesgo",
+			"all": "Todos",
+			"more_filters": "Más filtros: fecha de registro, rango de edad",
+			"registration_date_from": "Registro desde",
+			"registration_date_to": "Registro hasta",
+			"age_from": "Edad mín.",
+			"age_to": "Edad máx."
+		},
+		"risk": {
+			"high": "Alto",
+			"medium": "Medio",
+			"low": "Bajo"
+		},
+		"status": {
+			"ongoing": "En curso",
+			"completed": "Completado",
+			"terminated": "Interrumpido"
+		},
+		"outcome": {
+			"delivered": "Parto",
+			"miscarriage": "Aborto espontáneo"
+		},
+		"table": {
+			"id": "ID",
+			"patient": "Paciente",
+			"age": "Edad",
+			"lmp": "FUM",
+			"edd": "FPP",
+			"gestational_age": "Edad gestacional",
+			"risk": "Riesgo",
+			"status": "Estado",
+			"next_visit": "Próxima visita",
+			"actions": "Acciones",
+			"weeks_short": "s",
+			"days_short": "d",
+			"total_pregnancies": "Total de embarazos"
+		},
+		"actions": {
+			"view": "Ver embarazo",
+			"visits": "Visitas",
+			"patient": "Perfil paciente",
+			"more": "Más acciones"
+		}
 	},
 	"errors": {
 		"articlefamily": {

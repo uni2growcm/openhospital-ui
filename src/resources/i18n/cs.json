@@ -182,7 +182,62 @@
 		"subtitle": "Prenatální sledování, porody a poporodní péče",
 		"export_excel": "Exportovat do Excelu",
 		"reports": "Zprávy",
-		"new_pregnancy": "Nové těhotenství"
+		"new_pregnancy": "Nové těhotenství",
+		"kpi": {
+			"ongoing_pregnancies": "Probíhající těhotenství",
+			"high_risk": "Vysoké riziko",
+			"due_in_14_days": "Termín do 14 dnů",
+			"visits_this_week": "Návštěvy tento týden",
+			"and": "a"
+		},
+		"filters": {
+			"patient": "Pacientka",
+			"patient_placeholder": "Jméno nebo kód pacientky",
+			"lmp_from": "LMP od",
+			"lmp_to": "LMP do",
+			"risk_level": "Úroveň rizika",
+			"all": "Vše",
+			"more_filters": "Další filtry: datum registrace, věkové rozpětí",
+			"registration_date_from": "Registrace od",
+			"registration_date_to": "Registrace do",
+			"age_from": "Min. věk",
+			"age_to": "Max. věk"
+		},
+		"risk": {
+			"high": "Vysoké",
+			"medium": "Střední",
+			"low": "Nízké"
+		},
+		"status": {
+			"ongoing": "Probíhající",
+			"completed": "Dokončené",
+			"terminated": "Ukončené"
+		},
+		"outcome": {
+			"delivered": "Porod",
+			"miscarriage": "Potrat"
+		},
+		"table": {
+			"id": "ID",
+			"patient": "Pacientka",
+			"age": "Věk",
+			"lmp": "LMP",
+			"edd": "TP",
+			"gestational_age": "Gestační věk",
+			"risk": "Riziko",
+			"status": "Stav",
+			"next_visit": "Příští návštěva",
+			"actions": "Akce",
+			"weeks_short": "t",
+			"days_short": "d",
+			"total_pregnancies": "Celkem těhotenství"
+		},
+		"actions": {
+			"view": "Zobrazit těhotenství",
+			"visits": "Návštěvy",
+			"patient": "Profil pacientky",
+			"more": "Další akce"
+		}
 	},
 	"errors": {
 		"articlefamily": {

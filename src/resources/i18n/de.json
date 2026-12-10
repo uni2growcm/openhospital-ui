@@ -960,7 +960,62 @@
 		"subtitle": "Schwangerschaftsvorsorge, Entbindungen und Nachsorge",
 		"export_excel": "Excel exportieren",
 		"reports": "Berichte",
-		"new_pregnancy": "Neue Schwangerschaft"
+		"new_pregnancy": "Neue Schwangerschaft",
+		"kpi": {
+			"ongoing_pregnancies": "Laufende Schwangerschaften",
+			"high_risk": "Hohes Risiko",
+			"due_in_14_days": "Fällig in 14 Tagen",
+			"visits_this_week": "Besuche diese Woche",
+			"and": "und"
+		},
+		"filters": {
+			"patient": "Patientin",
+			"patient_placeholder": "Name oder Patientencode",
+			"lmp_from": "LMP von",
+			"lmp_to": "LMP bis",
+			"risk_level": "Risikostufe",
+			"all": "Alle",
+			"more_filters": "Weitere Filter: Registrierungsdatum, Altersbereich",
+			"registration_date_from": "Registrierung von",
+			"registration_date_to": "Registrierung bis",
+			"age_from": "Mindestalter",
+			"age_to": "Höchstalter"
+		},
+		"risk": {
+			"high": "Hoch",
+			"medium": "Mittel",
+			"low": "Niedrig"
+		},
+		"status": {
+			"ongoing": "Laufend",
+			"completed": "Abgeschlossen",
+			"terminated": "Beendet"
+		},
+		"outcome": {
+			"delivered": "Entbunden",
+			"miscarriage": "Fehlgeburt"
+		},
+		"table": {
+			"id": "ID",
+			"patient": "Patientin",
+			"age": "Alter",
+			"lmp": "LMP",
+			"edd": "ET",
+			"gestational_age": "Gestationsalter",
+			"risk": "Risiko",
+			"status": "Status",
+			"next_visit": "Nächster Besuch",
+			"actions": "Aktionen",
+			"weeks_short": "W",
+			"days_short": "T",
+			"total_pregnancies": "Schwangerschaften gesamt"
+		},
+		"actions": {
+			"view": "Schwangerschaft anzeigen",
+			"visits": "Besuche",
+			"patient": "Patientenprofil",
+			"more": "Weitere Aktionen"
+		}
 	},
 	"country": {
 		"id": "Länder-ID",

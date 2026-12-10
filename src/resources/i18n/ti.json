@@ -1312,7 +1312,62 @@
 		"subtitle": "ቅድመ ሕርሲ ክትትል፣ ሕርስታትን ድሕረ ሕርሲ ክንክንን",
 		"export_excel": "ናብ ኤክሴል ኣውጽእ",
 		"reports": "ጸብጻባት",
-		"new_pregnancy": "ሓዲሽ ጥንሲ"
+		"new_pregnancy": "ሓዲሽ ጥንሲ",
+		"kpi": {
+			"ongoing_pregnancies": "ኣብ ከይዲ ዘለዉ ጥንስታት",
+			"high_risk": "ልዑል ሓደጋ",
+			"due_in_14_days": "ኣብ 14 መዓልታት ዝወልዳ",
+			"visits_this_week": "ናይዛ ሰሙን ምብጻሓት",
+			"and": "ን"
+		},
+		"filters": {
+			"patient": "ሕሙም",
+			"patient_placeholder": "ስም ወይ ኮድ ሕሙም",
+			"lmp_from": "LMP ካብ",
+			"lmp_to": "LMP ክሳብ",
+			"risk_level": "ደረጃ ሓደጋ",
+			"all": "ኩሉ",
+			"more_filters": "ተወሳኺ መጽረዪታት፡ ዕለት ምዝገባ፣ ደረጃ ዕድመ",
+			"registration_date_from": "ምዝገባ ካብ",
+			"registration_date_to": "ምዝገባ ክሳብ",
+			"age_from": "ዝተሓተ ዕድመ",
+			"age_to": "ዝለዓለ ዕድመ"
+		},
+		"risk": {
+			"high": "ልዑል",
+			"medium": "ማእከላይ",
+			"low": "ትሑት"
+		},
+		"status": {
+			"ongoing": "ዝቕጽል ዘሎ",
+			"completed": "ዝተዛዘመ",
+			"terminated": "ዝተቛረጸ"
+		},
+		"outcome": {
+			"delivered": "ወሊዳ",
+			"miscarriage": "ምንጻል ጥንሲ"
+		},
+		"table": {
+			"id": "መለለዪ",
+			"patient": "ሕሙም",
+			"age": "ዕድመ",
+			"lmp": "LMP",
+			"edd": "EDD",
+			"gestational_age": "ዕድመ ጥንሲ",
+			"risk": "ሓደጋ",
+			"status": "ኩነታት",
+			"next_visit": "ዝቕጽል ምብጻሕ",
+			"actions": "ተግባራት",
+			"weeks_short": "ሰ",
+			"days_short": "መ",
+			"total_pregnancies": "ጠቕላላ ጥንስታት"
+		},
+		"actions": {
+			"view": "ጥንሲ ርአ",
+			"visits": "ምብጻሓት",
+			"patient": "መገለጺ ሕሙም",
+			"more": "ተወሳኺ"
+		}
 	},
 	"articleFamily": {
 		"id": "መፍለዪ ናይ ኣቕሓ ስድራቤት",

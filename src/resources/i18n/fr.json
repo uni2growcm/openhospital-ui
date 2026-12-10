@@ -1405,7 +1405,62 @@
 		"subtitle": "Suivi prénatal, accouchements et soins postnatals",
 		"export_excel": "Exporter Excel",
 		"reports": "Rapports",
-		"new_pregnancy": "Nouvelle grossesse"
+		"new_pregnancy": "Nouvelle grossesse",
+		"kpi": {
+			"ongoing_pregnancies": "Grossesses en cours",
+			"high_risk": "Haut risque",
+			"due_in_14_days": "À terme sous 14 jours",
+			"visits_this_week": "Visites cette semaine",
+			"and": "et"
+		},
+		"filters": {
+			"patient": "Patiente",
+			"patient_placeholder": "Nom ou code patient",
+			"lmp_from": "DDR du",
+			"lmp_to": "DDR au",
+			"risk_level": "Niveau de risque",
+			"all": "Tous",
+			"more_filters": "Plus de filtres : date d’enregistrement, tranche d’âge",
+			"registration_date_from": "Enregistrement du",
+			"registration_date_to": "Enregistrement au",
+			"age_from": "Âge min",
+			"age_to": "Âge max"
+		},
+		"risk": {
+			"high": "Élevé",
+			"medium": "Moyen",
+			"low": "Faible"
+		},
+		"status": {
+			"ongoing": "En cours",
+			"completed": "Terminée",
+			"terminated": "Interrompue"
+		},
+		"outcome": {
+			"delivered": "Accouchée",
+			"miscarriage": "Fausse couche"
+		},
+		"table": {
+			"id": "ID",
+			"patient": "Patiente",
+			"age": "Âge",
+			"lmp": "DDR",
+			"edd": "DPA",
+			"gestational_age": "Âge gestationnel",
+			"risk": "Risque",
+			"status": "Statut",
+			"next_visit": "Prochaine visite",
+			"actions": "Actions",
+			"weeks_short": "s",
+			"days_short": "j",
+			"total_pregnancies": "Total des grossesses"
+		},
+		"actions": {
+			"view": "Voir la grossesse",
+			"visits": "Visites",
+			"patient": "Dossier patiente",
+			"more": "Plus d’actions"
+		}
 	},
 	"reductionPlan": {
 		"addReductionPlan": "Ajouter un plan de réduction",

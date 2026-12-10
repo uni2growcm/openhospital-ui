@@ -560,7 +560,62 @@
 		"subtitle": "Acompanhamento pré-natal, partos e cuidados pós-natais",
 		"export_excel": "Exportar Excel",
 		"reports": "Relatórios",
-		"new_pregnancy": "Nova gravidez"
+		"new_pregnancy": "Nova gravidez",
+		"kpi": {
+			"ongoing_pregnancies": "Gravidezes em curso",
+			"high_risk": "Alto risco",
+			"due_in_14_days": "Parto em 14 dias",
+			"visits_this_week": "Consultas esta semana",
+			"and": "e"
+		},
+		"filters": {
+			"patient": "Paciente",
+			"patient_placeholder": "Nome ou código do paciente",
+			"lmp_from": "DUM de",
+			"lmp_to": "DUM até",
+			"risk_level": "Nível de risco",
+			"all": "Todos",
+			"more_filters": "Mais filtros: data de registo, faixa etária",
+			"registration_date_from": "Registo de",
+			"registration_date_to": "Registo até",
+			"age_from": "Idade mín.",
+			"age_to": "Idade máx."
+		},
+		"risk": {
+			"high": "Alto",
+			"medium": "Médio",
+			"low": "Baixo"
+		},
+		"status": {
+			"ongoing": "Em curso",
+			"completed": "Concluída",
+			"terminated": "Interrompida"
+		},
+		"outcome": {
+			"delivered": "Parto",
+			"miscarriage": "Aborto espontâneo"
+		},
+		"table": {
+			"id": "ID",
+			"patient": "Paciente",
+			"age": "Idade",
+			"lmp": "DUM",
+			"edd": "DPP",
+			"gestational_age": "Idade gestacional",
+			"risk": "Risco",
+			"status": "Estado",
+			"next_visit": "Próxima consulta",
+			"actions": "Ações",
+			"weeks_short": "s",
+			"days_short": "d",
+			"total_pregnancies": "Total de gravidezes"
+		},
+		"actions": {
+			"view": "Ver gravidez",
+			"visits": "Consultas",
+			"patient": "Perfil da paciente",
+			"more": "Mais ações"
+		}
 	},
 	"errors": {
 		"articlefamily": {
