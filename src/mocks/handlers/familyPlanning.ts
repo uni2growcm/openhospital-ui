@@ -14,7 +14,7 @@ import {
 } from '~/generated';
 import { http } from '../utils';
 
-const methods: TypologyDTO[] = [
+export const methods: TypologyDTO[] = [
 	{
 		code: 'IMPLANT',
 		description: 'Implant',
@@ -32,7 +32,7 @@ const methods: TypologyDTO[] = [
 	},
 ];
 
-const visitTypes: TypologyDTO[] = [
+export const visitTypes: TypologyDTO[] = [
 	{
 		code: 'INITIATION',
 		description: 'Initiation',
@@ -86,7 +86,7 @@ const visit = (
 	lock: 0,
 });
 
-const seedRecords = (): FamilyPlanningDTO[] => [
+export const seedRecords = (): FamilyPlanningDTO[] => [
 	{
 		id: 118,
 		patient: makePatient(20377, 'Eyenga', 'Brigitte', 29),
