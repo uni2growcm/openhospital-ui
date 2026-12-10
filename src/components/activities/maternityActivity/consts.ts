@@ -15,10 +15,12 @@ export const MATERNITY_ACTIONS: IMaternityAction[] = [
 		id: 'hiv-followup',
 		translationKey: 'maternity.hiv_followup',
 		Icon: HealthAndSafetyIcon,
+		path: PATHS.maternity_hiv_infants,
 	},
 	{
 		id: 'family-planning',
 		translationKey: 'maternity.family_planning',
 		Icon: FamilyRestroomIcon,
+		path: PATHS.maternity_family_planning,
 	},
 ];

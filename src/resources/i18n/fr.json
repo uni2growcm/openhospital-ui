@@ -1405,7 +1405,12 @@
 		"subtitle": "Suivi prénatal, accouchements et soins postnatals",
 		"export_excel": "Exporter Excel",
 		"reports": "Rapports",
-		"new_pregnancy": "Nouvelle grossesse"
+		"new_pregnancy": "Nouvelle grossesse",
+		"hiv_infants_subtitle": "Nourrissons exposés au VIH",
+		"family_planning_subtitle": "Registre de planning familiale : méthodes, visites et suivi",
+		"enrol_infant": "Inscrire un nourrisson",
+		"register_report": "Rapport du registre",
+		"new_fp_record": "Nouveau planning familiale"
 	},
 	"reductionPlan": {
 		"addReductionPlan": "Ajouter un plan de réduction",

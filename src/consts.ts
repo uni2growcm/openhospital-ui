@@ -20,6 +20,8 @@ export const PATHS = {
 	laboratory_edit: '/laboratory/:id/edit',
 	maternity: '/maternity',
 	maternity_pregnancies: '/maternity/pregnancies',
+	maternity_hiv_infants: '/maternity/hiv-infants',
+	maternity_family_planning: '/maternity/family-planning',
 	dashboard: '/dashboard',
 	admin: '/admin',
 	admin_types_base: '/admin/types',
