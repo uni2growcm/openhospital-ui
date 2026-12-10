@@ -574,6 +574,61 @@
 		"export_excel": "Hamisha Excel",
 		"reports": "Ripoti",
 		"new_pregnancy": "Ujauzito mpya",
+		"kpi": {
+			"ongoing_pregnancies": "Ujauzito unaoendelea",
+			"high_risk": "Hatari kubwa",
+			"due_in_14_days": "Kujifungua ndani ya siku 14",
+			"visits_this_week": "Ziara wiki hii",
+			"and": "na"
+		},
+		"filters": {
+			"patient": "Mgonjwa",
+			"patient_placeholder": "Jina au msimbo wa mgonjwa",
+			"lmp_from": "LMP kutoka",
+			"lmp_to": "LMP hadi",
+			"risk_level": "Kiwango cha hatari",
+			"all": "Zote",
+			"more_filters": "Vichujio zaidi: tarehe ya usajili, umri",
+			"registration_date_from": "Usajili kutoka",
+			"registration_date_to": "Usajili hadi",
+			"age_from": "Umri mdogo",
+			"age_to": "Umri mkubwa"
+		},
+		"risk": {
+			"high": "Juu",
+			"medium": "Wastani",
+			"low": "Chini"
+		},
+		"status": {
+			"ongoing": "Inaendelea",
+			"completed": "Imekamilika",
+			"terminated": "Imesitishwa"
+		},
+		"outcome": {
+			"delivered": "Amejifungua",
+			"miscarriage": "Mimba imeharibika"
+		},
+		"table": {
+			"id": "ID",
+			"patient": "Mgonjwa",
+			"age": "Umri",
+			"lmp": "LMP",
+			"edd": "EDD",
+			"gestational_age": "Umri wa ujauzito",
+			"risk": "Hatari",
+			"status": "Hali",
+			"next_visit": "Ziara ijayo",
+			"actions": "Vitendo",
+			"weeks_short": "w",
+			"days_short": "s",
+			"total_pregnancies": "Jumla ya ujauzito"
+		},
+		"actions": {
+			"view": "Tazama ujauzito",
+			"visits": "Ziara",
+			"patient": "Wasifu wa mgonjwa",
+			"more": "Vitendo zaidi"
+		},
 		"hiv_infants_subtitle": "Watoto wachanga walioathiriwa na VVU",
 		"family_planning_subtitle": "Rejesta ya uzazi wa mpango: njia, ziara na ufuatiliaji",
 		"enrol_infant": "Sajili mtoto mchanga",

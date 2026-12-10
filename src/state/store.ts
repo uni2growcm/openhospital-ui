@@ -16,6 +16,7 @@ import { opdSlice } from './opds';
 import { operationSlice } from './operations';
 import { patientSlice } from './patients';
 import { permissionSlice } from './permissions';
+import { pregnancySlice } from './pregnancies';
 import { priceSlice } from './prices';
 import { radiologySlice } from './radiology';
 import { reductionPlansSlice } from './reductionPlans';
@@ -67,6 +68,7 @@ const reducer = combineReducers({
 	articleFamilies: articleFamilySlice.reducer,
 	reductionPlans: reductionPlansSlice.reducer,
 	staff: staffSlice.reducer,
+	pregnancies: pregnancySlice.reducer,
 });
 
 export const store = configureStore({
