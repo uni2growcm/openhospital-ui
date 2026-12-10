@@ -20,5 +20,6 @@ export const MATERNITY_ACTIONS: IMaternityAction[] = [
 		id: 'family-planning',
 		translationKey: 'maternity.family_planning',
 		Icon: FamilyRestroomIcon,
+		path: PATHS.maternity_family_planning,
 	},
 ];
