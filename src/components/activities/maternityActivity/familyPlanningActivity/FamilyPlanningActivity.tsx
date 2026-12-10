@@ -23,6 +23,7 @@ import {
 	type FamilyPlanningVisitDTO,
 	type FamilyPlanningVisitRequestDTO,
 	FPStatus,
+	type PatientDTO,
 	type TypologyDTO,
 } from '~/generated';
 import { useAppSelector } from '~/libraries/hooks/redux';
@@ -31,6 +32,7 @@ import { customConfiguration } from '../../../../libraries/apiUtils/configuratio
 import { wrapper } from '../../../../libraries/apiUtils/wrapper';
 import AppHeader from '../../../accessories/appHeader/AppHeader';
 import Footer from '../../../accessories/footer/Footer';
+import PatientPicker from '../../../accessories/patientPicker/PatientPicker';
 import { MaternityRegisterHeader } from '../registerActivity/MaternityRegisterActivity';
 import './styles.scss';
 
@@ -295,6 +297,10 @@ export const FamilyPlanningActivity = () => {
 	const submitModal = async (event: FormEvent<HTMLFormElement>) => {
 		event.preventDefault();
 		if (!modal) {
+			return;
+		}
+		if (modal.kind === 'new-record' && !form.patientCode) {
+			setError(t('maternity.fp.patient_required'));
 			return;
 		}
 		setSaving(true);
@@ -907,22 +913,28 @@ export const FamilyPlanningActivity = () => {
 										modal.kind === 'edit-record') && (
 										<>
 											{modal.kind === 'new-record' && (
-												<label className="fp-field">
-													<span>{t('maternity.fp.patient_code')}</span>
-													<input
-														data-cy="fp-form-patient-code"
-														type="number"
-														min="1"
-														required
-														value={form.patientCode}
-														onChange={(event) =>
+												<PatientPicker
+													fieldName="patient"
+													fieldValue={Number(form.patientCode) || 0}
+													label={t('maternity.fp.patient')}
+													isValid={Boolean(error && !form.patientCode)}
+													errorText={!form.patientCode ? error : ''}
+													onBlur={(_event, patient: PatientDTO) => {
+														if (patient.code) {
 															setForm((current) => ({
 																...current,
-																patientCode: event.target.value,
-															}))
+																patientCode: String(patient.code),
+															}));
 														}
-													/>
-												</label>
+													}}
+													onPatientSelect={(patient) => {
+														setForm((current) => ({
+															...current,
+															patientCode: String(patient?.code ?? ''),
+														}));
+														setError('');
+													}}
+												/>
 											)}
 											<label className="fp-field">
 												<span>{t('maternity.fp.method')}</span>

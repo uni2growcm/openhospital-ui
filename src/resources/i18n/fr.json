@@ -1419,6 +1419,7 @@
 			"patient": "Patient",
 			"name_or_code": "Nom ou code",
 			"patient_code": "Code patient",
+			"patient_required": "Sélectionnez un patient avant d’enregistrer.",
 			"method": "Méthode",
 			"all_methods": "Toutes les méthodes",
 			"visit_from": "Visite du",

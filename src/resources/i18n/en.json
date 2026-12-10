@@ -1424,6 +1424,7 @@
 			"patient": "Patient",
 			"name_or_code": "Name or code",
 			"patient_code": "Patient code",
+			"patient_required": "Select a patient before saving.",
 			"method": "Method",
 			"all_methods": "All methods",
 			"visit_from": "Visit from",
