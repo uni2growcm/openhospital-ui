@@ -26,6 +26,7 @@ import {
 	FPStatus,
 	type PatientDTO,
 	type TypologyDTO,
+	TypologiesApi,
 } from '~/generated';
 import { useAppSelector } from '~/libraries/hooks/redux';
 import { PATHS } from '../../../../consts';
@@ -177,6 +178,10 @@ export const FamilyPlanningActivity = () => {
 		() => new FamilyPlanningApi(customConfiguration()),
 		[],
 	);
+	const typologiesApi = useMemo(
+		() => new TypologiesApi(customConfiguration()),
+		[],
+	);
 	const userCredentials = useAppSelector(
 		(state) => state.main.authentication.data,
 	);
@@ -266,14 +271,14 @@ export const FamilyPlanningActivity = () => {
 			const [methodOptions, visitOptions] = await Promise.all([
 				firstValueFrom(
 					wrapper(() =>
-						familyPlanningApi.getTypologies({
+						typologiesApi.getTypologies({
 							family: 'FAMILYPLANNINGMETHODTYPE',
 						}),
 					),
 				),
 				firstValueFrom(
 					wrapper(() =>
-						familyPlanningApi.getTypologies({
+						typologiesApi.getTypologies({
 							family: 'FAMILYPLANNINGVISITTYPE',
 						}),
 					),
@@ -284,7 +289,7 @@ export const FamilyPlanningActivity = () => {
 		} catch (requestError) {
 			setError(errorText(requestError));
 		}
-	}, [familyPlanningApi]);
+	}, [typologiesApi]);
 
 	useEffect(() => {
 		const initialFilters = defaultFilters();

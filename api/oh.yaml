@@ -456,6 +456,66 @@ paths:
                   $ref: "#/components/schemas/PermissionDTO"
       security:
       - bearerAuth: []
+  /typologies:
+    get:
+      tags:
+      - Typologies
+      operationId: getTypologies
+      parameters:
+      - name: family
+        in: query
+        required: false
+        schema:
+          type: string
+      responses:
+        "200":
+          description: OK
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/TypologyDTO"
+      security:
+      - bearerAuth: []
+    put:
+      tags:
+      - Typologies
+      operationId: updateTypology
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/TypologyDTO"
+        required: true
+      responses:
+        "200":
+          description: OK
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/TypologyDTO"
+      security:
+      - bearerAuth: []
+    post:
+      tags:
+      - Typologies
+      operationId: newTypology
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/TypologyDTO"
+        required: true
+      responses:
+        "201":
+          description: Created
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/TypologyDTO"
+      security:
+      - bearerAuth: []
   /suppliers:
     get:
       tags:
@@ -7479,25 +7539,6 @@ paths:
                 format: byte
       security:
       - bearerAuth: []
-  /typologies:
-    get:
-      tags:
-      - Family Planning
-      operationId: getTypologies
-      parameters:
-      - name: family
-        in: query
-        schema:
-          type: string
-      responses:
-        "200":
-          description: Typologies
-          content:
-            application/json:
-              schema:
-                type: array
-                items:
-                  $ref: "#/components/schemas/TypologyDTO"
   /familyplannings:
     get:
       tags:

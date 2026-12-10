@@ -21,6 +21,7 @@ import {
 	type FamilyPlanningVisitDTO,
 	type FamilyPlanningVisitRequestDTO,
 	type TypologyDTO,
+	TypologiesApi,
 } from '~/generated';
 import { useAppSelector } from '~/libraries/hooks/redux';
 import { PATHS } from '../../../../consts';
@@ -85,6 +86,10 @@ export const FamilyPlanningVisitsActivity = () => {
 	const { id } = useParams();
 	const planningId = Number(id);
 	const api = useMemo(() => new FamilyPlanningApi(customConfiguration()), []);
+	const typologiesApi = useMemo(
+		() => new TypologiesApi(customConfiguration()),
+		[],
+	);
 	const userCredentials = useAppSelector(
 		(state) => state.main.authentication.data,
 	);
@@ -149,13 +154,15 @@ export const FamilyPlanningVisitsActivity = () => {
 
 	useEffect(() => {
 		void firstValueFrom(
-			wrapper(() => api.getTypologies({ family: 'FAMILYPLANNINGVISITTYPE' })),
+			wrapper(() =>
+				typologiesApi.getTypologies({ family: 'FAMILYPLANNINGVISITTYPE' }),
+			),
 		)
 			.then(setVisitTypes)
 			.catch((requestError: unknown) =>
 				setError(getErrorMessage(requestError)),
 			);
-	}, [api]);
+	}, [typologiesApi]);
 
 	const visits = sortedVisits(record).filter((visit) => {
 		const date = dateOnly(visit.visitDate);
