@@ -18,10 +18,9 @@ describe('Family Planning Activity specs', () => {
 		cy.dataCy('fp-open-visits').click();
 
 		cy.url().should('include', '/maternity/family-planning/118/visits');
-		cy.dataCy('fp-visits-record').should(
-			'contain.text',
-			'Family planning record',
-		);
+		cy.dataCy('fp-visits-record')
+			.should('be.visible')
+			.and('contain.text', 'Eyenga Brigitte');
 		cy.dataCy('fp-visits').should(
 			'contain.text',
 			'Counselled, implant inserted',
