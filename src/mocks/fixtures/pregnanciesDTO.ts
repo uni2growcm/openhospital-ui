@@ -78,6 +78,7 @@ export const pregnanciesDTO: PregnancyDTO[] = [
 		miscarriages: 0,
 		riskLevel: PregnancyDTORiskLevelEnum.Medium,
 		status: PregnancyDTOStatusEnum.Completed,
+		outcomeDate: '2026-09-24T14:00:00',
 	},
 	{
 		id: 3016,
@@ -107,6 +108,7 @@ export const pregnanciesDTO: PregnancyDTO[] = [
 		miscarriages: 1,
 		riskLevel: PregnancyDTORiskLevelEnum.Low,
 		status: PregnancyDTOStatusEnum.Terminated,
+		outcomeDate: '2026-06-30T10:00:00',
 	},
 	{
 		id: 3014,

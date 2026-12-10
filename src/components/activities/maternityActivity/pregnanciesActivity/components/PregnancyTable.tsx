@@ -57,7 +57,8 @@ export const PregnancyTable: FC<IPregnancyTableProps> = ({
 			return (
 				<div className="pregnancies__gestational">
 					<span className="pregnancies__gestational__text">
-						{t('maternity.outcome.delivered')} {formatDate(record.outcomeDate)}
+						{t('maternity.outcome.delivered')}
+						{record.outcomeDate ? ` ${formatDate(record.outcomeDate)}` : ''}
 					</span>
 					<div className="pregnancies__progress">
 						<div
@@ -73,8 +74,8 @@ export const PregnancyTable: FC<IPregnancyTableProps> = ({
 			return (
 				<div className="pregnancies__gestational">
 					<span className="pregnancies__gestational__text">
-						{t('maternity.outcome.miscarriage')}{' '}
-						{formatDate(record.outcomeDate)}
+						{t('maternity.outcome.miscarriage')}
+						{record.outcomeDate ? ` ${formatDate(record.outcomeDate)}` : ''}
 					</span>
 					<div className="pregnancies__progress">
 						<div

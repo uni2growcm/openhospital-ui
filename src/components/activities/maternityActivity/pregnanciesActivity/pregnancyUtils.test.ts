@@ -49,6 +49,7 @@ describe('pregnancyUtils', () => {
 			riskLevel: PregnancyDTORiskLevelEnum.Medium,
 			status: PregnancyDTOStatusEnum.Ongoing,
 			nextVisitDate: '2026-10-15T09:00:00',
+			outcomeDate: '2026-09-24T14:00:00',
 		};
 
 		const record = mapPregnancyDtoToRecord(dto, ref);
@@ -58,6 +59,7 @@ describe('pregnancyUtils', () => {
 		expect(record.lmp).toBe('2026-01-10');
 		expect(record.edd).toBe('2026-10-17');
 		expect(record.nextVisit).toBe('2026-10-15');
+		expect(record.outcomeDate).toBe('2026-09-24');
 		expect(record.dueIn14Days).toBe(true);
 		expect(record.gestationalWeeks).toBe(39);
 		expect(record.gestationalDays).toBe(3);

@@ -68,6 +68,7 @@ export const mapPregnancyDtoToRecord = (
 		riskLevel: (dto.riskLevel ?? 'LOW') as PregnancyRiskLevel,
 		status: (dto.status ?? 'ONGOING') as PregnancyStatus,
 		nextVisit: dto.nextVisitDate ? extractIsoDate(dto.nextVisitDate) : undefined,
+		outcomeDate: dto.outcomeDate ? extractIsoDate(dto.outcomeDate) : undefined,
 		dueIn14Days,
 	};
 };

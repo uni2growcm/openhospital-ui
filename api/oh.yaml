@@ -10687,6 +10687,8 @@ components:
         nextVisitDate:
           type: string
           format: date
+        outcomeDate:
+          type: string
     PagePregnancyDTO:
       type: object
       properties:
