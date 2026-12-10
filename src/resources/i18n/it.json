@@ -1384,7 +1384,12 @@
 			"visits": "Visite",
 			"patient": "Profilo paziente",
 			"more": "Altre azioni"
-		}
+		},
+		"hiv_infants_subtitle": "Neonati esposti all'HIV",
+		"family_planning_subtitle": "Registro di pianificazione familiare: metodi, visite e follow-up",
+		"enrol_infant": "Registra neonato",
+		"register_report": "Report del registro",
+		"new_fp_record": "Nuovo record di pianificazione familiare"
 	},
 	"country": {
 		"id": "ID Paese",

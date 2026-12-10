@@ -615,7 +615,12 @@
 			"visits": "Ziara",
 			"patient": "Wasifu wa mgonjwa",
 			"more": "Vitendo zaidi"
-		}
+		},
+		"hiv_infants_subtitle": "Watoto wachanga walioathiriwa na VVU",
+		"family_planning_subtitle": "Rejesta ya uzazi wa mpango: njia, ziara na ufuatiliaji",
+		"enrol_infant": "Sajili mtoto mchanga",
+		"register_report": "Ripoti ya rejesta",
+		"new_fp_record": "Rekodi mpya ya uzazi wa mpango"
 	},
 	"errors": {
 		"articlefamily": {

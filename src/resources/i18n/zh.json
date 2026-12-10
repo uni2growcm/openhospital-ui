@@ -237,7 +237,12 @@
 			"visits": "随访",
 			"patient": "患者档案",
 			"more": "更多操作"
-		}
+		},
+		"hiv_infants_subtitle": "HIV 暴露婴儿",
+		"family_planning_subtitle": "计划生育登记册：方法、就诊和随访",
+		"enrol_infant": "登记婴儿",
+		"register_report": "登记册报告",
+		"new_fp_record": "新建计划生育记录"
 	},
 	"errors": {
 		"articlefamily": {

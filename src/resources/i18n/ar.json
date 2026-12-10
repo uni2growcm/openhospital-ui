@@ -615,7 +615,12 @@
 			"visits": "الزيارات",
 			"patient": "ملف المريضة",
 			"more": "المزيد"
-		}
+		},
+		"hiv_infants_subtitle": "الرضع المعرضون لفيروس نقص المناعة البشرية",
+		"family_planning_subtitle": "سجل تنظيم الأسرة: الوسائل والزيارات والمتابعة",
+		"enrol_infant": "تسجيل رضيع",
+		"register_report": "تقرير السجل",
+		"new_fp_record": "سجل جديد لتنظيم الأسرة"
 	},
 	"errors": {
 		"articlefamily": {

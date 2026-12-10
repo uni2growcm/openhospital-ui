@@ -1015,7 +1015,12 @@
 			"visits": "Vizitat",
 			"patient": "Profili i pacientes",
 			"more": "Më shumë veprime"
-		}
+		},
+		"hiv_infants_subtitle": "Foshnjat e ekspozuara ndaj HIV-it",
+		"family_planning_subtitle": "Regjistri i planifikimit familjar: metodat, vizitat dhe ndjekja",
+		"enrol_infant": "Regjistro foshnjën",
+		"register_report": "Raporti i regjistrit",
+		"new_fp_record": "Regjistrim i ri i planifikimit familjar"
 	},
 	"country": {
 		"id": "Country ID",

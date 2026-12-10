@@ -237,7 +237,12 @@
 			"visits": "Návštěvy",
 			"patient": "Profil pacientky",
 			"more": "Další akce"
-		}
+		},
+		"hiv_infants_subtitle": "Kojenci vystavení HIV",
+		"family_planning_subtitle": "Registr plánovaného rodičovství: metody, návštěvy a následná péče",
+		"enrol_infant": "Zaregistrovat kojence",
+		"register_report": "Zpráva registru",
+		"new_fp_record": "Nový záznam plánovaného rodičovství"
 	},
 	"errors": {
 		"articlefamily": {

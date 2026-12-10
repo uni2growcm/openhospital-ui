@@ -1367,7 +1367,12 @@
 			"visits": "ጉብኝቶች",
 			"patient": "የታካሚ መገለጫ",
 			"more": "ተጨማሪ"
-		}
+		},
+		"hiv_infants_subtitle": "ለኤች.አይ.ቪ የተጋለጡ ሕፃናት",
+		"family_planning_subtitle": "የቤተሰብ ምጣኔ መዝገብ፦ ዘዴዎች፣ ጉብኝቶች እና ክትትል",
+		"enrol_infant": "ሕፃን መዝግብ",
+		"register_report": "የመዝገብ ሪፖርት",
+		"new_fp_record": "አዲስ የቤተሰብ ምጣኔ መዝገብ"
 	},
 	"articleFamily": {
 		"id": "የዕቃ ቤተሰብ መለያ",

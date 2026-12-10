@@ -1460,7 +1460,12 @@
 			"visits": "Visites",
 			"patient": "Dossier patiente",
 			"more": "Plus d’actions"
-		}
+		},
+		"hiv_infants_subtitle": "Nourrissons exposés au VIH",
+		"family_planning_subtitle": "Registre de planning familiale : méthodes, visites et suivi",
+		"enrol_infant": "Inscrire un nourrisson",
+		"register_report": "Rapport du registre",
+		"new_fp_record": "Nouveau planning familiale"
 	},
 	"reductionPlan": {
 		"addReductionPlan": "Ajouter un plan de réduction",
