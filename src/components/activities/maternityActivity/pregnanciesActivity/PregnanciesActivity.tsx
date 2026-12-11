@@ -236,6 +236,14 @@ export const PregnanciesActivity: FC = () => {
 							onStatusChange={handleStatusChange}
 							onPageChange={setPage}
 							onPageSizeChange={setPageSize}
+							onEdit={(pregnancyId) =>
+								navigate(
+									PATHS.maternity_pregnancies_edit.replace(
+										':id',
+										String(pregnancyId),
+									),
+								)
+							}
 						/>
 					</div>
 				</div>
