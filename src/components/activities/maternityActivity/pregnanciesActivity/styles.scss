@@ -26,6 +26,7 @@
     align-items: center;
     padding: 16px 48px;
     width: 100%;
+    box-sizing: border-box;
     @include susy-media($smartphone) {
       padding: 8px 16px;
     }
@@ -36,6 +37,7 @@
     flex-direction: column;
     max-width: 1280px;
     width: 100%;
+    gap: 20px;
   }
 
   .pregnancies__header {
@@ -104,5 +106,420 @@
         background-color: darken($c-color-primary, 8%);
       }
     }
+  }
+
+  /* KPI Summary Cards */
+  .pregnancies__kpi-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 16px;
+    width: 100%;
+
+    @media (max-width: 1024px) {
+      grid-template-columns: repeat(2, 1fr);
+    }
+
+    @media (max-width: 600px) {
+      grid-template-columns: 1fr;
+    }
+  }
+
+  .pregnancies__kpi-card {
+    background-color: $c-white;
+    border: 1px solid #ece8e8;
+    border-radius: 10px;
+    padding: 18px 20px;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    box-shadow: 0 1px 2px rgba(3, 24, 51, 0.04);
+
+    &__label {
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.5px;
+      text-transform: uppercase;
+      color: $c-grey-light;
+    }
+
+    &__value {
+      font-size: 28px;
+      font-weight: 700;
+      line-height: 1.15;
+      color: $c-black;
+
+      &--danger {
+        color: $c-color-primary;
+      }
+    }
+
+    &__meta {
+      font-size: 12px;
+      color: $c-grey-light;
+    }
+  }
+
+  /* Filter Card */
+  .pregnancies__filters-card {
+    background-color: $c-white;
+    border: 1px solid #ece8e8;
+    border-radius: 10px;
+    padding: 18px 20px;
+    box-shadow: 0 1px 2px rgba(3, 24, 51, 0.04);
+  }
+
+  .pregnancies__filters-form {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+
+  .pregnancies__filters-row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-end;
+    gap: 12px;
+
+    &--extra {
+      padding-top: 12px;
+      border-top: 1px solid #f0eded;
+    }
+  }
+
+  .pregnancies__filter-group {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    min-width: 155px;
+    flex: 1 1 155px;
+
+    &--patient {
+      flex: 2.2 1 260px;
+    }
+
+    &--age {
+      max-width: 150px;
+      min-width: 110px;
+    }
+
+    label {
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.4px;
+      text-transform: uppercase;
+      color: $c-grey-light;
+    }
+
+    input,
+    select {
+      height: 38px;
+      padding: 0 12px;
+      border: 1px solid #d5d9e0;
+      border-radius: 6px;
+      font-size: 13px;
+      color: $c-black;
+      background-color: $c-white;
+      box-sizing: border-box;
+      outline: none;
+      width: 100%;
+
+      &:focus {
+        border-color: $c-black;
+      }
+    }
+  }
+
+  .pregnancies__search-input {
+    position: relative;
+    display: flex;
+    align-items: center;
+
+    &__icon {
+      position: absolute;
+      left: 10px;
+      color: $c-grey-light;
+      pointer-events: none;
+    }
+
+    input {
+      padding-left: 34px;
+    }
+  }
+
+  .pregnancies__filter-actions {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-shrink: 0;
+  }
+
+  .pregnancies__more-filters-toggle {
+    display: flex;
+    align-items: center;
+  }
+
+  .pregnancies__more-filters-btn {
+    background: none;
+    border: none;
+    padding: 0;
+    cursor: pointer;
+    font-size: 12px;
+    font-weight: 700;
+    color: $c-black;
+
+    &:hover {
+      text-decoration: underline;
+    }
+  }
+
+  /* Table Card */
+  .pregnancies__table-card {
+    background-color: $c-white;
+    border: 1px solid #ece8e8;
+    border-radius: 10px;
+    box-shadow: 0 1px 2px rgba(3, 24, 51, 0.04);
+    overflow: hidden;
+  }
+
+  .pregnancies__status-tabs {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 0 20px;
+    border-bottom: 1px solid #ece8e8;
+    overflow-x: auto;
+  }
+
+  .pregnancies__status-tab {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 14px 12px;
+    background: none;
+    border: none;
+    border-bottom: 2px solid transparent;
+    cursor: pointer;
+    font-size: 13px;
+    font-weight: 600;
+    color: $c-grey-light;
+    white-space: nowrap;
+
+    &:hover {
+      color: $c-black;
+    }
+
+    &__badge {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-width: 22px;
+      height: 20px;
+      padding: 0 6px;
+      border-radius: 999px;
+      font-size: 11px;
+      font-weight: 700;
+      background-color: #f0f2f5;
+      color: $c-grey-light;
+    }
+
+    &--active {
+      color: $c-black;
+      border-bottom-color: $c-color-primary;
+
+      .pregnancies__status-tab__badge {
+        background-color: $c-black;
+        color: $c-white;
+      }
+    }
+  }
+
+  .pregnancies__table-wrapper {
+    width: 100%;
+    overflow-x: auto;
+  }
+
+  .pregnancies__table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 13px;
+    color: $c-black;
+
+    thead {
+      background-color: #fafafa;
+      border-bottom: 1px solid #ece8e8;
+
+      th {
+        text-align: left;
+        padding: 12px 14px;
+        font-size: 11px;
+        font-weight: 700;
+        letter-spacing: 0.4px;
+        text-transform: uppercase;
+        color: $c-grey-light;
+        white-space: nowrap;
+      }
+    }
+
+    tbody {
+      tr {
+        border-bottom: 1px solid #f2efef;
+
+        &:hover {
+          background-color: #fcfafa;
+        }
+      }
+
+      td {
+        padding: 14px;
+        vertical-align: middle;
+        white-space: nowrap;
+      }
+    }
+
+    &__actions-col {
+      text-align: right !important;
+    }
+
+    &__empty {
+      text-align: center;
+      padding: 36px 16px !important;
+      color: $c-grey-light;
+      font-size: 14px;
+    }
+  }
+
+  .pregnancies__cell-id {
+    font-weight: 700;
+    color: $c-color-primary;
+  }
+
+  .pregnancies__patient {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+
+    &__name {
+      font-weight: 700;
+      color: $c-black;
+    }
+
+    &__meta {
+      font-size: 11px;
+      color: $c-grey-light;
+    }
+  }
+
+  .pregnancies__cell-edd--urgent {
+    font-weight: 700;
+    color: $c-color-primary;
+  }
+
+  .pregnancies__gestational {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+    min-width: 130px;
+
+    &__text {
+      font-size: 12px;
+      font-weight: 600;
+      color: $c-black;
+    }
+  }
+
+  .pregnancies__progress {
+    width: 110px;
+    height: 5px;
+    background-color: #e9ecf1;
+    border-radius: 999px;
+    overflow: hidden;
+
+    &__bar {
+      height: 100%;
+      border-radius: 999px;
+
+      &--normal {
+        background-color: $c-black;
+      }
+
+      &--danger {
+        background-color: $c-color-primary;
+      }
+
+      &--muted {
+        background-color: #cbd2dc;
+      }
+    }
+  }
+
+  .pregnancies__pill {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 3px 10px;
+    border-radius: 999px;
+    font-size: 11px;
+    font-weight: 700;
+
+    &--risk-high {
+      background-color: #fde8e8;
+      color: #c81e1e;
+    }
+
+    &--risk-medium {
+      background-color: #fef3c7;
+      color: #92400e;
+    }
+
+    &--risk-low {
+      background-color: #e8eef7;
+      color: #1e3a5f;
+    }
+
+    &--status-ongoing {
+      background-color: #dbeafe;
+      color: #1d4ed8;
+    }
+
+    &--status-completed {
+      background-color: #e5e7eb;
+      color: #374151;
+    }
+
+    &--status-terminated {
+      background-color: #374151;
+      color: $c-white;
+    }
+  }
+
+  .pregnancies__cell-next-visit {
+    color: $c-gray;
+  }
+
+  .pregnancies__cell-actions {
+    text-align: right;
+  }
+
+  .pregnancies__icon-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 30px;
+    height: 30px;
+    border: none;
+    background: transparent;
+    border-radius: 6px;
+    color: $c-gray;
+    cursor: pointer;
+
+    &:hover {
+      background-color: #f0f2f5;
+      color: $c-black;
+    }
+  }
+
+  /* Pagination Footer */
+  .pregnancies__pagination {
+    padding: 14px 20px;
   }
 }

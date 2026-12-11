@@ -18,6 +18,11 @@
 			"not_found": "Famille d'articles non trouvée.",
 			"integrity_violation": "Violation d'intégrité des données de la famille d'articles."
 		},
+		"typology": {
+			"code_exists": "Un type avec ce code existe déjà.",
+			"not_found": "Type non trouvé.",
+			"integrity_violation": "Violation d'intégrité des données du type."
+		},
 		"country": {
 			"isocode_exists": "Un pays avec ce code ISO existe déjà.",
 			"name_exists": "Un pays avec ce nom existe déjà.",
@@ -601,7 +606,7 @@
 		"continue": "Continuer ?",
 		"collapse_all": "Réduire la visualisation",
 		"expand_all": "Agrandir la visualisation",
-		"remainingchars": "Restant : {{actuel}} / {{max}}",
+		"remainingchars": "Restant : {{current}} / {{max}}",
 		"gohome": "Aller à la page d'accueil",
 		"gotopatientactivities": "Aller aux activités du patient",
 		"permissionDenied": "Permission refusée - Vous n'avez pas les privilèges requis pour accéder à ce contenu",
@@ -630,7 +635,19 @@
 		"printData": "Imprimer les données",
 		"saveandprint": "Enregistrer et imprimer",
 		"updateandprint": "Mettre à jour et imprimer",
-		"failedtodownloadthereport": "Échec de téléchargement du rapport"
+		"failedtodownloadthereport": "Échec de téléchargement du rapport",
+		"add": "Ajouter",
+		"edit": "Modifier",
+		"description": "Description",
+		"created": "Créé",
+		"updated": "Mis à jour",
+		"createdSuccessfully": "Élément créé avec succès",
+		"updatedSuccessfully": "Élément mis à jour avec succès",
+		"deletedSuccessfully": "Élément supprimé avec succès",
+		"typeCreated": "{{type}} créé",
+		"typeCreateSuccess": "Le {{type}} a été créé avec succès !",
+		"typeUpdated": "{{type}} mis à jour",
+		"typeUpdateSuccess": "Le {{type}} a été mis à jour avec succès !"
 	},
 	"permission": {
 		"denied": "Autorisation refusée",
@@ -1041,8 +1058,15 @@
 		"operations": "Types d'opération",
 		"medicals": "Types de médicament",
 		"chooseATypeToStart": "Choisissez un type pour commencer...",
-		"pregnantTreatment": "Types de traitement pour enceintes",
-		"deliveryResultType": "Types de résultats de livraison"
+		"pregnantTreatment": "Types de traitement pour femmes enceintes",
+		"deliveryResultType": "Types de résultats d'accouchement",
+		"visitTypes": "Types de visite",
+		"partnerTypes": "Types de partenaire",
+		"familyPlanningMethods": "Méthodes de planning familial",
+		"familyPlanningVisitTypes": "Types de visite de planning familial",
+		"hivTreatmentTypes": "Types de traitement VIH",
+		"tuberculosisRegimens": "Régimes antituberculeux",
+		"tuberculosisContacts": "Types de contact tuberculose"
 	},
 	"vaccineTypes": {
 		"code": "Code",
@@ -1406,6 +1430,61 @@
 		"export_excel": "Exporter Excel",
 		"reports": "Rapports",
 		"new_pregnancy": "Nouvelle grossesse",
+		"kpi": {
+			"ongoing_pregnancies": "Grossesses en cours",
+			"high_risk": "Haut risque",
+			"due_in_14_days": "À terme sous 14 jours",
+			"visits_this_week": "Visites cette semaine",
+			"and": "et"
+		},
+		"filters": {
+			"patient": "Patiente",
+			"patient_placeholder": "Nom ou code patient",
+			"lmp_from": "DDR du",
+			"lmp_to": "DDR au",
+			"risk_level": "Niveau de risque",
+			"all": "Tous",
+			"more_filters": "Plus de filtres : date d’enregistrement, tranche d’âge",
+			"registration_date_from": "Enregistrement du",
+			"registration_date_to": "Enregistrement au",
+			"age_from": "Âge min",
+			"age_to": "Âge max"
+		},
+		"risk": {
+			"high": "Élevé",
+			"medium": "Moyen",
+			"low": "Faible"
+		},
+		"status": {
+			"ongoing": "En cours",
+			"completed": "Terminée",
+			"terminated": "Interrompue"
+		},
+		"outcome": {
+			"delivered": "Accouchée",
+			"miscarriage": "Fausse couche"
+		},
+		"table": {
+			"id": "ID",
+			"patient": "Patiente",
+			"age": "Âge",
+			"lmp": "DDR",
+			"edd": "DPA",
+			"gestational_age": "Âge gestationnel",
+			"risk": "Risque",
+			"status": "Statut",
+			"next_visit": "Prochaine visite",
+			"actions": "Actions",
+			"weeks_short": "s",
+			"days_short": "j",
+			"total_pregnancies": "Total des grossesses"
+		},
+		"actions": {
+			"view": "Voir la grossesse",
+			"visits": "Visites",
+			"patient": "Dossier patiente",
+			"more": "Plus d’actions"
+		},
 		"hiv_infants_subtitle": "Nourrissons exposés au VIH",
 		"family_planning_subtitle": "Registre de planification familiale : méthodes, visites et suivi",
 		"enrol_infant": "Inscrire un nourrisson",

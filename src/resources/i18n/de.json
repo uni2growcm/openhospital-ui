@@ -18,6 +18,11 @@
 			"not_found": "Artikelfamilie nicht gefunden.",
 			"integrity_violation": "Datenintegritätsverletzung der Artikelfamilie."
 		},
+		"typology": {
+			"code_exists": "Ein Typ mit diesem Code existiert bereits.",
+			"not_found": "Typ nicht gefunden.",
+			"integrity_violation": "Datenintegritätsverletzung des Typs."
+		},
 		"country": {
 			"isocode_exists": "Ein Land mit diesem ISO-Code existiert bereits.",
 			"name_exists": "Ein Land mit diesem Namen existiert bereits.",
@@ -552,7 +557,20 @@
 		"value": "Wert",
 		"true": "Aktiv",
 		"false": "False",
-		"all": "Alle"
+		"all": "Alle",
+		"add": "Hinzufügen",
+		"edit": "Bearbeiten",
+		"description": "Beschreibung",
+		"created": "Erstellt",
+		"updated": "Aktualisiert",
+		"deleted": "Gelöscht",
+		"createdSuccessfully": "Element erfolgreich erstellt",
+		"updatedSuccessfully": "Element erfolgreich aktualisiert",
+		"deletedSuccessfully": "Element erfolgreich gelöscht",
+		"typeCreated": "{{type}} erstellt",
+		"typeCreateSuccess": "{{type}} wurde erfolgreich erstellt!",
+		"typeUpdated": "{{type}} aktualisiert",
+		"typeUpdateSuccess": "{{type}} wurde erfolgreich aktualisiert!"
 	},
 	"permission": {
 		"denied": "Zugriff verweigert",
@@ -961,6 +979,61 @@
 		"export_excel": "Excel exportieren",
 		"reports": "Berichte",
 		"new_pregnancy": "Neue Schwangerschaft",
+		"kpi": {
+			"ongoing_pregnancies": "Laufende Schwangerschaften",
+			"high_risk": "Hohes Risiko",
+			"due_in_14_days": "Fällig in 14 Tagen",
+			"visits_this_week": "Besuche diese Woche",
+			"and": "und"
+		},
+		"filters": {
+			"patient": "Patientin",
+			"patient_placeholder": "Name oder Patientencode",
+			"lmp_from": "LMP von",
+			"lmp_to": "LMP bis",
+			"risk_level": "Risikostufe",
+			"all": "Alle",
+			"more_filters": "Weitere Filter: Registrierungsdatum, Altersbereich",
+			"registration_date_from": "Registrierung von",
+			"registration_date_to": "Registrierung bis",
+			"age_from": "Mindestalter",
+			"age_to": "Höchstalter"
+		},
+		"risk": {
+			"high": "Hoch",
+			"medium": "Mittel",
+			"low": "Niedrig"
+		},
+		"status": {
+			"ongoing": "Laufend",
+			"completed": "Abgeschlossen",
+			"terminated": "Beendet"
+		},
+		"outcome": {
+			"delivered": "Entbunden",
+			"miscarriage": "Fehlgeburt"
+		},
+		"table": {
+			"id": "ID",
+			"patient": "Patientin",
+			"age": "Alter",
+			"lmp": "LMP",
+			"edd": "ET",
+			"gestational_age": "Gestationsalter",
+			"risk": "Risiko",
+			"status": "Status",
+			"next_visit": "Nächster Besuch",
+			"actions": "Aktionen",
+			"weeks_short": "W",
+			"days_short": "T",
+			"total_pregnancies": "Schwangerschaften gesamt"
+		},
+		"actions": {
+			"view": "Schwangerschaft anzeigen",
+			"visits": "Besuche",
+			"patient": "Patientenprofil",
+			"more": "Weitere Aktionen"
+		},
 		"hiv_infants_subtitle": "HIV-exponierte Säuglinge",
 		"family_planning_subtitle": "Familienplanungsregister: Methoden, Besuche und Nachsorge",
 		"enrol_infant": "Säugling aufnehmen",
@@ -1024,5 +1097,27 @@
 		"editItem": "Bearbeiten",
 		"saveItem": "Speichern",
 		"cancelEdit": "Abbrechen"
+	},
+	"types": {
+		"selectAType": "Typ auswählen",
+		"vaccines": "Impfstofftypen",
+		"exams": "Untersuchungstypen",
+		"admissions": "Aufnahmetypen",
+		"ages": "Alterstypen",
+		"diseases": "Krankheitstypen",
+		"discharges": "Entlassungstypen",
+		"deliveries": "Entbindungstypen",
+		"operations": "Operationstypen",
+		"medicals": "Medikamententypen",
+		"chooseATypeToStart": "Wählen Sie einen Typ, um zu beginnen...",
+		"pregnantTreatment": "Behandlungstypen für Schwangere",
+		"deliveryResultType": "Entbindungsergebnistypen",
+		"visitTypes": "Besuchstypen",
+		"partnerTypes": "Partnertypen",
+		"familyPlanningMethods": "Familienplanungsmethoden",
+		"familyPlanningVisitTypes": "Besuchstypen für Familienplanung",
+		"hivTreatmentTypes": "HIV-Behandlungstypen",
+		"tuberculosisRegimens": "Tuberkulose-Behandlungsschemata",
+		"tuberculosisContacts": "Tuberkulose-Kontakttypen"
 	}
 }

@@ -18,6 +18,11 @@
 			"not_found": "Famiglia di articoli non trovata.",
 			"integrity_violation": "Violazione dell'integrità dei dati della famiglia di articoli."
 		},
+		"typology": {
+			"code_exists": "Un tipo con questo codice esiste già.",
+			"not_found": "Tipo non trovato.",
+			"integrity_violation": "Violazione dell'integrità dei dati del tipo."
+		},
 		"country": {
 			"isocode_exists": "Un paese con questo codice ISO esiste già.",
 			"name_exists": "Un paese con questo nome esiste già.",
@@ -620,7 +625,19 @@
 		"cancelMessage": "Sei sicuro di voler annullare questa operazione? Tutti i dati non salvati andranno persi.",
 		"back": "Indietro",
 		"backToEdit": "No, continua a modificare",
-		"discardMessage": "Vuoi davvero annullare questa operazione? Tutti i dati non salvati andranno persi."
+		"discardMessage": "Vuoi davvero annullare questa operazione? Tutti i dati non salvati andranno persi.",
+		"add": "Aggiungi",
+		"edit": "Modifica",
+		"description": "Descrizione",
+		"created": "Creato",
+		"updated": "Aggiornato",
+		"createdSuccessfully": "Elemento creato con successo",
+		"updatedSuccessfully": "Elemento aggiornato con successo",
+		"deletedSuccessfully": "Elemento eliminato con successo",
+		"typeCreated": "{{type}} creato",
+		"typeCreateSuccess": "{{type}} creato con successo!",
+		"typeUpdated": "{{type}} aggiornato",
+		"typeUpdateSuccess": "{{type}} aggiornato con successo!"
 	},
 	"permission": {
 		"denied": "Autorizzazione negata",
@@ -1031,7 +1048,14 @@
 		"medicals": "Tipo di farmaco",
 		"chooseATypeToStart": "Scegli un tipo per iniziare",
 		"pregnantTreatment": "Tipo di trattamento per gravidanza",
-		"deliveryResultType": "Tipo di esito di parto"
+		"deliveryResultType": "Tipo di esito di parto",
+		"visitTypes": "Tipo di visita",
+		"partnerTypes": "Tipo di partner",
+		"familyPlanningMethods": "Metodi di pianificazione familiare",
+		"familyPlanningVisitTypes": "Tipo di visita di pianificazione familiare",
+		"hivTreatmentTypes": "Tipo di trattamento HIV",
+		"tuberculosisRegimens": "Regimi antitubercolari",
+		"tuberculosisContacts": "Tipo di contatto per la tubercolosi"
 	},
 	"vaccineTypes": {
 		"code": "Codice",
@@ -1330,6 +1354,61 @@
 		"export_excel": "Esporta Excel",
 		"reports": "Report",
 		"new_pregnancy": "Nuova gravidanza",
+		"kpi": {
+			"ongoing_pregnancies": "Gravidanze in corso",
+			"high_risk": "Alto rischio",
+			"due_in_14_days": "Termine entro 14 giorni",
+			"visits_this_week": "Visite questa settimana",
+			"and": "e"
+		},
+		"filters": {
+			"patient": "Paziente",
+			"patient_placeholder": "Nome o codice paziente",
+			"lmp_from": "UM dal",
+			"lmp_to": "UM al",
+			"risk_level": "Livello di rischio",
+			"all": "Tutti",
+			"more_filters": "Altri filtri: data di registrazione, fascia di età",
+			"registration_date_from": "Registrazione dal",
+			"registration_date_to": "Registrazione al",
+			"age_from": "Età min",
+			"age_to": "Età max"
+		},
+		"risk": {
+			"high": "Alto",
+			"medium": "Medio",
+			"low": "Basso"
+		},
+		"status": {
+			"ongoing": "In corso",
+			"completed": "Completata",
+			"terminated": "Interrotta"
+		},
+		"outcome": {
+			"delivered": "Partorito",
+			"miscarriage": "Aborto spontaneo"
+		},
+		"table": {
+			"id": "ID",
+			"patient": "Paziente",
+			"age": "Età",
+			"lmp": "UM",
+			"edd": "DPP",
+			"gestational_age": "Età gestazionale",
+			"risk": "Rischio",
+			"status": "Stato",
+			"next_visit": "Prossima visita",
+			"actions": "Azioni",
+			"weeks_short": "s",
+			"days_short": "g",
+			"total_pregnancies": "Totale gravidanze"
+		},
+		"actions": {
+			"view": "Visualizza gravidanza",
+			"visits": "Visite",
+			"patient": "Profilo paziente",
+			"more": "Altre azioni"
+		},
 		"hiv_infants_subtitle": "Neonati esposti all'HIV",
 		"family_planning_subtitle": "Registro di pianificazione familiare: metodi, visite e follow-up",
 		"enrol_infant": "Registra neonato",

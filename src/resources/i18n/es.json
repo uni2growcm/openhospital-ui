@@ -319,7 +319,20 @@
 		"lessthan": "The value must not exceed {{value}}.",
 		"confirm": "Confirm",
 		"invaliddate": "Invalid Date",
-		"outofrange": "Out of range"
+		"outofrange": "Out of range",
+		"add": "Añadir",
+		"edit": "Editar",
+		"description": "Descripción",
+		"created": "Creado",
+		"updated": "Actualizado",
+		"deleted": "Eliminado",
+		"createdSuccessfully": "Elemento creado con éxito",
+		"updatedSuccessfully": "Elemento actualizado con éxito",
+		"deletedSuccessfully": "Elemento eliminado con éxito",
+		"typeCreated": "{{type}} creado",
+		"typeCreateSuccess": "¡El {{type}} se ha creado con éxito!",
+		"typeUpdated": "{{type}} actualizado",
+		"typeUpdateSuccess": "¡El {{type}} se ha actualizado con éxito!"
 	},
 	"therapy": {
 		"newtherapy": "New Therapy",
@@ -561,6 +574,61 @@
 		"export_excel": "Exportar a Excel",
 		"reports": "Informes",
 		"new_pregnancy": "Nuevo embarazo",
+		"kpi": {
+			"ongoing_pregnancies": "Embarazos en curso",
+			"high_risk": "Alto riesgo",
+			"due_in_14_days": "Parto en 14 días",
+			"visits_this_week": "Visitas esta semana",
+			"and": "y"
+		},
+		"filters": {
+			"patient": "Paciente",
+			"patient_placeholder": "Nombre o código de paciente",
+			"lmp_from": "FUM desde",
+			"lmp_to": "FUM hasta",
+			"risk_level": "Nivel de riesgo",
+			"all": "Todos",
+			"more_filters": "Más filtros: fecha de registro, rango de edad",
+			"registration_date_from": "Registro desde",
+			"registration_date_to": "Registro hasta",
+			"age_from": "Edad mín.",
+			"age_to": "Edad máx."
+		},
+		"risk": {
+			"high": "Alto",
+			"medium": "Medio",
+			"low": "Bajo"
+		},
+		"status": {
+			"ongoing": "En curso",
+			"completed": "Completado",
+			"terminated": "Interrumpido"
+		},
+		"outcome": {
+			"delivered": "Parto",
+			"miscarriage": "Aborto espontáneo"
+		},
+		"table": {
+			"id": "ID",
+			"patient": "Paciente",
+			"age": "Edad",
+			"lmp": "FUM",
+			"edd": "FPP",
+			"gestational_age": "Edad gestacional",
+			"risk": "Riesgo",
+			"status": "Estado",
+			"next_visit": "Próxima visita",
+			"actions": "Acciones",
+			"weeks_short": "s",
+			"days_short": "d",
+			"total_pregnancies": "Total de embarazos"
+		},
+		"actions": {
+			"view": "Ver embarazo",
+			"visits": "Visitas",
+			"patient": "Perfil paciente",
+			"more": "Más acciones"
+		},
 		"hiv_infants_subtitle": "Lactantes expuestos al VIH",
 		"family_planning_subtitle": "Registro de planificación familiar: métodos, consultas y seguimiento",
 		"enrol_infant": "Inscribir lactante",
@@ -577,6 +645,11 @@
 			"code_exists": "Ya existe una familia de artículos con este código.",
 			"not_found": "Familia de artículos no encontrada.",
 			"integrity_violation": "Violación de integridad de datos de la familia de artículos."
+		},
+		"typology": {
+			"code_exists": "Ya existe un tipo con este código.",
+			"not_found": "Tipo no encontrado.",
+			"integrity_violation": "Violación de integridad de datos del tipo."
 		}
 	},
 	"articleFamily": {
@@ -687,5 +760,27 @@
 		"createSuccess": "¡El personal ha sido creado con éxito!",
 		"updateSuccess": "¡El personal {{code}} ha sido actualizado con éxito!",
 		"deleteSuccess": "¡El personal ha sido eliminado con éxito!"
+	},
+	"types": {
+		"selectAType": "Seleccionar un tipo",
+		"vaccines": "Tipos de vacuna",
+		"exams": "Tipos de examen",
+		"admissions": "Tipos de admisión",
+		"ages": "Tipos de edad",
+		"diseases": "Tipos de enfermedad",
+		"discharges": "Tipos de alta",
+		"deliveries": "Tipos de parto",
+		"operations": "Tipos de operación",
+		"medicals": "Tipos de medicamento",
+		"chooseATypeToStart": "Elija un tipo para comenzar...",
+		"pregnantTreatment": "Tipos de tratamiento para embarazadas",
+		"deliveryResultType": "Tipos de resultado de parto",
+		"visitTypes": "Tipos de visita",
+		"partnerTypes": "Tipos de pareja",
+		"familyPlanningMethods": "Métodos de planificación familiar",
+		"familyPlanningVisitTypes": "Tipos de visita de planificación familiar",
+		"hivTreatmentTypes": "Tipos de tratamiento de VIH",
+		"tuberculosisRegimens": "Pautas para tuberculosis",
+		"tuberculosisContacts": "Tipos de contacto de tuberculosis"
 	}
 }

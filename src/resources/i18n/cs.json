@@ -137,6 +137,20 @@
 		"patientregistrationsuccessfull": "The patient registration was successful.",
 		"somethingwrong": "Something went wrong, please retry later.",
 		"searchpatientinstruction": "If you don't have the patient ID, fill as many fields as possible and click search",
+		"code": "Kód",
+		"add": "Přidat",
+		"edit": "Upravit",
+		"description": "Popis",
+		"created": "Vytvořeno",
+		"updated": "Aktualizováno",
+		"deleted": "Smazáno",
+		"createdSuccessfully": "Položka byla úspěšně vytvořena",
+		"updatedSuccessfully": "Položka byla úspěšně aktualizována",
+		"deletedSuccessfully": "Položka byla úspěšně smazána",
+		"typeCreated": "{{type}} vytvořeno",
+		"typeCreateSuccess": "{{type}} byla úspěšně vytvořena!",
+		"typeUpdated": "{{type}} aktualizováno",
+		"typeUpdateSuccess": "{{type}} byla úspěšně aktualizována!",
 		"page": "Page",
 		"previous": "Previous",
 		"next": "Next",
@@ -183,6 +197,61 @@
 		"export_excel": "Exportovat do Excelu",
 		"reports": "Zprávy",
 		"new_pregnancy": "Nové těhotenství",
+		"kpi": {
+			"ongoing_pregnancies": "Probíhající těhotenství",
+			"high_risk": "Vysoké riziko",
+			"due_in_14_days": "Termín do 14 dnů",
+			"visits_this_week": "Návštěvy tento týden",
+			"and": "a"
+		},
+		"filters": {
+			"patient": "Pacientka",
+			"patient_placeholder": "Jméno nebo kód pacientky",
+			"lmp_from": "LMP od",
+			"lmp_to": "LMP do",
+			"risk_level": "Úroveň rizika",
+			"all": "Vše",
+			"more_filters": "Další filtry: datum registrace, věkové rozpětí",
+			"registration_date_from": "Registrace od",
+			"registration_date_to": "Registrace do",
+			"age_from": "Min. věk",
+			"age_to": "Max. věk"
+		},
+		"risk": {
+			"high": "Vysoké",
+			"medium": "Střední",
+			"low": "Nízké"
+		},
+		"status": {
+			"ongoing": "Probíhající",
+			"completed": "Dokončené",
+			"terminated": "Ukončené"
+		},
+		"outcome": {
+			"delivered": "Porod",
+			"miscarriage": "Potrat"
+		},
+		"table": {
+			"id": "ID",
+			"patient": "Pacientka",
+			"age": "Věk",
+			"lmp": "LMP",
+			"edd": "TP",
+			"gestational_age": "Gestační věk",
+			"risk": "Riziko",
+			"status": "Stav",
+			"next_visit": "Příští návštěva",
+			"actions": "Akce",
+			"weeks_short": "t",
+			"days_short": "d",
+			"total_pregnancies": "Celkem těhotenství"
+		},
+		"actions": {
+			"view": "Zobrazit těhotenství",
+			"visits": "Návštěvy",
+			"patient": "Profil pacientky",
+			"more": "Další akce"
+		},
 		"hiv_infants_subtitle": "Kojenci vystavení HIV",
 		"family_planning_subtitle": "Registr plánovaného rodičovství: metody, návštěvy a následná péče",
 		"enrol_infant": "Zaregistrovat kojence",
@@ -312,5 +381,27 @@
 		"createSuccess": "Personál byl úspěšně vytvořen!",
 		"updateSuccess": "Personál {{code}} byl úspěšně aktualizován!",
 		"deleteSuccess": "Personál byl úspěšně smazán!"
+	},
+	"types": {
+		"selectAType": "Vyberte typ",
+		"vaccines": "Typy očkování",
+		"exams": "Typy vyšetření",
+		"admissions": "Typy přijetí",
+		"ages": "Věkové skupiny",
+		"diseases": "Typy onemocnění",
+		"discharges": "Typy propuštění",
+		"deliveries": "Typy porodu",
+		"operations": "Typy operací",
+		"medicals": "Typy léků",
+		"chooseATypeToStart": "Vyberte typ pro začátek...",
+		"pregnantTreatment": "Typy léčby těhotných",
+		"deliveryResultType": "Typy výsledků porodu",
+		"visitTypes": "Typy návštěv",
+		"partnerTypes": "Typy partnerů",
+		"familyPlanningMethods": "Metody plánovaného rodičovství",
+		"familyPlanningVisitTypes": "Typy návštěv plánovaného rodičovství",
+		"hivTreatmentTypes": "Typy léčby HIV",
+		"tuberculosisRegimens": "Režimy léčby tuberkulózy",
+		"tuberculosisContacts": "Typy kontaktů s tuberkulózou"
 	}
 }

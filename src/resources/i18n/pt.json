@@ -319,7 +319,20 @@
 		"lessthan": "The value must not exceed {{value}}.",
 		"confirm": "Confirm",
 		"invaliddate": "Invalid Date",
-		"outofrange": "Out of range"
+		"outofrange": "Out of range",
+		"add": "Adicionar",
+		"edit": "Editar",
+		"description": "Descrição",
+		"created": "Criado",
+		"updated": "Atualizado",
+		"deleted": "Eliminado",
+		"createdSuccessfully": "Item criado com sucesso",
+		"updatedSuccessfully": "Item atualizado com sucesso",
+		"deletedSuccessfully": "Item eliminado com sucesso",
+		"typeCreated": "{{type}} criado",
+		"typeCreateSuccess": "O {{type}} foi criado com sucesso!",
+		"typeUpdated": "{{type}} atualizado",
+		"typeUpdateSuccess": "O {{type}} foi atualizado com sucesso!"
 	},
 	"therapy": {
 		"newtherapy": "New Therapy",
@@ -561,6 +574,61 @@
 		"export_excel": "Exportar Excel",
 		"reports": "Relatórios",
 		"new_pregnancy": "Nova gravidez",
+		"kpi": {
+			"ongoing_pregnancies": "Gravidezes em curso",
+			"high_risk": "Alto risco",
+			"due_in_14_days": "Parto em 14 dias",
+			"visits_this_week": "Consultas esta semana",
+			"and": "e"
+		},
+		"filters": {
+			"patient": "Paciente",
+			"patient_placeholder": "Nome ou código do paciente",
+			"lmp_from": "DUM de",
+			"lmp_to": "DUM até",
+			"risk_level": "Nível de risco",
+			"all": "Todos",
+			"more_filters": "Mais filtros: data de registo, faixa etária",
+			"registration_date_from": "Registo de",
+			"registration_date_to": "Registo até",
+			"age_from": "Idade mín.",
+			"age_to": "Idade máx."
+		},
+		"risk": {
+			"high": "Alto",
+			"medium": "Médio",
+			"low": "Baixo"
+		},
+		"status": {
+			"ongoing": "Em curso",
+			"completed": "Concluída",
+			"terminated": "Interrompida"
+		},
+		"outcome": {
+			"delivered": "Parto",
+			"miscarriage": "Aborto espontâneo"
+		},
+		"table": {
+			"id": "ID",
+			"patient": "Paciente",
+			"age": "Idade",
+			"lmp": "DUM",
+			"edd": "DPP",
+			"gestational_age": "Idade gestacional",
+			"risk": "Risco",
+			"status": "Estado",
+			"next_visit": "Próxima consulta",
+			"actions": "Ações",
+			"weeks_short": "s",
+			"days_short": "d",
+			"total_pregnancies": "Total de gravidezes"
+		},
+		"actions": {
+			"view": "Ver gravidez",
+			"visits": "Consultas",
+			"patient": "Perfil da paciente",
+			"more": "Mais ações"
+		},
 		"hiv_infants_subtitle": "Bebês expostos ao HIV",
 		"family_planning_subtitle": "Registro de planejamento familiar: métodos, consultas e acompanhamento",
 		"enrol_infant": "Inscrever bebê",
@@ -577,6 +645,11 @@
 			"code_exists": "Já existe uma família de artigos com este código.",
 			"not_found": "Família de artigos não encontrada.",
 			"integrity_violation": "Violação de integridade dos dados da família de artigos."
+		},
+		"typology": {
+			"code_exists": "Já existe um tipo com este código.",
+			"not_found": "Tipo não encontrado.",
+			"integrity_violation": "Violação de integridade dos dados do tipo."
 		}
 	},
 	"articleFamily": {
@@ -687,5 +760,27 @@
 		"createSuccess": "O pessoal foi criado com sucesso!",
 		"updateSuccess": "O pessoal {{code}} foi atualizado com sucesso!",
 		"deleteSuccess": "O pessoal foi excluído com sucesso!"
+	},
+	"types": {
+		"selectAType": "Selecione um tipo",
+		"vaccines": "Tipos de vacina",
+		"exams": "Tipos de exame",
+		"admissions": "Tipos de admissão",
+		"ages": "Tipos de idade",
+		"diseases": "Tipos de doença",
+		"discharges": "Tipos de alta",
+		"deliveries": "Tipos de parto",
+		"operations": "Tipos de operação",
+		"medicals": "Tipos de medicamento",
+		"chooseATypeToStart": "Escolha um tipo para começar...",
+		"pregnantTreatment": "Tipos de tratamento de gravidez",
+		"deliveryResultType": "Tipos de resultado de parto",
+		"visitTypes": "Tipos de visita",
+		"partnerTypes": "Tipos de parceiro",
+		"familyPlanningMethods": "Métodos de planeamento familiar",
+		"familyPlanningVisitTypes": "Tipos de visita de planeamento familiar",
+		"hivTreatmentTypes": "Tipos de tratamento de HIV",
+		"tuberculosisRegimens": "Regimes de tuberculose",
+		"tuberculosisContacts": "Tipos de contacto de tuberculose"
 	}
 }
