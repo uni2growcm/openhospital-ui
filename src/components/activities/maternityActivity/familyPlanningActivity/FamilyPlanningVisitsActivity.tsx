@@ -20,7 +20,7 @@ import {
 	type FamilyPlanningDTO,
 	type FamilyPlanningVisitDTO,
 	type FamilyPlanningVisitRequestDTO,
-	type TypologyDTO,
+	type FamilyPlanningTypologyDTO,
 	TypologiesApi,
 } from '~/generated';
 import { useAppSelector } from '~/libraries/hooks/redux';
@@ -94,7 +94,7 @@ export const FamilyPlanningVisitsActivity = () => {
 		(state) => state.main.authentication.data,
 	);
 	const [record, setRecord] = useState<FamilyPlanningDTO | null>(null);
-	const [visitTypes, setVisitTypes] = useState<TypologyDTO[]>([]);
+	const [visitTypes, setVisitTypes] = useState<FamilyPlanningTypologyDTO[]>([]);
 	const [visitFilters, setVisitFilters] =
 		useState<VisitFilters>(emptyVisitFilters);
 	const [appliedVisitFilters, setAppliedVisitFilters] =

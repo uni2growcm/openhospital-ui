@@ -25,7 +25,7 @@ import {
 	type FamilyPlanningVisitRequestDTO,
 	FPStatus,
 	type PatientDTO,
-	type TypologyDTO,
+	type FamilyPlanningTypologyDTO,
 	TypologiesApi,
 } from '~/generated';
 import { useAppSelector } from '~/libraries/hooks/redux';
@@ -195,8 +195,8 @@ export const FamilyPlanningActivity = () => {
 	pageSizeRef.current = pageSize;
 	const [totalPages, setTotalPages] = useState(0);
 	const [totalElements, setTotalElements] = useState(0);
-	const [methods, setMethods] = useState<TypologyDTO[]>([]);
-	const [visitTypes, setVisitTypes] = useState<TypologyDTO[]>([]);
+	const [methods, setMethods] = useState<FamilyPlanningTypologyDTO[]>([]);
+	const [visitTypes, setVisitTypes] = useState<FamilyPlanningTypologyDTO[]>([]);
 	const [selected, setSelected] = useState<FamilyPlanningDTO | null>(null);
 	const [loading, setLoading] = useState(true);
 	const [saving, setSaving] = useState(false);

@@ -475,7 +475,7 @@ paths:
               schema:
                 type: array
                 items:
-                  $ref: "#/components/schemas/TypologyDTO"
+                  $ref: "#/components/schemas/FamilyPlanningTypologyDTO"
       security:
       - bearerAuth: []
     put:
@@ -486,7 +486,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/TypologyDTO"
+              $ref: "#/components/schemas/FamilyPlanningTypologyDTO"
         required: true
       responses:
         "200":
@@ -494,7 +494,7 @@ paths:
           content:
             application/json:
               schema:
-                $ref: "#/components/schemas/TypologyDTO"
+                $ref: "#/components/schemas/FamilyPlanningTypologyDTO"
       security:
       - bearerAuth: []
     post:
@@ -505,7 +505,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/TypologyDTO"
+              $ref: "#/components/schemas/FamilyPlanningTypologyDTO"
         required: true
       responses:
         "201":
@@ -513,7 +513,7 @@ paths:
           content:
             application/json:
               schema:
-                $ref: "#/components/schemas/TypologyDTO"
+                $ref: "#/components/schemas/FamilyPlanningTypologyDTO"
       security:
       - bearerAuth: []
   /suppliers:
@@ -7810,7 +7810,7 @@ paths:
                 type: boolean
 components:
   schemas:
-    TypologyDTO:
+    FamilyPlanningTypologyDTO:
       type: object
       properties:
         code:
@@ -7819,6 +7819,10 @@ components:
           type: string
         family:
           type: string
+      required:
+      - code
+      - description
+      - family
     FPStatus:
       type: string
       enum:
@@ -7837,7 +7841,7 @@ components:
         status:
           $ref: "#/components/schemas/FPStatus"
         currentMethod:
-          $ref: "#/components/schemas/TypologyDTO"
+          $ref: "#/components/schemas/FamilyPlanningTypologyDTO"
         registrationDate:
           type: string
           format: date-time
@@ -7886,7 +7890,7 @@ components:
           type: integer
           format: int32
         method:
-          $ref: "#/components/schemas/TypologyDTO"
+          $ref: "#/components/schemas/FamilyPlanningTypologyDTO"
         startDate:
           type: string
           format: date
@@ -7908,7 +7912,7 @@ components:
           type: string
           format: date-time
         visitType:
-          $ref: "#/components/schemas/TypologyDTO"
+          $ref: "#/components/schemas/FamilyPlanningTypologyDTO"
         nextAppointmentDate:
           type: string
           format: date

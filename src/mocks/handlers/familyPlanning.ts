@@ -10,11 +10,11 @@ import {
 	type PatientDTO,
 	PatientDTOBloodTypeEnum,
 	PatientDTOSexEnum,
-	type TypologyDTO,
+	type FamilyPlanningTypologyDTO,
 } from '~/generated';
 import { http } from '../utils';
 
-export const methods: TypologyDTO[] = [
+export const methods: FamilyPlanningTypologyDTO[] = [
 	{
 		code: 'IMPLANT',
 		description: 'Implant',
@@ -32,7 +32,7 @@ export const methods: TypologyDTO[] = [
 	},
 ];
 
-export const visitTypes: TypologyDTO[] = [
+export const visitTypes: FamilyPlanningTypologyDTO[] = [
 	{
 		code: 'INITIATION',
 		description: 'Initiation',
