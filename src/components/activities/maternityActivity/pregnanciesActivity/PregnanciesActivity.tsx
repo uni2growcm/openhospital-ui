@@ -3,6 +3,7 @@ import DescriptionOutlinedIcon from '@mui/icons-material/DescriptionOutlined';
 import DownloadOutlinedIcon from '@mui/icons-material/DownloadOutlined';
 import { type FC, useEffect, useMemo, useState } from 'react';
 import { useTranslation } from 'react-i18next';
+import { useNavigate } from 'react-router-dom';
 import { resolveApiErrorMessage } from '~/libraries/apiUtils/resolveApiErrorMessage';
 import { useAppDispatch, useAppSelector } from '~/libraries/hooks/redux';
 import { PATHS } from '../../../../consts';
@@ -65,6 +66,7 @@ const buildBaseQueryParams = (
 export const PregnanciesActivity: FC = () => {
 	const { t } = useTranslation();
 	const dispatch = useAppDispatch();
+	const navigate = useNavigate();
 
 	const [draftFilters, setDraftFilters] = useState<PregnancyFilters>(
 		INITIAL_PREGNANCY_FILTERS,
@@ -233,6 +235,7 @@ export const PregnanciesActivity: FC = () => {
 							onStatusChange={handleStatusChange}
 							onPageChange={setPage}
 							onPageSizeChange={setPageSize}
+							onView={(id) => navigate(`${PATHS.maternity_pregnancies}/${id}`)}
 						/>
 					</div>
 				</div>

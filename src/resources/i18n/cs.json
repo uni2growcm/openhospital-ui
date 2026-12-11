@@ -256,7 +256,198 @@
 		"family_planning_subtitle": "Registr plánovaného rodičovství: metody, návštěvy a následná péče",
 		"enrol_infant": "Zaregistrovat kojence",
 		"register_report": "Zpráva registru",
-		"new_fp_record": "Nový záznam plánovaného rodičovství"
+		"new_fp_record": "Nový záznam plánovaného rodičovství",
+		"details": {
+			"subtitle": "Těhotenství #{{id}} · Kód {{code}} · {{age}} let · registrováno {{date}}",
+			"record_delivery": "Zaznamenat porod",
+			"new_visit": "Nová návštěva",
+			"gestational_age": "Gestační stáří",
+			"days_to_edd": "{{count}} dní do termínu",
+			"days_past_edd": "{{count}} dní po termínu",
+			"due_today": "Termín dnes",
+			"edd_from_lmp": "Termín (dle PM)",
+			"edd_ultrasound": "Termín (UZ)",
+			"visits_label": "Návštěvy",
+			"next_appointment": "Další kontrola",
+			"risk_badge": {
+				"low": "Nízké riziko",
+				"medium": "Střední riziko",
+				"high": "Vysoké riziko"
+			},
+			"trimester": {
+				"1": "1. trimestr",
+				"2": "2. trimestr",
+				"3": "3. trimestr",
+				"bar_1": "1. trimestr · 0–13 t",
+				"bar_2": "2. · 14–27 t",
+				"bar_3": "3. · 28–40 t"
+			},
+			"shortcuts": {
+				"admission": "Příjem",
+				"laboratory_exams": "Laboratorní vyšetření",
+				"therapy": "Terapie",
+				"vaccines": "Očkování",
+				"print_report": "Tisk zprávy"
+			},
+			"alert": {
+				"last_visit_prefix": "Poslední návštěva ({{date}}):",
+				"bp_value": "TK {{systolic}}/{{diastolic}} mmHg",
+				"proteinuria": "s proteinurií ({{value}})",
+				"edema": "a otoky ({{value}})",
+				"preeclampsia_advice": "Zkontrolujte preeklampsii a zvažte dřívější kontrolu."
+			},
+			"charts": {
+				"blood_pressure": "Krevní tlak",
+				"systolic": "Systolický",
+				"diastolic": "Diastolický",
+				"bp_limit": "Limit 140/90",
+				"fundal_height": "Výška fundu",
+				"measured_cm": "Naměřeno (cm)",
+				"expected_range": "Očekáváno (týdny ± 2 cm)",
+				"expected_min": "Očekávané min.",
+				"no_data": "Zatím bez měření."
+			},
+			"obstetric": {
+				"title": "Porodnická anamnéza",
+				"gravidity": "Gravidita",
+				"parity": "Parita",
+				"term_deliveries": "Porody v termínu (≥37 t)",
+				"preterm_deliveries": "Předčasné porody (<37 t)",
+				"miscarriages": "Potraty",
+				"stillbirths": "Mrtvě narození",
+				"living_children": "Žijící děti",
+				"deceased_children": "Zemřelé děti",
+				"desired_children": "Požadovaný počet dětí",
+				"last_child_age": "Věk posledního dítěte",
+				"breastfeeding": "Kojení"
+			},
+			"delivery": {
+				"title": "Porod",
+				"empty": "Pro toto těhotenství není zaznamenán porod.",
+				"date": "Datum porodu",
+				"mode": "Způsob",
+				"blood_loss": "Krevní ztráta",
+				"newborns": "Novorozenci",
+				"newborn": "Novorozenec",
+				"birth_declaration": "Hlášení o narození",
+				"birth_certificate": "Rodný list",
+				"docs_hint": "Dostupné po zaznamenání porodu s novorozencem."
+			},
+			"visits": {
+				"title": "Návštěvy",
+				"prenatal": "Prenatální",
+				"postnatal": "Postnatální",
+				"prenatal_short": "prenatální",
+				"postnatal_short": "postnatální",
+				"col_date": "Datum",
+				"col_type": "Typ",
+				"col_ga": "GS",
+				"col_weight": "Hmotnost",
+				"col_bp": "TK",
+				"col_fundal_ht": "Výška f.",
+				"col_fhr": "OP",
+				"col_presentation": "Poloha",
+				"col_oedema": "Otok",
+				"col_urine": "Moč B / C",
+				"empty": "Žádné návštěvy.",
+				"clinical_notes_prefix": "Klinické poznámky · {{date}}",
+				"no_notes": "Žádné klinické poznámky.",
+				"next_appointment": "Další kontrola",
+				"edit_visit": "Upravit návštěvu"
+			},
+			"units": {
+				"years_short": "r",
+				"months_short": "m"
+			}
+		},
+		"visit_form": {
+			"new_title": "Nová návštěva",
+			"edit_title": "Upravit návštěvu",
+			"subtitle_meta": "Pregnancy #{{id}} · G{{g}} P{{p}} · {{risk}}",
+			"ga_from_lmp": "{{weeks}} weeks {{days}} days (from LMP)",
+			"days_count": "{{count}} days",
+			"save_visit": "Uložit návštěvu",
+			"hypertension_title": "Hypertension",
+			"hypertension_desc": "BP is at or above 140/90. With proteinuria, consider pre-eclampsia and raise the risk level.",
+			"postnatal_info": "Postnatal visit: fetal measurements are hidden. Record the newborn's follow-up in the HIV Infant or vaccine screens when relevant.",
+			"dipstick_negative": "Negative",
+			"sections": {
+				"visit_info": "Visit information",
+				"mother": "Mother",
+				"fetus": "Fetus",
+				"examination": "Examination and tests",
+				"plan": "Plan"
+			},
+			"fields": {
+				"visit_date": "Visit date",
+				"typology": "Typology",
+				"days_since_delivery": "Days since delivery",
+				"weight": "Weight",
+				"bp_systolic": "BP systolic",
+				"bp_diastolic": "BP diastolic",
+				"temperature": "Temperature",
+				"oedema": "Oedema",
+				"conjunctiva": "Conjunctiva",
+				"lower_limbs": "Lower limbs",
+				"breasts": "Breasts",
+				"fundal_height": "Fundal height",
+				"abdominal_circ": "Abdominal circ.",
+				"fetal_heart_rate": "Fetal heart rate",
+				"cephalic_engagement": "Cephalic engagement",
+				"fetal_presentation": "Fetal presentation",
+				"urine_protein": "Urine protein (dipstick)",
+				"urine_glucose": "Urine glucose (dipstick)",
+				"vaginal_exam": "Vaginal exam",
+				"clinical_notes": "Clinical notes"
+			},
+			"placeholders": {
+				"select_typology": "Select a typology...",
+				"vaginal_exam": "Not performed"
+			},
+			"hints": {
+				"expected_fh": "Expected {{min}}–{{max}} cm",
+				"normal_fhr": "Normal 110–160"
+			},
+			"edema": {
+				"none": "None",
+				"mild": "Mild",
+				"moderate": "Moderate",
+				"severe": "Severe"
+			},
+			"conjunctiva": {
+				"normal": "Normal",
+				"pale": "Pale",
+				"jaundiced": "Jaundiced"
+			},
+			"engagement": {
+				"not_engaged": "Not engaged",
+				"engaged": "Engaged",
+				"high": "High"
+			},
+			"presentation": {
+				"cephalic": "Cephalic",
+				"breech": "Breech",
+				"transverse": "Transverse",
+				"other": "Other"
+			},
+			"presets": {
+				"plus_1w": "+1 week",
+				"plus_2w": "+2 weeks",
+				"plus_4w": "+4 weeks"
+			},
+			"errors": {
+				"visit_date_required": "Visit date is required.",
+				"visit_date_future": "Visit date cannot be in the future.",
+				"visit_date_before_pregnancy": "Visit date cannot be before pregnancy registration date.",
+				"typology_required": "Visit typology is required."
+			},
+			"visit_created": "Návštěva uložena",
+			"visit_updated": "Návštěva aktualizována",
+			"create_success": "Návštěva byla úspěšně uložena.",
+			"update_success": "Návštěva byla úspěšně aktualizována.",
+			"cancel_title": "Zrušit",
+			"cancel_confirm": "Opravdu chcete zrušit? Neuložené změny budou ztraceny."
+		}
 	},
 	"errors": {
 		"articlefamily": {

@@ -1489,7 +1489,198 @@
 		"family_planning_subtitle": "Registre de planning familiale : méthodes, visites et suivi",
 		"enrol_infant": "Inscrire un nourrisson",
 		"register_report": "Rapport du registre",
-		"new_fp_record": "Nouveau planning familiale"
+		"new_fp_record": "Nouveau planning familiale",
+		"details": {
+			"subtitle": "Grossesse #{{id}} · Code {{code}} · {{age}} ans · enregistrée le {{date}}",
+			"record_delivery": "Enregistrer l'accouchement",
+			"new_visit": "Nouvelle visite",
+			"gestational_age": "Âge gestationnel",
+			"days_to_edd": "{{count}} jours avant DPA",
+			"days_past_edd": "{{count}} jours après DPA",
+			"due_today": "Terme aujourd'hui",
+			"edd_from_lmp": "DPA (selon DDR)",
+			"edd_ultrasound": "DPA (échographie)",
+			"visits_label": "Visites",
+			"next_appointment": "Prochain rendez-vous",
+			"risk_badge": {
+				"low": "Risque faible",
+				"medium": "Risque moyen",
+				"high": "Haut risque"
+			},
+			"trimester": {
+				"1": "1er trimestre",
+				"2": "2e trimestre",
+				"3": "3e trimestre",
+				"bar_1": "1er trimestre · 0–13 s",
+				"bar_2": "2e · 14–27 s",
+				"bar_3": "3e · 28–40 s"
+			},
+			"shortcuts": {
+				"admission": "Admission",
+				"laboratory_exams": "Examens de laboratoire",
+				"therapy": "Thérapie",
+				"vaccines": "Vaccins",
+				"print_report": "Imprimer le rapport de grossesse"
+			},
+			"alert": {
+				"last_visit_prefix": "Dernière visite ({{date}}) :",
+				"bp_value": "TA {{systolic}}/{{diastolic}} mmHg",
+				"proteinuria": "avec protéinurie ({{value}})",
+				"edema": "et œdème ({{value}})",
+				"preeclampsia_advice": "Vérifier une pré-éclampsie et envisager un rendez-vous plus rapproché."
+			},
+			"charts": {
+				"blood_pressure": "Tension artérielle",
+				"systolic": "Systolique",
+				"diastolic": "Diastolique",
+				"bp_limit": "Limite 140/90",
+				"fundal_height": "Hauteur utérine",
+				"measured_cm": "Mesurée (cm)",
+				"expected_range": "Attendue (semaines ± 2 cm)",
+				"expected_min": "Minimum attendu",
+				"no_data": "Aucune mesure enregistrée."
+			},
+			"obstetric": {
+				"title": "Antécédents obstétricaux",
+				"gravidity": "Gestité",
+				"parity": "Parité",
+				"term_deliveries": "Accouchements à terme (≥37 s)",
+				"preterm_deliveries": "Accouchements prématurés (<37 s)",
+				"miscarriages": "Fausses couches",
+				"stillbirths": "Mort-nés",
+				"living_children": "Enfants vivants",
+				"deceased_children": "Enfants décédés",
+				"desired_children": "Enfants souhaités",
+				"last_child_age": "Âge du dernier enfant",
+				"breastfeeding": "Allaitement"
+			},
+			"delivery": {
+				"title": "Accouchement",
+				"empty": "Aucun accouchement enregistré pour cette grossesse.",
+				"date": "Date d'accouchement",
+				"mode": "Mode",
+				"blood_loss": "Pertes sanguines",
+				"newborns": "Nouveau-nés",
+				"newborn": "Nouveau-né",
+				"birth_declaration": "Déclaration de naissance",
+				"birth_certificate": "Certificat de naissance",
+				"docs_hint": "Disponible dès qu'un accouchement avec un nouveau-né est enregistré."
+			},
+			"visits": {
+				"title": "Visites",
+				"prenatal": "Prénatal",
+				"postnatal": "Postnatal",
+				"prenatal_short": "prénatale(s)",
+				"postnatal_short": "postnatale(s)",
+				"col_date": "Date",
+				"col_type": "Type",
+				"col_ga": "AG",
+				"col_weight": "Poids",
+				"col_bp": "TA",
+				"col_fundal_ht": "Hauteur ut.",
+				"col_fhr": "RCF",
+				"col_presentation": "Présentation",
+				"col_oedema": "Œdème",
+				"col_urine": "Urines P / G",
+				"empty": "Aucune visite enregistrée.",
+				"clinical_notes_prefix": "Notes cliniques · {{date}}",
+				"no_notes": "Aucune note clinique enregistrée pour cette visite.",
+				"next_appointment": "Prochain rendez-vous",
+				"edit_visit": "Modifier la visite"
+			},
+			"units": {
+				"years_short": "a",
+				"months_short": "m"
+			}
+		},
+		"visit_form": {
+			"new_title": "Nouvelle visite",
+			"edit_title": "Modifier la visite",
+			"subtitle_meta": "Grossesse #{{id}} · G{{g}} P{{p}} · {{risk}}",
+			"ga_from_lmp": "{{weeks}} semaines {{days}} jours (selon DDR)",
+			"days_count": "{{count}} jours",
+			"save_visit": "Enregistrer la visite",
+			"hypertension_title": "Hypertension",
+			"hypertension_desc": "TA supérieure ou égale à 140/90. En cas de protéinurie, suspecter une pré-éclampsie et relever le niveau de risque.",
+			"postnatal_info": "Visite postnatale : les mesures fœtales sont masquées. Enregistrez le suivi du nouveau-né dans les écrans VIH Nourrisson ou Vaccins si nécessaire.",
+			"dipstick_negative": "Négatif",
+			"sections": {
+				"visit_info": "Informations sur la visite",
+				"mother": "Mère",
+				"fetus": "Fœtus",
+				"examination": "Examen et tests",
+				"plan": "Suivi"
+			},
+			"fields": {
+				"visit_date": "Date de la visite",
+				"typology": "Typologie",
+				"days_since_delivery": "Jours depuis l'accouchement",
+				"weight": "Poids",
+				"bp_systolic": "TA systolique",
+				"bp_diastolic": "TA diastolique",
+				"temperature": "Température",
+				"oedema": "Œdème",
+				"conjunctiva": "Conjonctives",
+				"lower_limbs": "Membres inférieurs",
+				"breasts": "Seins",
+				"fundal_height": "Hauteur utérine",
+				"abdominal_circ": "Périmètre abdominal",
+				"fetal_heart_rate": "Rythme cardiaque fœtal",
+				"cephalic_engagement": "Engagement céphalique",
+				"fetal_presentation": "Présentation fœtale",
+				"urine_protein": "Protéinurie (bandelette)",
+				"urine_glucose": "Glycosurie (bandelette)",
+				"vaginal_exam": "Toucher vaginal",
+				"clinical_notes": "Notes cliniques"
+			},
+			"placeholders": {
+				"select_typology": "Sélectionner une typologie...",
+				"vaginal_exam": "Non réalisé"
+			},
+			"hints": {
+				"expected_fh": "Attendu {{min}}–{{max}} cm",
+				"normal_fhr": "Normal 110–160"
+			},
+			"edema": {
+				"none": "Aucun",
+				"mild": "Léger",
+				"moderate": "Modéré",
+				"severe": "Sévère"
+			},
+			"conjunctiva": {
+				"normal": "Normales",
+				"pale": "Pâles",
+				"jaundiced": "Ictériques"
+			},
+			"engagement": {
+				"not_engaged": "Non engagée",
+				"engaged": "Engagée",
+				"high": "Haute"
+			},
+			"presentation": {
+				"cephalic": "Céphalique",
+				"breech": "Siège",
+				"transverse": "Transverse",
+				"other": "Autre"
+			},
+			"presets": {
+				"plus_1w": "+1 semaine",
+				"plus_2w": "+2 semaines",
+				"plus_4w": "+4 semaines"
+			},
+			"errors": {
+				"visit_date_required": "La date de la visite est obligatoire.",
+				"visit_date_future": "La date de la visite ne peut pas être dans le futur.",
+				"visit_date_before_pregnancy": "La date de la visite ne peut pas être antérieure à l'enregistrement de la grossesse.",
+				"typology_required": "La typologie de la visite est obligatoire."
+			},
+			"visit_created": "Visite enregistrée",
+			"visit_updated": "Visite modifiée",
+			"create_success": "La visite a été enregistrée avec succès.",
+			"update_success": "La visite a été modifiée avec succès.",
+			"cancel_title": "Annuler",
+			"cancel_confirm": "Êtes-vous sûr de vouloir annuler ? Les modifications non enregistrées seront perdues."
+		}
 	},
 	"reductionPlan": {
 		"addReductionPlan": "Ajouter un plan de réduction",

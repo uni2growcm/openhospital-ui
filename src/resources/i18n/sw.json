@@ -633,7 +633,198 @@
 		"family_planning_subtitle": "Rejesta ya uzazi wa mpango: njia, ziara na ufuatiliaji",
 		"enrol_infant": "Sajili mtoto mchanga",
 		"register_report": "Ripoti ya rejesta",
-		"new_fp_record": "Rekodi mpya ya uzazi wa mpango"
+		"new_fp_record": "Rekodi mpya ya uzazi wa mpango",
+		"details": {
+			"subtitle": "Ujauzito #{{id}} · Msimbo {{code}} · miaka {{age}} · umesajiliwa {{date}}",
+			"record_delivery": "Rekodi kujifungua",
+			"new_visit": "Ziara mpya",
+			"gestational_age": "Umri wa ujauzito",
+			"days_to_edd": "Siku {{count}} hadi tarehe ya kujifungua",
+			"days_past_edd": "Siku {{count}} baada ya tarehe ya kujifungua",
+			"due_today": "Tarehe ya kujifungua leo",
+			"edd_from_lmp": "Tarehe ya kujifungua (LMP)",
+			"edd_ultrasound": "Tarehe ya kujifungua (Ultrasound)",
+			"visits_label": "Ziara",
+			"next_appointment": "Miadi ijayo",
+			"risk_badge": {
+				"low": "Hatari ndogo",
+				"medium": "Hatari ya kati",
+				"high": "Hatari kubwa"
+			},
+			"trimester": {
+				"1": "Muhula wa 1",
+				"2": "Muhula wa 2",
+				"3": "Muhula wa 3",
+				"bar_1": "Muhula 1 · 0–13 w",
+				"bar_2": "2 · 14–27 w",
+				"bar_3": "3 · 28–40 w"
+			},
+			"shortcuts": {
+				"admission": "Kulazwa",
+				"laboratory_exams": "Vipimo vya maabara",
+				"therapy": "Matibabu",
+				"vaccines": "Chanjo",
+				"print_report": "Chapisha ripoti"
+			},
+			"alert": {
+				"last_visit_prefix": "Ziara ya mwisho ({{date}}):",
+				"bp_value": "BP {{systolic}}/{{diastolic}} mmHg",
+				"proteinuria": "na protini mkojo ({{value}})",
+				"edema": "na uvimbe ({{value}})",
+				"preeclampsia_advice": "Chunguza kifafa cha mimba na panga miadi ya mapema."
+			},
+			"charts": {
+				"blood_pressure": "Shinikizo la damu",
+				"systolic": "Sistoliki",
+				"diastolic": "Diastoliki",
+				"bp_limit": "Kikomo 140/90",
+				"fundal_height": "Urefu wa mfuko wa uzazi",
+				"measured_cm": "Kipimo (cm)",
+				"expected_range": "Inayotarajiwa (wiki ± 2 cm)",
+				"expected_min": "Kiwango cha chini",
+				"no_data": "Hakuna vipimo bado."
+			},
+			"obstetric": {
+				"title": "Historia ya uzazi",
+				"gravidity": "Mimbaa",
+				"parity": "Uzazi",
+				"term_deliveries": "Kujifungua kwa wakati (≥37 w)",
+				"preterm_deliveries": "Kujifungua kabla ya wakati (<37 w)",
+				"miscarriages": "Mimbaa kuharibika",
+				"stillbirths": "Watoto waliozaliwa wafu",
+				"living_children": "Watoto hai",
+				"deceased_children": "Watoto waliofariki",
+				"desired_children": "Watoto wanaotakiwa",
+				"last_child_age": "Umri wa mtoto wa mwisho",
+				"breastfeeding": "Kunyonyesha"
+			},
+			"delivery": {
+				"title": "Kujifungua",
+				"empty": "Hakuna kujifungua kulikorekodiwa.",
+				"date": "Tarehe",
+				"mode": "Njia",
+				"blood_loss": "Kupoteza damu",
+				"newborns": "Watoto wachanga",
+				"newborn": "Mtoto mchanga",
+				"birth_declaration": "Tamko la kuzaliwa",
+				"birth_certificate": "Cheti cha kuzaliwa",
+				"docs_hint": "Inapatikana baada ya kurekodi kujifungua na mtoto mchanga."
+			},
+			"visits": {
+				"title": "Ziara",
+				"prenatal": "Kabla ya kujifungua",
+				"postnatal": "Baada ya kujifungua",
+				"prenatal_short": "kabla",
+				"postnatal_short": "baada",
+				"col_date": "Tarehe",
+				"col_type": "Aina",
+				"col_ga": "Umri",
+				"col_weight": "Uzito",
+				"col_bp": "BP",
+				"col_fundal_ht": "Urefu",
+				"col_fhr": "Mapigo",
+				"col_presentation": "Mkao",
+				"col_oedema": "Uvimbe",
+				"col_urine": "Mkojo P / G",
+				"empty": "Hakuna ziara.",
+				"clinical_notes_prefix": "Maelezo ya kliniki · {{date}}",
+				"no_notes": "Hakuna maelezo ya kliniki.",
+				"next_appointment": "Miadi ijayo",
+				"edit_visit": "Hariri ziara"
+			},
+			"units": {
+				"years_short": "mw",
+				"months_short": "m"
+			}
+		},
+		"visit_form": {
+			"new_title": "Ziara mpya",
+			"edit_title": "Hariri ziara",
+			"subtitle_meta": "Pregnancy #{{id}} · G{{g}} P{{p}} · {{risk}}",
+			"ga_from_lmp": "{{weeks}} weeks {{days}} days (from LMP)",
+			"days_count": "{{count}} days",
+			"save_visit": "Hifadhi ziara",
+			"hypertension_title": "Hypertension",
+			"hypertension_desc": "BP is at or above 140/90. With proteinuria, consider pre-eclampsia and raise the risk level.",
+			"postnatal_info": "Postnatal visit: fetal measurements are hidden. Record the newborn's follow-up in the HIV Infant or vaccine screens when relevant.",
+			"dipstick_negative": "Negative",
+			"sections": {
+				"visit_info": "Visit information",
+				"mother": "Mother",
+				"fetus": "Fetus",
+				"examination": "Examination and tests",
+				"plan": "Plan"
+			},
+			"fields": {
+				"visit_date": "Visit date",
+				"typology": "Typology",
+				"days_since_delivery": "Days since delivery",
+				"weight": "Weight",
+				"bp_systolic": "BP systolic",
+				"bp_diastolic": "BP diastolic",
+				"temperature": "Temperature",
+				"oedema": "Oedema",
+				"conjunctiva": "Conjunctiva",
+				"lower_limbs": "Lower limbs",
+				"breasts": "Breasts",
+				"fundal_height": "Fundal height",
+				"abdominal_circ": "Abdominal circ.",
+				"fetal_heart_rate": "Fetal heart rate",
+				"cephalic_engagement": "Cephalic engagement",
+				"fetal_presentation": "Fetal presentation",
+				"urine_protein": "Urine protein (dipstick)",
+				"urine_glucose": "Urine glucose (dipstick)",
+				"vaginal_exam": "Vaginal exam",
+				"clinical_notes": "Clinical notes"
+			},
+			"placeholders": {
+				"select_typology": "Select a typology...",
+				"vaginal_exam": "Not performed"
+			},
+			"hints": {
+				"expected_fh": "Expected {{min}}–{{max}} cm",
+				"normal_fhr": "Normal 110–160"
+			},
+			"edema": {
+				"none": "None",
+				"mild": "Mild",
+				"moderate": "Moderate",
+				"severe": "Severe"
+			},
+			"conjunctiva": {
+				"normal": "Normal",
+				"pale": "Pale",
+				"jaundiced": "Jaundiced"
+			},
+			"engagement": {
+				"not_engaged": "Not engaged",
+				"engaged": "Engaged",
+				"high": "High"
+			},
+			"presentation": {
+				"cephalic": "Cephalic",
+				"breech": "Breech",
+				"transverse": "Transverse",
+				"other": "Other"
+			},
+			"presets": {
+				"plus_1w": "+1 week",
+				"plus_2w": "+2 weeks",
+				"plus_4w": "+4 weeks"
+			},
+			"errors": {
+				"visit_date_required": "Visit date is required.",
+				"visit_date_future": "Visit date cannot be in the future.",
+				"visit_date_before_pregnancy": "Visit date cannot be before pregnancy registration date.",
+				"typology_required": "Visit typology is required."
+			},
+			"visit_created": "Ziara imehifadhiwa",
+			"visit_updated": "Ziara imesasishwa",
+			"create_success": "Ziara imehifadhiwa kikamilifu.",
+			"update_success": "Ziara imesasishwa kikamilifu.",
+			"cancel_title": "Ghairi",
+			"cancel_confirm": "Una uhakika unataka kughairi? Mabadiliko ambayo hayajahifadhiwa yatapotea."
+		}
 	},
 	"errors": {
 		"articlefamily": {

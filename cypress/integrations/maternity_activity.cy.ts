@@ -92,4 +92,47 @@ describe('Maternity Activity specs', () => {
 		cy.dataCy('filter-search-button').click();
 		cy.dataCy('pregnancies-table').find('tbody tr').should('have.length', 2);
 	});
+
+	it('should navigate to pregnancy details page and display summary, charts, history and visits', () => {
+		cy.authenticate('/maternity/pregnancies');
+		cy.dataCy('pregnancy-view-3021').should('be.visible').click();
+		cy.url().should('include', '/maternity/pregnancies/3021');
+		cy.dataCy('pregnancy-details-activity').should('be.visible');
+		cy.dataCy('pregnancy-details-patient-name').should(
+			'contain.text',
+			'Mbida Christelle',
+		);
+		cy.dataCy('pregnancy-details-risk-pill').should(
+			'contain.text',
+			'High risk',
+		);
+		cy.dataCy('pregnancy-details-status-pill').should(
+			'contain.text',
+			'Ongoing',
+		);
+		cy.dataCy('pregnancy-details-alert').should('be.visible');
+		cy.dataCy('pregnancy-details-ga-card').should('be.visible');
+		cy.dataCy('pregnancy-details-bp-chart').should('be.visible');
+		cy.dataCy('pregnancy-details-fh-chart').should('be.visible');
+		cy.dataCy('pregnancy-details-obstetric-card')
+			.should('be.visible')
+			.and('contain.text', 'G3')
+			.and('contain.text', 'P2');
+		cy.dataCy('pregnancy-details-delivery-card').should('be.visible');
+		cy.dataCy('pregnancy-details-visits-table')
+			.find('tbody tr')
+			.should('have.length', 4);
+		cy.dataCy('pregnancy-details-clinical-notes').should(
+			'contain.text',
+			'Raised BP with proteinuria',
+		);
+		cy.dataCy('visits-filter-postnatal').click();
+		cy.dataCy('pregnancy-details-visits-table')
+			.find('tbody tr')
+			.should('have.length', 1);
+		cy.dataCy('visits-filter-all').click();
+		cy.dataCy('pregnancy-details-visits-table')
+			.find('tbody tr')
+			.should('have.length', 4);
+	});
 });

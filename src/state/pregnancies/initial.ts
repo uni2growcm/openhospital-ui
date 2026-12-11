@@ -4,4 +4,11 @@ import type { IPregnancyState } from './types';
 export const initial: IPregnancyState = {
 	search: new ApiResponse({ status: 'IDLE' }),
 	stats: new ApiResponse({ status: 'IDLE' }),
+	detail: new ApiResponse({ status: 'IDLE' }),
+	visits: new ApiResponse({ status: 'IDLE' }),
+	delivery: new ApiResponse({ status: 'IDLE' }),
+	visitDetail: new ApiResponse({ status: 'IDLE' }),
+	createVisit: new ApiResponse({ status: 'IDLE' }),
+	updateVisit: new ApiResponse({ status: 'IDLE' }),
+	visitTypologies: new ApiResponse({ status: 'IDLE' }),
 };

@@ -1,0 +1,810 @@
+@import "../../../../styles/variables";
+@import "../../../../../node_modules/susy/sass/susy";
+
+.pregnancy-details {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+
+  .pregnancy-details__background {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    background-color: $c-color-secondary;
+    flex: 1 0 auto;
+    padding: 24px 0 48px;
+  }
+
+  .pregnancy-details__content {
+    width: 100%;
+    max-width: 1320px;
+    padding: 0 24px;
+    box-sizing: border-box;
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+  }
+
+  .pregnancy-details__loading {
+    display: flex;
+    justify-content: center;
+    padding: 64px 0;
+  }
+
+  .pregnancy-details__error {
+    width: 100%;
+  }
+
+  /* Header */
+  .pregnancy-details__header-wrap {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+
+  .pregnancy-details__header {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 16px;
+    flex-wrap: wrap;
+  }
+
+  .pregnancy-details__header-left {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+  }
+
+  .pregnancy-details__back-btn {
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    border: 1px solid #e2e8f0;
+    background: $c-white;
+    color: $c-black;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    flex-shrink: 0;
+    transition: background-color 0.15s ease, border-color 0.15s ease;
+
+    &:hover {
+      background: #f8fafc;
+      border-color: #cbd5e1;
+    }
+  }
+
+  .pregnancy-details__identity {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+  }
+
+  .pregnancy-details__title-row {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    flex-wrap: wrap;
+  }
+
+  .pregnancy-details__patient-name {
+    margin: 0;
+    font-size: 22px;
+    font-weight: 700;
+    color: #0f172a;
+    line-height: 1.25;
+  }
+
+  .pregnancy-details__subtitle {
+    margin: 0;
+    font-size: 13px;
+    color: #64748b;
+  }
+
+  .pregnancy-details__pill {
+    display: inline-flex;
+    align-items: center;
+    padding: 3px 10px;
+    border-radius: 999px;
+    font-size: 12px;
+    font-weight: 600;
+    line-height: 1.3;
+
+    &--risk-high {
+      background: #fee2e2;
+      color: #b91c1c;
+    }
+
+    &--risk-medium {
+      background: #fef3c7;
+      color: #b45309;
+    }
+
+    &--risk-low {
+      background: #e0e7ff;
+      color: #3730a3;
+    }
+
+    &--status-ongoing {
+      background: #dbeafe;
+      color: #1d4ed8;
+    }
+
+    &--status-completed {
+      background: #dcfce7;
+      color: #15803d;
+    }
+
+    &--status-terminated {
+      background: #1e293b;
+      color: $c-white;
+    }
+  }
+
+  .pregnancy-details__header-actions {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    flex-wrap: wrap;
+  }
+
+  .pregnancy-details__btn-outline {
+    background: $c-white !important;
+    color: #0f172a !important;
+    border: 1px solid #d1d5db !important;
+    border-radius: 8px !important;
+    text-transform: none !important;
+    font-weight: 600 !important;
+    padding: 7px 14px !important;
+    gap: 6px;
+    box-shadow: none !important;
+  }
+
+  .pregnancy-details__btn-dark {
+    background: #0f172a !important;
+    color: $c-white !important;
+    border-radius: 8px !important;
+    text-transform: none !important;
+    font-weight: 600 !important;
+    padding: 8px 16px !important;
+    box-shadow: none !important;
+
+    &:hover {
+      background: #1e293b !important;
+    }
+  }
+
+  .pregnancy-details__btn-primary {
+    border-radius: 8px !important;
+    text-transform: none !important;
+    font-weight: 600 !important;
+    padding: 8px 16px !important;
+    gap: 4px;
+    box-shadow: none !important;
+  }
+
+  /* Shortcuts row */
+  .pregnancy-details__shortcuts {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+
+  .pregnancy-details__shortcut-btn {
+    background: $c-white;
+    color: #0f172a;
+    border: 1px solid #d1d5db;
+    border-radius: 8px;
+    padding: 7px 14px;
+    font-size: 13px;
+    font-weight: 500;
+    cursor: pointer;
+    transition: background-color 0.15s ease, border-color 0.15s ease;
+
+    &:hover:not(:disabled) {
+      background: #f8fafc;
+      border-color: #94a3b8;
+    }
+
+    &:disabled {
+      opacity: 0.5;
+      cursor: not-allowed;
+    }
+  }
+
+  /* Clinical alert banner */
+  .pregnancy-details__alert {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 12px 16px;
+    border-radius: 8px;
+    background: #fef2f2;
+    border: 1px solid #fca5a5;
+    color: #991b1b;
+  }
+
+  .pregnancy-details__alert-icon {
+    color: #dc2626;
+    font-size: 20px !important;
+    flex-shrink: 0;
+  }
+
+  .pregnancy-details__alert-text {
+    margin: 0;
+    font-size: 13px;
+    line-height: 1.45;
+  }
+
+  /* Generic Card */
+  .pregnancy-details__card {
+    background: $c-white;
+    border: 1px solid #e5e7eb;
+    border-radius: 12px;
+    padding: 20px 24px;
+    box-shadow: 0 1px 2px rgba(15, 23, 42, 0.04);
+  }
+
+  .pregnancy-details__card-title {
+    margin: 0 0 12px;
+    font-size: 16px;
+    font-weight: 700;
+    color: #0f172a;
+  }
+
+  .pregnancy-details__label {
+    display: block;
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    color: #64748b;
+  }
+
+  .pregnancy-details__text-danger {
+    color: #dc2626;
+  }
+
+  /* Gestational Age Card */
+  .pregnancy-details__ga-card {
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+  }
+
+  .pregnancy-details__ga-top {
+    display: flex;
+    align-items: center;
+    gap: 28px;
+    flex-wrap: wrap;
+  }
+
+  .pregnancy-details__ga-metric {
+    min-width: 190px;
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+  }
+
+  .pregnancy-details__ga-value {
+    font-size: 32px;
+    font-weight: 800;
+    color: #0f172a;
+    line-height: 1.1;
+  }
+
+  .pregnancy-details__ga-unit {
+    font-size: 18px;
+    font-weight: 700;
+  }
+
+  .pregnancy-details__ga-sub {
+    font-size: 13px;
+    color: #64748b;
+  }
+
+  .pregnancy-details__trimester-wrap {
+    flex: 1 1 320px;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+
+  .pregnancy-details__trimester-bar {
+    width: 100%;
+    height: 10px;
+    border-radius: 999px;
+    background: #eef2f6;
+    overflow: hidden;
+  }
+
+  .pregnancy-details__trimester-fill {
+    height: 100%;
+    border-radius: 999px;
+    background: #0f172a;
+    transition: width 0.3s ease;
+
+    &--danger {
+      background: #dc2626;
+    }
+
+    &--muted {
+      background: #94a3b8;
+    }
+  }
+
+  .pregnancy-details__trimester-ticks {
+    display: grid;
+    grid-template-columns: 32.5% 35% 32.5%;
+    font-size: 11px;
+    color: #64748b;
+  }
+
+  .pregnancy-details__trimester-tick {
+    border-left: 1px solid #cbd5e1;
+    padding-left: 8px;
+  }
+
+  .pregnancy-details__ga-summary {
+    display: grid;
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    gap: 16px;
+    padding-top: 16px;
+    border-top: 1px solid #f1f5f9;
+
+    @include susy-media($narrow) {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+
+  .pregnancy-details__ga-item {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+  }
+
+  .pregnancy-details__ga-item-value {
+    font-size: 14px;
+    font-weight: 700;
+    color: #0f172a;
+
+    &.pregnancy-details__text-danger {
+      color: #dc2626;
+    }
+  }
+
+  /* Main 2-column layout */
+  .pregnancy-details__grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 320px;
+    gap: 16px;
+    align-items: start;
+
+    @include susy-media($tablet_land) {
+      grid-template-columns: 1fr;
+    }
+  }
+
+  .pregnancy-details__main-col {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    min-width: 0;
+  }
+
+  .pregnancy-details__side-col {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+  }
+
+  /* Charts */
+  .pregnancy-details__charts-row {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 16px;
+
+    @include susy-media($narrow) {
+      grid-template-columns: 1fr;
+    }
+  }
+
+  .pregnancy-details__chart-card {
+    display: flex;
+    flex-direction: column;
+  }
+
+  .pregnancy-details__chart-legend {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    flex-wrap: wrap;
+    margin-bottom: 10px;
+    font-size: 12px;
+    color: #64748b;
+  }
+
+  .pregnancy-details__legend-item {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+  }
+
+  .pregnancy-details__legend-dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+
+    &--navy {
+      background: #0f172a;
+    }
+
+    &--amber {
+      background: #d99b26;
+    }
+  }
+
+  .pregnancy-details__legend-dash {
+    width: 14px;
+    border-top: 2px dashed #dc2626;
+  }
+
+  .pregnancy-details__legend-band {
+    width: 14px;
+    height: 8px;
+    border-radius: 2px;
+    background: rgba(59, 130, 246, 0.22);
+  }
+
+  .pregnancy-details__chart-canvas {
+    position: relative;
+    height: 170px;
+    width: 100%;
+  }
+
+  .pregnancy-details__chart-empty {
+    height: 150px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #94a3b8;
+    font-size: 13px;
+    background: #f8fafc;
+    border-radius: 8px;
+  }
+
+  /* Obstetric history card */
+  .pregnancy-details__gp-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 10px;
+    margin-bottom: 16px;
+  }
+
+  .pregnancy-details__gp-box {
+    background: #0f172a;
+    color: $c-white;
+    border-radius: 10px;
+    padding: 12px 14px;
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+  }
+
+  .pregnancy-details__gp-label {
+    font-size: 12px;
+    color: #cbd5e1;
+  }
+
+  .pregnancy-details__gp-value {
+    font-size: 24px;
+    font-weight: 800;
+    line-height: 1.2;
+  }
+
+  .pregnancy-details__kv-list {
+    margin: 0;
+    display: flex;
+    flex-direction: column;
+  }
+
+  .pregnancy-details__kv-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 7px 0;
+    border-bottom: 1px solid #f1f5f9;
+    font-size: 13px;
+
+    &:last-child {
+      border-bottom: none;
+    }
+
+    dt {
+      color: #475569;
+    }
+
+    dd {
+      margin: 0;
+      font-weight: 700;
+      color: #0f172a;
+    }
+  }
+
+  /* Delivery card */
+  .pregnancy-details__delivery-empty {
+    border: 1.5px dashed #cbd5e1;
+    border-radius: 10px;
+    padding: 20px 16px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    gap: 10px;
+    margin-bottom: 14px;
+  }
+
+  .pregnancy-details__delivery-icon {
+    font-size: 28px !important;
+    color: #94a3b8;
+  }
+
+  .pregnancy-details__delivery-empty-text {
+    margin: 0;
+    font-size: 13px;
+    color: #64748b;
+  }
+
+  .pregnancy-details__delivery-cta {
+    width: 100%;
+  }
+
+  .pregnancy-details__delivery-summary {
+    margin-bottom: 14px;
+  }
+
+  .pregnancy-details__newborns-list {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    margin-top: 10px;
+  }
+
+  .pregnancy-details__newborn-item {
+    background: #f8fafc;
+    border: 1px solid #e2e8f0;
+    border-radius: 8px;
+    padding: 8px 10px;
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    font-size: 12px;
+    color: #475569;
+
+    strong {
+      color: #0f172a;
+      font-size: 13px;
+    }
+  }
+
+  .pregnancy-details__delivery-docs {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 8px;
+  }
+
+  .pregnancy-details__doc-btn {
+    padding: 8px 10px;
+    border-radius: 8px;
+    border: 1px solid #d1d5db;
+    background: $c-white;
+    color: #0f172a;
+    font-size: 12px;
+    font-weight: 600;
+    cursor: pointer;
+
+    &:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
+    }
+  }
+
+  .pregnancy-details__delivery-hint {
+    margin: 8px 0 0;
+    font-size: 11px;
+    color: #94a3b8;
+    text-align: center;
+  }
+
+  /* Visits table card */
+  .pregnancy-details__visits-card {
+    padding: 0;
+    overflow: hidden;
+  }
+
+  .pregnancy-details__visits-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 18px 24px 14px;
+    gap: 12px;
+    flex-wrap: wrap;
+
+    .pregnancy-details__card-title {
+      margin: 0;
+    }
+  }
+
+  .pregnancy-details__phase-tabs {
+    display: inline-flex;
+    border: 1px solid #d1d5db;
+    border-radius: 8px;
+    overflow: hidden;
+  }
+
+  .pregnancy-details__phase-tab {
+    border: none;
+    background: $c-white;
+    color: #334155;
+    padding: 6px 14px;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+    border-right: 1px solid #e2e8f0;
+    transition: background-color 0.15s ease, color 0.15s ease;
+
+    &:last-child {
+      border-right: none;
+    }
+
+    &--active {
+      background: #0f172a;
+      color: $c-white;
+    }
+  }
+
+  .pregnancy-details__table-wrapper {
+    width: 100%;
+    overflow-x: auto;
+  }
+
+  .pregnancy-details__table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 13px;
+
+    th {
+      text-align: left;
+      padding: 10px 14px;
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      color: #64748b;
+      border-top: 1px solid #f1f5f9;
+      border-bottom: 1px solid #e2e8f0;
+      white-space: nowrap;
+    }
+
+    td {
+      padding: 13px 14px;
+      border-bottom: 1px solid #f1f5f9;
+      color: #334155;
+      white-space: nowrap;
+    }
+  }
+
+  .pregnancy-details__visit-row {
+    cursor: pointer;
+    transition: background-color 0.12s ease;
+
+    &:hover {
+      background: #f8fafc;
+    }
+
+    &--selected {
+      background: #f8fafc;
+
+      td:first-child {
+        box-shadow: inset 3px 0 0 #0f172a;
+      }
+    }
+  }
+
+  .pregnancy-details__cell-bold {
+    font-weight: 700;
+    color: #0f172a;
+  }
+
+  .pregnancy-details__cell-danger {
+    color: #dc2626 !important;
+    font-weight: 700;
+  }
+
+  .pregnancy-details__table-empty {
+    text-align: center;
+    padding: 32px 16px !important;
+    color: #94a3b8;
+  }
+
+  .pregnancy-details__notes-bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+    padding: 16px 24px;
+    background: #fafafa;
+    border-top: 1px solid #e2e8f0;
+    flex-wrap: wrap;
+  }
+
+  .pregnancy-details__notes-content {
+    flex: 1 1 380px;
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+  }
+
+  .pregnancy-details__notes-text {
+    margin: 0;
+    font-size: 13px;
+    color: #334155;
+    line-height: 1.5;
+  }
+
+  .pregnancy-details__notes-actions {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    flex-shrink: 0;
+  }
+
+  .pregnancy-details__notes-next {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+  }
+
+  .pregnancy-details__notes-next-label {
+    font-size: 11px;
+    color: #64748b;
+  }
+
+  .pregnancy-details__notes-next-date {
+    font-size: 13px;
+    font-weight: 700;
+    color: #0f172a;
+  }
+
+  .pregnancy-details__edit-visit-btn {
+    padding: 8px 14px;
+    border-radius: 8px;
+    border: 1px solid #d1d5db;
+    background: $c-white;
+    color: #0f172a;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+
+    &:hover {
+      background: #f8fafc;
+      border-color: #94a3b8;
+    }
+  }
+}
+
+@media print {
+  .pregnancy-details {
+    .appHeader,
+    .footer,
+    .pregnancy-details__header-actions,
+    .pregnancy-details__shortcuts,
+    .pregnancy-details__back-btn,
+    .pregnancy-details__edit-visit-btn {
+      display: none !important;
+    }
+  }
+}

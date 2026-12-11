@@ -1038,7 +1038,198 @@
 		"family_planning_subtitle": "Familienplanungsregister: Methoden, Besuche und Nachsorge",
 		"enrol_infant": "Säugling aufnehmen",
 		"register_report": "Registerbericht",
-		"new_fp_record": "Neuer Eintrag zur Familienplanung"
+		"new_fp_record": "Neuer Eintrag zur Familienplanung",
+		"details": {
+			"subtitle": "Schwangerschaft #{{id}} · Code {{code}} · {{age}} Jahre · registriert {{date}}",
+			"record_delivery": "Geburt erfassen",
+			"new_visit": "Neuer Besuch",
+			"gestational_age": "Gestationsalter",
+			"days_to_edd": "{{count}} Tage bis ET",
+			"days_past_edd": "{{count}} Tage über ET",
+			"due_today": "Heute fällig",
+			"edd_from_lmp": "ET (nach LMP)",
+			"edd_ultrasound": "ET (Ultraschall)",
+			"visits_label": "Besuche",
+			"next_appointment": "Nächster Termin",
+			"risk_badge": {
+				"low": "Geringes Risiko",
+				"medium": "Mittleres Risiko",
+				"high": "Hohes Risiko"
+			},
+			"trimester": {
+				"1": "1. Trimester",
+				"2": "2. Trimester",
+				"3": "3. Trimester",
+				"bar_1": "1. Trimester · 0–13 W",
+				"bar_2": "2. · 14–27 W",
+				"bar_3": "3. · 28–40 W"
+			},
+			"shortcuts": {
+				"admission": "Aufnahme",
+				"laboratory_exams": "Laboruntersuchungen",
+				"therapy": "Therapie",
+				"vaccines": "Impfungen",
+				"print_report": "Schwangerschaftsbericht drucken"
+			},
+			"alert": {
+				"last_visit_prefix": "Letzter Besuch ({{date}}):",
+				"bp_value": "BD {{systolic}}/{{diastolic}} mmHg",
+				"proteinuria": "mit Proteinurie ({{value}})",
+				"edema": "und Ödem ({{value}})",
+				"preeclampsia_advice": "Auf Präeklampsie prüfen und früheren Termin erwägen."
+			},
+			"charts": {
+				"blood_pressure": "Blutdruck",
+				"systolic": "Systolisch",
+				"diastolic": "Diastolisch",
+				"bp_limit": "140/90 Grenzwert",
+				"fundal_height": "Fundushöhe",
+				"measured_cm": "Gemessen (cm)",
+				"expected_range": "Erwartet (Wochen ± 2 cm)",
+				"expected_min": "Erwartetes Minimum",
+				"no_data": "Noch keine Messungen erfasst."
+			},
+			"obstetric": {
+				"title": "Geburtshilfliche Anamnese",
+				"gravidity": "Gravidität",
+				"parity": "Parität",
+				"term_deliveries": "Termingeburten (≥37 W)",
+				"preterm_deliveries": "Frühgeburten (<37 W)",
+				"miscarriages": "Fehlgeburten",
+				"stillbirths": "Totgeburten",
+				"living_children": "Lebende Kinder",
+				"deceased_children": "Verstorbene Kinder",
+				"desired_children": "Gewünschte Kinder",
+				"last_child_age": "Alter letztes Kind",
+				"breastfeeding": "Stillen"
+			},
+			"delivery": {
+				"title": "Geburt",
+				"empty": "Keine Geburt für diese Schwangerschaft erfasst.",
+				"date": "Geburtsdatum",
+				"mode": "Modus",
+				"blood_loss": "Blutverlust",
+				"newborns": "Neugeborene",
+				"newborn": "Neugeborenes",
+				"birth_declaration": "Geburtsanzeige",
+				"birth_certificate": "Geburtsurkunde",
+				"docs_hint": "Verfügbar, sobald eine Geburt mit Neugeborenem erfasst ist."
+			},
+			"visits": {
+				"title": "Besuche",
+				"prenatal": "Pränatal",
+				"postnatal": "Postnatal",
+				"prenatal_short": "pränatal",
+				"postnatal_short": "postnatal",
+				"col_date": "Datum",
+				"col_type": "Typ",
+				"col_ga": "GA",
+				"col_weight": "Gewicht",
+				"col_bp": "BD",
+				"col_fundal_ht": "Fundushöhe",
+				"col_fhr": "FHF",
+				"col_presentation": "Lage",
+				"col_oedema": "Ödem",
+				"col_urine": "Urin P / G",
+				"empty": "Keine Besuche erfasst.",
+				"clinical_notes_prefix": "Klinische Notizen · {{date}}",
+				"no_notes": "Keine klinischen Notizen für diesen Besuch.",
+				"next_appointment": "Nächster Termin",
+				"edit_visit": "Besuch bearbeiten"
+			},
+			"units": {
+				"years_short": "J",
+				"months_short": "M"
+			}
+		},
+		"visit_form": {
+			"new_title": "Neuer Besuch",
+			"edit_title": "Besuch bearbeiten",
+			"subtitle_meta": "Pregnancy #{{id}} · G{{g}} P{{p}} · {{risk}}",
+			"ga_from_lmp": "{{weeks}} weeks {{days}} days (from LMP)",
+			"days_count": "{{count}} days",
+			"save_visit": "Besuch speichern",
+			"hypertension_title": "Hypertension",
+			"hypertension_desc": "BP is at or above 140/90. With proteinuria, consider pre-eclampsia and raise the risk level.",
+			"postnatal_info": "Postnatal visit: fetal measurements are hidden. Record the newborn's follow-up in the HIV Infant or vaccine screens when relevant.",
+			"dipstick_negative": "Negative",
+			"sections": {
+				"visit_info": "Visit information",
+				"mother": "Mother",
+				"fetus": "Fetus",
+				"examination": "Examination and tests",
+				"plan": "Plan"
+			},
+			"fields": {
+				"visit_date": "Visit date",
+				"typology": "Typology",
+				"days_since_delivery": "Days since delivery",
+				"weight": "Weight",
+				"bp_systolic": "BP systolic",
+				"bp_diastolic": "BP diastolic",
+				"temperature": "Temperature",
+				"oedema": "Oedema",
+				"conjunctiva": "Conjunctiva",
+				"lower_limbs": "Lower limbs",
+				"breasts": "Breasts",
+				"fundal_height": "Fundal height",
+				"abdominal_circ": "Abdominal circ.",
+				"fetal_heart_rate": "Fetal heart rate",
+				"cephalic_engagement": "Cephalic engagement",
+				"fetal_presentation": "Fetal presentation",
+				"urine_protein": "Urine protein (dipstick)",
+				"urine_glucose": "Urine glucose (dipstick)",
+				"vaginal_exam": "Vaginal exam",
+				"clinical_notes": "Clinical notes"
+			},
+			"placeholders": {
+				"select_typology": "Select a typology...",
+				"vaginal_exam": "Not performed"
+			},
+			"hints": {
+				"expected_fh": "Expected {{min}}–{{max}} cm",
+				"normal_fhr": "Normal 110–160"
+			},
+			"edema": {
+				"none": "None",
+				"mild": "Mild",
+				"moderate": "Moderate",
+				"severe": "Severe"
+			},
+			"conjunctiva": {
+				"normal": "Normal",
+				"pale": "Pale",
+				"jaundiced": "Jaundiced"
+			},
+			"engagement": {
+				"not_engaged": "Not engaged",
+				"engaged": "Engaged",
+				"high": "High"
+			},
+			"presentation": {
+				"cephalic": "Cephalic",
+				"breech": "Breech",
+				"transverse": "Transverse",
+				"other": "Other"
+			},
+			"presets": {
+				"plus_1w": "+1 week",
+				"plus_2w": "+2 weeks",
+				"plus_4w": "+4 weeks"
+			},
+			"errors": {
+				"visit_date_required": "Visit date is required.",
+				"visit_date_future": "Visit date cannot be in the future.",
+				"visit_date_before_pregnancy": "Visit date cannot be before pregnancy registration date.",
+				"typology_required": "Visit typology is required."
+			},
+			"visit_created": "Besuch erfasst",
+			"visit_updated": "Besuch aktualisiert",
+			"create_success": "Der Besuch wurde erfolgreich gespeichert.",
+			"update_success": "Der Besuch wurde erfolgreich aktualisiert.",
+			"cancel_title": "Abbrechen",
+			"cancel_confirm": "Möchten Sie wirklich abbrechen? Nicht gespeicherte Änderungen gehen verloren."
+		}
 	},
 	"country": {
 		"id": "Länder-ID",

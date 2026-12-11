@@ -28,6 +28,7 @@ interface IPregnancyTableProps {
 	onStatusChange: (status: PregnancyStatusFilter) => void;
 	onPageChange: (page: number) => void;
 	onPageSizeChange: (size: number) => void;
+	onView?: (id: number) => void;
 }
 
 const STATUS_TABS: { key: PregnancyStatusFilter; labelKey: string }[] = [
@@ -49,6 +50,7 @@ export const PregnancyTable: FC<IPregnancyTableProps> = ({
 	onStatusChange,
 	onPageChange,
 	onPageSizeChange,
+	onView,
 }) => {
 	const { t } = useTranslation();
 
@@ -224,6 +226,8 @@ export const PregnancyTable: FC<IPregnancyTableProps> = ({
 											type="button"
 											className="pregnancies__icon-btn"
 											aria-label={t('maternity.actions.view')}
+											data-cy={`pregnancy-view-${record.id}`}
+											onClick={() => onView?.(record.id)}
 										>
 											<VisibilityOutlinedIcon fontSize="small" />
 										</button>

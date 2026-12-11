@@ -1033,7 +1033,198 @@
 		"family_planning_subtitle": "Regjistri i planifikimit familjar: metodat, vizitat dhe ndjekja",
 		"enrol_infant": "Regjistro foshnjën",
 		"register_report": "Raporti i regjistrit",
-		"new_fp_record": "Regjistrim i ri i planifikimit familjar"
+		"new_fp_record": "Regjistrim i ri i planifikimit familjar",
+		"details": {
+			"subtitle": "Shtatzënia #{{id}} · Kodi {{code}} · {{age}} vjeç · regjistruar {{date}}",
+			"record_delivery": "Regjistro lindjen",
+			"new_visit": "Vizitë e re",
+			"gestational_age": "Mosha gestacionale",
+			"days_to_edd": "{{count}} ditë deri në datën e parashikuar",
+			"days_past_edd": "{{count}} ditë pas datës së parashikuar",
+			"due_today": "Termini sot",
+			"edd_from_lmp": "Data e parashikuar (LMP)",
+			"edd_ultrasound": "Data e parashikuar (eko)",
+			"visits_label": "Vizita",
+			"next_appointment": "Takimi tjetër",
+			"risk_badge": {
+				"low": "Rrezik i ulët",
+				"medium": "Rrezik mesatar",
+				"high": "Rrezik i lartë"
+			},
+			"trimester": {
+				"1": "Tremujori 1",
+				"2": "Tremujori 2",
+				"3": "Tremujori 3",
+				"bar_1": "Tremujori 1 · 0–13 j",
+				"bar_2": "2 · 14–27 j",
+				"bar_3": "3 · 28–40 j"
+			},
+			"shortcuts": {
+				"admission": "Shtrimi",
+				"laboratory_exams": "Analiza laboratorike",
+				"therapy": "Terapi",
+				"vaccines": "Vaksina",
+				"print_report": "Printo raportin"
+			},
+			"alert": {
+				"last_visit_prefix": "Vizita e fundit ({{date}}):",
+				"bp_value": "TA {{systolic}}/{{diastolic}} mmHg",
+				"proteinuria": "me proteinuri ({{value}})",
+				"edema": "dhe edemë ({{value}})",
+				"preeclampsia_advice": "Kontrolloni për pre-eklampsi dhe konsideroni takim më të hershëm."
+			},
+			"charts": {
+				"blood_pressure": "Tensioni i gjakut",
+				"systolic": "Sistolik",
+				"diastolic": "Diastolik",
+				"bp_limit": "Kufiri 140/90",
+				"fundal_height": "Lartësia e fundusit",
+				"measured_cm": "E matur (cm)",
+				"expected_range": "E pritur (javë ± 2 cm)",
+				"expected_min": "Minimumi i pritur",
+				"no_data": "Ende pa matje."
+			},
+			"obstetric": {
+				"title": "Historia obstetrike",
+				"gravidity": "Graviditeti",
+				"parity": "Pariteti",
+				"term_deliveries": "Lindje në term (≥37 j)",
+				"preterm_deliveries": "Lindje parakohe (<37 j)",
+				"miscarriages": "Aborte",
+				"stillbirths": "Lindje të vdekura",
+				"living_children": "Fëmijë të gjallë",
+				"deceased_children": "Fëmijë të vdekur",
+				"desired_children": "Fëmijë të dëshiruar",
+				"last_child_age": "Mosha e fëmijës së fundit",
+				"breastfeeding": "Gjidhënia"
+			},
+			"delivery": {
+				"title": "Lindja",
+				"empty": "Asnjë lindje e regjistruar për këtë shtatzëni.",
+				"date": "Data e lindjes",
+				"mode": "Mënyra",
+				"blood_loss": "Humbja e gjakut",
+				"newborns": "Të porsalindur",
+				"newborn": "I porsalindur",
+				"birth_declaration": "Deklarata e lindjes",
+				"birth_certificate": "Certifikata e lindjes",
+				"docs_hint": "E disponueshme pas regjistrimit të lindjes me të porsalindur."
+			},
+			"visits": {
+				"title": "Vizitat",
+				"prenatal": "Prenatale",
+				"postnatal": "Postnatale",
+				"prenatal_short": "prenatale",
+				"postnatal_short": "postnatale",
+				"col_date": "Data",
+				"col_type": "Lloji",
+				"col_ga": "MG",
+				"col_weight": "Pesha",
+				"col_bp": "TA",
+				"col_fundal_ht": "Lartësia f.",
+				"col_fhr": "RZF",
+				"col_presentation": "Paraqitja",
+				"col_oedema": "Edemë",
+				"col_urine": "Urina P / G",
+				"empty": "Asnjë vizitë e regjistruar.",
+				"clinical_notes_prefix": "Shënime klinike · {{date}}",
+				"no_notes": "Asnjë shënim klinik.",
+				"next_appointment": "Takimi tjetër",
+				"edit_visit": "Ndrysho vizitën"
+			},
+			"units": {
+				"years_short": "v",
+				"months_short": "m"
+			}
+		},
+		"visit_form": {
+			"new_title": "Vizitë e re",
+			"edit_title": "Ndrysho vizitën",
+			"subtitle_meta": "Pregnancy #{{id}} · G{{g}} P{{p}} · {{risk}}",
+			"ga_from_lmp": "{{weeks}} weeks {{days}} days (from LMP)",
+			"days_count": "{{count}} days",
+			"save_visit": "Ruaj vizitën",
+			"hypertension_title": "Hypertension",
+			"hypertension_desc": "BP is at or above 140/90. With proteinuria, consider pre-eclampsia and raise the risk level.",
+			"postnatal_info": "Postnatal visit: fetal measurements are hidden. Record the newborn's follow-up in the HIV Infant or vaccine screens when relevant.",
+			"dipstick_negative": "Negative",
+			"sections": {
+				"visit_info": "Visit information",
+				"mother": "Mother",
+				"fetus": "Fetus",
+				"examination": "Examination and tests",
+				"plan": "Plan"
+			},
+			"fields": {
+				"visit_date": "Visit date",
+				"typology": "Typology",
+				"days_since_delivery": "Days since delivery",
+				"weight": "Weight",
+				"bp_systolic": "BP systolic",
+				"bp_diastolic": "BP diastolic",
+				"temperature": "Temperature",
+				"oedema": "Oedema",
+				"conjunctiva": "Conjunctiva",
+				"lower_limbs": "Lower limbs",
+				"breasts": "Breasts",
+				"fundal_height": "Fundal height",
+				"abdominal_circ": "Abdominal circ.",
+				"fetal_heart_rate": "Fetal heart rate",
+				"cephalic_engagement": "Cephalic engagement",
+				"fetal_presentation": "Fetal presentation",
+				"urine_protein": "Urine protein (dipstick)",
+				"urine_glucose": "Urine glucose (dipstick)",
+				"vaginal_exam": "Vaginal exam",
+				"clinical_notes": "Clinical notes"
+			},
+			"placeholders": {
+				"select_typology": "Select a typology...",
+				"vaginal_exam": "Not performed"
+			},
+			"hints": {
+				"expected_fh": "Expected {{min}}–{{max}} cm",
+				"normal_fhr": "Normal 110–160"
+			},
+			"edema": {
+				"none": "None",
+				"mild": "Mild",
+				"moderate": "Moderate",
+				"severe": "Severe"
+			},
+			"conjunctiva": {
+				"normal": "Normal",
+				"pale": "Pale",
+				"jaundiced": "Jaundiced"
+			},
+			"engagement": {
+				"not_engaged": "Not engaged",
+				"engaged": "Engaged",
+				"high": "High"
+			},
+			"presentation": {
+				"cephalic": "Cephalic",
+				"breech": "Breech",
+				"transverse": "Transverse",
+				"other": "Other"
+			},
+			"presets": {
+				"plus_1w": "+1 week",
+				"plus_2w": "+2 weeks",
+				"plus_4w": "+4 weeks"
+			},
+			"errors": {
+				"visit_date_required": "Visit date is required.",
+				"visit_date_future": "Visit date cannot be in the future.",
+				"visit_date_before_pregnancy": "Visit date cannot be before pregnancy registration date.",
+				"typology_required": "Visit typology is required."
+			},
+			"visit_created": "Vizita u regjistrua",
+			"visit_updated": "Vizita u përditësua",
+			"create_success": "Vizita u ruajt me sukses.",
+			"update_success": "Vizita u përditësua me sukses.",
+			"cancel_title": "Anulo",
+			"cancel_confirm": "Jeni i sigurt që doni të anuloni? Ndryshimet e paruajtura do të humbasin."
+		}
 	},
 	"country": {
 		"id": "Country ID",

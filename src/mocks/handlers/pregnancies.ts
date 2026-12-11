@@ -2,6 +2,9 @@ import { HttpResponse } from 'msw';
 import {
 	computeMockPregnancyStats,
 	filterMockPregnancies,
+	pregnanciesDTO,
+	pregnancyDeliveryByPregnancyId,
+	pregnancyVisitsByPregnancyId,
 } from '../fixtures/pregnanciesDTO';
 import { http } from '../utils';
 
@@ -56,5 +59,63 @@ export const pregnancies = [
 			},
 			{ status: 200 },
 		);
+	}),
+
+	http.get('/pregnancies/:id/visits/:visitId', ({ params }) => {
+		const id = Number(params.id);
+		const visitId = Number(params.visitId);
+		const list = pregnancyVisitsByPregnancyId[id] ?? [];
+		const found = list.find((v) => v.id === visitId);
+		if (!found) {
+			return new HttpResponse(null, { status: 404 });
+		}
+		return HttpResponse.json(found, { status: 200 });
+	}),
+
+	http.post('/pregnancies/:id/visits', async ({ params, request }) => {
+		const id = Number(params.id);
+		const body = (await request.json()) as Record<string, unknown>;
+		const list = pregnancyVisitsByPregnancyId[id] ?? [];
+		const nextId = Math.max(200, ...list.map((v) => v.id ?? 0)) + 1;
+		const created = { ...body, id: nextId, pregnancyId: id };
+		pregnancyVisitsByPregnancyId[id] = [...list, created];
+		return HttpResponse.json(created, { status: 201 });
+	}),
+
+	http.put('/pregnancies/:id/visits/:visitId', async ({ params, request }) => {
+		const id = Number(params.id);
+		const visitId = Number(params.visitId);
+		const body = (await request.json()) as Record<string, unknown>;
+		const list = pregnancyVisitsByPregnancyId[id] ?? [];
+		const updated = { ...body, id: visitId, pregnancyId: id };
+		pregnancyVisitsByPregnancyId[id] = list.map((v) =>
+			v.id === visitId ? updated : v,
+		);
+		return HttpResponse.json(updated, { status: 200 });
+	}),
+
+	http.get('/pregnancies/:id/visits', ({ params }) => {
+		const id = Number(params.id);
+		return HttpResponse.json(pregnancyVisitsByPregnancyId[id] ?? [], {
+			status: 200,
+		});
+	}),
+
+	http.get('/pregnancies/:id/delivery', ({ params }) => {
+		const id = Number(params.id);
+		const delivery = pregnancyDeliveryByPregnancyId[id];
+		if (!delivery) {
+			return new HttpResponse(null, { status: 204 });
+		}
+		return HttpResponse.json(delivery, { status: 200 });
+	}),
+
+	http.get('/pregnancies/:id', ({ params }) => {
+		const id = Number(params.id);
+		const found = pregnanciesDTO.find((p) => p.id === id);
+		if (!found) {
+			return new HttpResponse(null, { status: 404 });
+		}
+		return HttpResponse.json(found, { status: 200 });
 	}),
 ];

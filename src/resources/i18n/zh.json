@@ -256,7 +256,198 @@
 		"family_planning_subtitle": "计划生育登记册：方法、就诊和随访",
 		"enrol_infant": "登记婴儿",
 		"register_report": "登记册报告",
-		"new_fp_record": "新建计划生育记录"
+		"new_fp_record": "新建计划生育记录",
+		"details": {
+			"subtitle": "妊娠 #{{id}} · 编号 {{code}} · {{age}}岁 · 登记于 {{date}}",
+			"record_delivery": "记录分娩",
+			"new_visit": "新建产检",
+			"gestational_age": "孕周",
+			"days_to_edd": "距预产期 {{count}} 天",
+			"days_past_edd": "超过预产期 {{count}} 天",
+			"due_today": "今日预产期",
+			"edd_from_lmp": "预产期（末次月经）",
+			"edd_ultrasound": "预产期（超声）",
+			"visits_label": "产检次数",
+			"next_appointment": "下次预约",
+			"risk_badge": {
+				"low": "低风险",
+				"medium": "中风险",
+				"high": "高风险"
+			},
+			"trimester": {
+				"1": "孕早期",
+				"2": "孕中期",
+				"3": "孕晚期",
+				"bar_1": "孕早期 · 0–13 周",
+				"bar_2": "孕中期 · 14–27 周",
+				"bar_3": "孕晚期 · 28–40 周"
+			},
+			"shortcuts": {
+				"admission": "住院",
+				"laboratory_exams": "实验室检查",
+				"therapy": "治疗",
+				"vaccines": "疫苗",
+				"print_report": "打印妊娠报告"
+			},
+			"alert": {
+				"last_visit_prefix": "上次产检（{{date}}）：",
+				"bp_value": "血压 {{systolic}}/{{diastolic}} mmHg",
+				"proteinuria": "伴蛋白尿（{{value}}）",
+				"edema": "及水肿（{{value}}）",
+				"preeclampsia_advice": "请排查子痫前期并考虑提前复诊。"
+			},
+			"charts": {
+				"blood_pressure": "血压趋势",
+				"systolic": "收缩压",
+				"diastolic": "舒张压",
+				"bp_limit": "140/90 警戒线",
+				"fundal_height": "宫高",
+				"measured_cm": "测量值 (cm)",
+				"expected_range": "预期范围 (周 ± 2 cm)",
+				"expected_min": "预期下限",
+				"no_data": "暂无测量记录。"
+			},
+			"obstetric": {
+				"title": "产科病史",
+				"gravidity": "孕次",
+				"parity": "产次",
+				"term_deliveries": "足月产 (≥37周)",
+				"preterm_deliveries": "早产 (<37周)",
+				"miscarriages": "流产",
+				"stillbirths": "死产",
+				"living_children": "存活子女",
+				"deceased_children": "已故子女",
+				"desired_children": "期望子女数",
+				"last_child_age": "末胎年龄",
+				"breastfeeding": "母乳喂养"
+			},
+			"delivery": {
+				"title": "分娩",
+				"empty": "尚未记录本次妊娠的分娩信息。",
+				"date": "分娩日期",
+				"mode": "方式",
+				"blood_loss": "出血量",
+				"newborns": "新生儿",
+				"newborn": "新生儿",
+				"birth_declaration": "出生申报",
+				"birth_certificate": "出生证明",
+				"docs_hint": "记录含新生儿的分娩后可用。"
+			},
+			"visits": {
+				"title": "随访记录",
+				"prenatal": "产前",
+				"postnatal": "产后",
+				"prenatal_short": "产前",
+				"postnatal_short": "产后",
+				"col_date": "日期",
+				"col_type": "类型",
+				"col_ga": "孕周",
+				"col_weight": "体重",
+				"col_bp": "血压",
+				"col_fundal_ht": "宫高",
+				"col_fhr": "胎心率",
+				"col_presentation": "胎位",
+				"col_oedema": "水肿",
+				"col_urine": "尿蛋白/糖",
+				"empty": "暂无随访记录。",
+				"clinical_notes_prefix": "临床记录 · {{date}}",
+				"no_notes": "本次随访无临床记录。",
+				"next_appointment": "下次预约",
+				"edit_visit": "编辑随访"
+			},
+			"units": {
+				"years_short": "岁",
+				"months_short": "月"
+			}
+		},
+		"visit_form": {
+			"new_title": "新建产检",
+			"edit_title": "编辑随访",
+			"subtitle_meta": "Pregnancy #{{id}} · G{{g}} P{{p}} · {{risk}}",
+			"ga_from_lmp": "{{weeks}} weeks {{days}} days (from LMP)",
+			"days_count": "{{count}} days",
+			"save_visit": "保存随访",
+			"hypertension_title": "Hypertension",
+			"hypertension_desc": "BP is at or above 140/90. With proteinuria, consider pre-eclampsia and raise the risk level.",
+			"postnatal_info": "Postnatal visit: fetal measurements are hidden. Record the newborn's follow-up in the HIV Infant or vaccine screens when relevant.",
+			"dipstick_negative": "Negative",
+			"sections": {
+				"visit_info": "Visit information",
+				"mother": "Mother",
+				"fetus": "Fetus",
+				"examination": "Examination and tests",
+				"plan": "Plan"
+			},
+			"fields": {
+				"visit_date": "Visit date",
+				"typology": "Typology",
+				"days_since_delivery": "Days since delivery",
+				"weight": "Weight",
+				"bp_systolic": "BP systolic",
+				"bp_diastolic": "BP diastolic",
+				"temperature": "Temperature",
+				"oedema": "Oedema",
+				"conjunctiva": "Conjunctiva",
+				"lower_limbs": "Lower limbs",
+				"breasts": "Breasts",
+				"fundal_height": "Fundal height",
+				"abdominal_circ": "Abdominal circ.",
+				"fetal_heart_rate": "Fetal heart rate",
+				"cephalic_engagement": "Cephalic engagement",
+				"fetal_presentation": "Fetal presentation",
+				"urine_protein": "Urine protein (dipstick)",
+				"urine_glucose": "Urine glucose (dipstick)",
+				"vaginal_exam": "Vaginal exam",
+				"clinical_notes": "Clinical notes"
+			},
+			"placeholders": {
+				"select_typology": "Select a typology...",
+				"vaginal_exam": "Not performed"
+			},
+			"hints": {
+				"expected_fh": "Expected {{min}}–{{max}} cm",
+				"normal_fhr": "Normal 110–160"
+			},
+			"edema": {
+				"none": "None",
+				"mild": "Mild",
+				"moderate": "Moderate",
+				"severe": "Severe"
+			},
+			"conjunctiva": {
+				"normal": "Normal",
+				"pale": "Pale",
+				"jaundiced": "Jaundiced"
+			},
+			"engagement": {
+				"not_engaged": "Not engaged",
+				"engaged": "Engaged",
+				"high": "High"
+			},
+			"presentation": {
+				"cephalic": "Cephalic",
+				"breech": "Breech",
+				"transverse": "Transverse",
+				"other": "Other"
+			},
+			"presets": {
+				"plus_1w": "+1 week",
+				"plus_2w": "+2 weeks",
+				"plus_4w": "+4 weeks"
+			},
+			"errors": {
+				"visit_date_required": "Visit date is required.",
+				"visit_date_future": "Visit date cannot be in the future.",
+				"visit_date_before_pregnancy": "Visit date cannot be before pregnancy registration date.",
+				"typology_required": "Visit typology is required."
+			},
+			"visit_created": "随访已创建",
+			"visit_updated": "随访已更新",
+			"create_success": "随访已成功保存。",
+			"update_success": "随访已成功更新。",
+			"cancel_title": "取消",
+			"cancel_confirm": "确定要取消吗？未保存的更改将会丢失。"
+		}
 	},
 	"errors": {
 		"articlefamily": {
