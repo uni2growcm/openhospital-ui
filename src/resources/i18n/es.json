@@ -634,16 +634,6 @@
 		"enrol_infant": "Inscribir lactante",
 		"register_report": "Informe del registro",
 		"new_fp_record": "Nuevo registro de planificación familiar",
-		"risk": {
-			"high": "Alto",
-			"medium": "Medio",
-			"low": "Bajo"
-		},
-		"status": {
-			"ongoing": "En curso",
-			"completed": "Completado",
-			"terminated": "Interrumpido"
-		},
 		"form": {
 			"edit_pregnancy": "Editar embarazo",
 			"section_patient": "Paciente",

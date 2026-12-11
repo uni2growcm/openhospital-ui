@@ -1392,16 +1392,6 @@
 		"enrol_infant": "ሕፃን መዝግብ",
 		"register_report": "የመዝገብ ሪፖርት",
 		"new_fp_record": "አዲስ የቤተሰብ ምጣኔ መዝገብ",
-		"risk": {
-			"high": "ከፍተኛ",
-			"medium": "መካከለኛ",
-			"low": "ዝቅተኛ"
-		},
-		"status": {
-			"ongoing": "በሂደት ላይ",
-			"completed": "የተጠናቀቀ",
-			"terminated": "የተቋረጠ"
-		},
 		"form": {
 			"edit_pregnancy": "እርግዝና አርትዕ",
 			"section_patient": "ታካሚ",

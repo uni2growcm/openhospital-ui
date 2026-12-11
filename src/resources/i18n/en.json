@@ -1495,16 +1495,6 @@
 		"enrol_infant": "Enrol infant",
 		"register_report": "Register report",
 		"new_fp_record": "New FP record",
-		"risk": {
-			"high": "High",
-			"medium": "Medium",
-			"low": "Low"
-		},
-		"status": {
-			"ongoing": "Ongoing",
-			"completed": "Completed",
-			"terminated": "Terminated"
-		},
 		"form": {
 			"edit_pregnancy": "Edit pregnancy",
 			"section_patient": "Patient",

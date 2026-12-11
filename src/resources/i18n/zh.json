@@ -218,9 +218,9 @@
 			"age_to": "最大年龄"
 		},
 		"risk": {
-			"high": "高",
-			"medium": "中",
-			"low": "低"
+			"high": "高风险",
+			"medium": "中风险",
+			"low": "低风险"
 		},
 		"status": {
 			"ongoing": "进行中",
@@ -257,16 +257,6 @@
 		"enrol_infant": "登记婴儿",
 		"register_report": "登记册报告",
 		"new_fp_record": "新建计划生育记录",
-		"risk": {
-			"high": "高风险",
-			"medium": "中风险",
-			"low": "低风险"
-		},
-		"status": {
-			"ongoing": "进行中",
-			"completed": "已完成",
-			"terminated": "已终止"
-		},
 		"form": {
 			"edit_pregnancy": "编辑妊娠记录",
 			"section_patient": "患者",

@@ -1358,9 +1358,9 @@
 			"low": "ትሑት"
 		},
 		"status": {
-			"ongoing": "ዝቕጽል ዘሎ",
-			"completed": "ዝተዛዘመ",
-			"terminated": "ዝተቛረጸ"
+			"ongoing": "ኣብ ከይዲ",
+			"completed": "ተዛዚሙ",
+			"terminated": "ተቋሪጹ"
 		},
 		"outcome": {
 			"delivered": "ወሊዳ",
@@ -1392,16 +1392,6 @@
 		"enrol_infant": "ህጻን መዝግብ",
 		"register_report": "ጸብጻብ መዝገብ",
 		"new_fp_record": "ሓዲሽ መዝገብ ውጥን ስድራቤት",
-		"risk": {
-			"high": "ልዑል",
-			"medium": "ማእከላይ",
-			"low": "ትሑት"
-		},
-		"status": {
-			"ongoing": "ኣብ ከይዲ",
-			"completed": "ተዛዚሙ",
-			"terminated": "ተቋሪጹ"
-		},
 		"form": {
 			"edit_pregnancy": "ጥንሲ ኣርትዕ",
 			"section_patient": "ሕሙም",

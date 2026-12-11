@@ -1414,16 +1414,6 @@
 		"enrol_infant": "Registra neonato",
 		"register_report": "Report del registro",
 		"new_fp_record": "Nuovo record di pianificazione familiare",
-		"risk": {
-			"high": "Alto",
-			"medium": "Medio",
-			"low": "Basso"
-		},
-		"status": {
-			"ongoing": "In corso",
-			"completed": "Completata",
-			"terminated": "Interrotta"
-		},
 		"form": {
 			"edit_pregnancy": "Modifica gravidanza",
 			"section_patient": "Paziente",

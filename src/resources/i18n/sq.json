@@ -1001,8 +1001,8 @@
 		},
 		"status": {
 			"ongoing": "Në vazhdim",
-			"completed": "E përfunduar",
-			"terminated": "E ndërprerë"
+			"completed": "Përfunduar",
+			"terminated": "Ndërprerë"
 		},
 		"outcome": {
 			"delivered": "Lindur",
@@ -1034,16 +1034,6 @@
 		"enrol_infant": "Regjistro foshnjën",
 		"register_report": "Raporti i regjistrit",
 		"new_fp_record": "Regjistrim i ri i planifikimit familjar",
-		"risk": {
-			"high": "I lartë",
-			"medium": "Mesatar",
-			"low": "I ulët"
-		},
-		"status": {
-			"ongoing": "Në vazhdim",
-			"completed": "Përfunduar",
-			"terminated": "Ndërprerë"
-		},
 		"form": {
 			"edit_pregnancy": "Ndrysho shtatzëninë",
 			"section_patient": "Pacientja",

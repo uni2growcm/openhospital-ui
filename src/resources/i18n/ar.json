@@ -634,16 +634,6 @@
 		"enrol_infant": "تسجيل رضيع",
 		"register_report": "تقرير السجل",
 		"new_fp_record": "سجل جديد لتنظيم الأسرة",
-		"risk": {
-			"high": "مرتفع",
-			"medium": "متوسط",
-			"low": "منخفض"
-		},
-		"status": {
-			"ongoing": "جاري",
-			"completed": "مكتمل",
-			"terminated": "منتهي"
-		},
 		"form": {
 			"edit_pregnancy": "تعديل الحمل",
 			"section_patient": "المريضة",

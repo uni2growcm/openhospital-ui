@@ -634,16 +634,6 @@
 		"enrol_infant": "Inscrever bebê",
 		"register_report": "Relatório do registro",
 		"new_fp_record": "Novo registro de planejamento familiar",
-		"risk": {
-			"high": "Alto",
-			"medium": "Médio",
-			"low": "Baixo"
-		},
-		"status": {
-			"ongoing": "Em curso",
-			"completed": "Concluída",
-			"terminated": "Interrompida"
-		},
 		"form": {
 			"edit_pregnancy": "Editar gravidez",
 			"section_patient": "Paciente",

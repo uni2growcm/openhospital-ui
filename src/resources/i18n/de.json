@@ -1007,7 +1007,7 @@
 		"status": {
 			"ongoing": "Laufend",
 			"completed": "Abgeschlossen",
-			"terminated": "Beendet"
+			"terminated": "Abgebrochen"
 		},
 		"outcome": {
 			"delivered": "Entbunden",
@@ -1039,16 +1039,6 @@
 		"enrol_infant": "Säugling aufnehmen",
 		"register_report": "Registerbericht",
 		"new_fp_record": "Neuer Eintrag zur Familienplanung",
-		"risk": {
-			"high": "Hoch",
-			"medium": "Mittel",
-			"low": "Niedrig"
-		},
-		"status": {
-			"ongoing": "Laufend",
-			"completed": "Abgeschlossen",
-			"terminated": "Abgebrochen"
-		},
 		"form": {
 			"edit_pregnancy": "Schwangerschaft bearbeiten",
 			"section_patient": "Patientin",

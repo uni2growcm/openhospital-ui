@@ -224,8 +224,8 @@
 		},
 		"status": {
 			"ongoing": "Probíhající",
-			"completed": "Dokončené",
-			"terminated": "Ukončené"
+			"completed": "Dokončeno",
+			"terminated": "Ukončeno"
 		},
 		"outcome": {
 			"delivered": "Porod",
@@ -257,16 +257,6 @@
 		"enrol_infant": "Zaregistrovat kojence",
 		"register_report": "Zpráva registru",
 		"new_fp_record": "Nový záznam plánovaného rodičovství",
-		"risk": {
-			"high": "Vysoké",
-			"medium": "Střední",
-			"low": "Nízké"
-		},
-		"status": {
-			"ongoing": "Probíhající",
-			"completed": "Dokončeno",
-			"terminated": "Ukončeno"
-		},
 		"form": {
 			"edit_pregnancy": "Upravit těhotenství",
 			"section_patient": "Pacientka",

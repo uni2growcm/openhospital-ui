@@ -1490,16 +1490,6 @@
 		"enrol_infant": "Inscrire un nourrisson",
 		"register_report": "Rapport du registre",
 		"new_fp_record": "Nouveau planning familiale",
-		"risk": {
-			"high": "Élevé",
-			"medium": "Moyen",
-			"low": "Faible"
-		},
-		"status": {
-			"ongoing": "En cours",
-			"completed": "Terminée",
-			"terminated": "Interrompue"
-		},
 		"form": {
 			"edit_pregnancy": "Modifier la grossesse",
 			"section_patient": "Patiente",

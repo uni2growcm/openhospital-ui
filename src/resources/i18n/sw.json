@@ -634,16 +634,6 @@
 		"enrol_infant": "Sajili mtoto mchanga",
 		"register_report": "Ripoti ya rejesta",
 		"new_fp_record": "Rekodi mpya ya uzazi wa mpango",
-		"risk": {
-			"high": "Juu",
-			"medium": "Wastani",
-			"low": "Chini"
-		},
-		"status": {
-			"ongoing": "Inaendelea",
-			"completed": "Imekamilika",
-			"terminated": "Imesitishwa"
-		},
 		"form": {
 			"edit_pregnancy": "Hariri ujauzito",
 			"section_patient": "Mgonjwa",
