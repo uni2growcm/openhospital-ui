@@ -16,6 +16,183 @@ tags:
 - name: Plugins
   description: Dynamic gateway to registered external plugin services
 paths:
+  /pregnancies:
+    get:
+      tags:
+      - Pregnancies
+      operationId: searchPregnancies
+      parameters:
+      - name: patientCode
+        in: query
+        required: false
+        schema:
+          type: integer
+          format: int32
+      - name: patientSearch
+        in: query
+        required: false
+        schema:
+          type: string
+      - name: status
+        in: query
+        required: false
+        schema:
+          type: string
+          enum:
+          - ONGOING
+          - COMPLETED
+          - TERMINATED
+      - name: riskLevel
+        in: query
+        required: false
+        schema:
+          type: string
+          enum:
+          - LOW
+          - MEDIUM
+          - HIGH
+      - name: fromDate
+        in: query
+        required: false
+        schema:
+          type: string
+      - name: toDate
+        in: query
+        required: false
+        schema:
+          type: string
+      - name: lmpDateFrom
+        in: query
+        required: false
+        schema:
+          type: string
+      - name: lmpDateTo
+        in: query
+        required: false
+        schema:
+          type: string
+      - name: ageFrom
+        in: query
+        required: false
+        schema:
+          type: integer
+          format: int32
+      - name: ageTo
+        in: query
+        required: false
+        schema:
+          type: integer
+          format: int32
+      - name: page
+        in: query
+        required: false
+        schema:
+          type: integer
+          format: int32
+          default: 0
+      - name: size
+        in: query
+        required: false
+        schema:
+          type: integer
+          format: int32
+          default: 20
+      responses:
+        "200":
+          description: OK
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/PagePregnancyDTO"
+      security:
+      - bearerAuth: []
+    post:
+      tags:
+        - Pregnancies
+      operationId: newPregnancy
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/PregnancyDTO"
+        required: true
+      responses:
+        "201":
+          description: Created
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/PregnancyDTO"
+      security:
+        - bearerAuth: []
+  /pregnancies/{id}:
+    get:
+      tags:
+        - Pregnancies
+      operationId: getPregnancy
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+            format: int32
+      responses:
+        "200":
+          description: OK
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/PregnancyDTO"
+      security:
+        - bearerAuth: []
+    put:
+      tags:
+        - Pregnancies
+      operationId: updatePregnancy
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+            format: int32
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/PregnancyDTO"
+        required: true
+      responses:
+        "200":
+          description: OK
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/PregnancyDTO"
+      security:
+        - bearerAuth: []
+  /pregnancies/patient/{patientCode}/active:
+    get:
+      tags:
+        - Pregnancies
+      operationId: hasActivePregnancy
+      parameters:
+        - name: patientCode
+          in: path
+          required: true
+          schema:
+            type: integer
+            format: int32
+      responses:
+        "200":
+          description: OK
+          content:
+            application/json:
+              schema:
+                type: boolean
+      security:
+        - bearerAuth: []
   /wards:
     get:
       tags:
@@ -6618,96 +6795,6 @@ paths:
                   $ref: "#/components/schemas/DiseaseDTO"
       security:
       - bearerAuth: []
-  /pregnancies:
-    get:
-      tags:
-      - Pregnancies
-      operationId: searchPregnancies
-      parameters:
-      - name: patientCode
-        in: query
-        required: false
-        schema:
-          type: integer
-          format: int32
-      - name: patientSearch
-        in: query
-        required: false
-        schema:
-          type: string
-      - name: status
-        in: query
-        required: false
-        schema:
-          type: string
-          enum:
-          - ONGOING
-          - COMPLETED
-          - TERMINATED
-      - name: riskLevel
-        in: query
-        required: false
-        schema:
-          type: string
-          enum:
-          - LOW
-          - MEDIUM
-          - HIGH
-      - name: fromDate
-        in: query
-        required: false
-        schema:
-          type: string
-      - name: toDate
-        in: query
-        required: false
-        schema:
-          type: string
-      - name: lmpDateFrom
-        in: query
-        required: false
-        schema:
-          type: string
-      - name: lmpDateTo
-        in: query
-        required: false
-        schema:
-          type: string
-      - name: ageFrom
-        in: query
-        required: false
-        schema:
-          type: integer
-          format: int32
-      - name: ageTo
-        in: query
-        required: false
-        schema:
-          type: integer
-          format: int32
-      - name: page
-        in: query
-        required: false
-        schema:
-          type: integer
-          format: int32
-          default: 0
-      - name: size
-        in: query
-        required: false
-        schema:
-          type: integer
-          format: int32
-          default: 20
-      responses:
-        "200":
-          description: OK
-          content:
-            application/json:
-              schema:
-                $ref: "#/components/schemas/PagePregnancyDTO"
-      security:
-      - bearerAuth: []
   /pregnancies/stats:
     get:
       tags:
@@ -10639,6 +10726,8 @@ components:
           $ref: "#/components/schemas/PageInfoDTO"
     PregnancyDTO:
       type: object
+      required:
+        - patientCode
       properties:
         id:
           type: integer
@@ -10651,18 +10740,16 @@ components:
         patientAge:
           type: integer
           format: int32
+        patientSex:
+          type: string
         date:
           type: string
-          format: date-time
         lmp:
           type: string
-          format: date-time
         eddLmp:
           type: string
-          format: date-time
         eddScan:
           type: string
-          format: date-time
         gravidity:
           type: integer
           format: int32
@@ -10672,18 +10759,53 @@ components:
         miscarriages:
           type: integer
           format: int32
+        termDeliveries:
+          type: integer
+          format: int32
+        pretermDeliveries:
+          type: integer
+          format: int32
+        stillbirths:
+          type: integer
+          format: int32
+        livingChildren:
+          type: integer
+          format: int32
+        deceasedChildren:
+          type: integer
+          format: int32
+        desiredChildren:
+          type: integer
+          format: int32
+        breastfeeding:
+          type: string
+        lastChildYears:
+          type: integer
+          format: int32
+        lastChildMonths:
+          type: integer
+          format: int32
+        lastChildWeeks:
+          type: integer
+          format: int32
+        lastChildDays:
+          type: integer
+          format: int32
         riskLevel:
           type: string
           enum:
-          - LOW
-          - MEDIUM
-          - HIGH
+            - LOW
+            - MEDIUM
+            - HIGH
         status:
           type: string
           enum:
-          - ONGOING
-          - COMPLETED
-          - TERMINATED
+            - ONGOING
+            - COMPLETED
+            - TERMINATED
+        lock:
+          type: integer
+          format: int32
         nextVisitDate:
           type: string
           format: date

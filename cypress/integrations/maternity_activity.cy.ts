@@ -62,6 +62,52 @@ describe('Maternity Activity specs', () => {
 		cy.dataCy('app-header').should('contain.text', 'Pregnancy care');
 	});
 
+	it('should open create pregnancy form and compute EDD and obstetric counters', () => {
+		cy.authenticate('/maternity/pregnancies');
+		cy.dataCy('new-pregnancy-button').should('be.visible').click();
+		cy.url().should('include', '/maternity/pregnancies/new');
+		cy.dataCy('pregnancy-form-activity').should('be.visible');
+		cy.dataCy('pregnancy-form-title').should('contain.text', 'New pregnancy');
+
+		cy.dataCy('pregnancy-form-patient-section').should('be.visible');
+		cy.dataCy('pregnancy-form-info-section').should('be.visible');
+		cy.dataCy('pregnancy-form-obstetric-section').should('be.visible');
+
+		cy.dataCy('input-lmp').type('2026-03-02');
+		cy.dataCy('display-edd-lmp').should('contain.text', '07/12/2026');
+		cy.dataCy('gestational-age-banner').should('be.visible');
+
+		cy.dataCy('risk-pill-medium').click();
+		cy.dataCy('status-pill-ongoing').click();
+
+		cy.dataCy('counter-gravidity-inc').click().click();
+		cy.dataCy('counter-parity-inc').click().click();
+		cy.dataCy('counter-termDeliveries-inc').click().click();
+		cy.dataCy('counter-desiredChildren-inc').click();
+		cy.dataCy('obstetric-gp-badge').should('contain.text', 'G3 P2');
+
+		cy.dataCy('breastfeeding-yes').click();
+		cy.dataCy('input-last-child-years').clear().type('2');
+		cy.dataCy('input-last-child-months').clear().type('6');
+	});
+
+	it('should load and save an existing pregnancy in edit mode', () => {
+		cy.authenticate('/maternity/pregnancies/3021/edit');
+		cy.dataCy('pregnancy-form-activity').should('be.visible');
+		cy.dataCy('pregnancy-form-title').should('contain.text', 'Edit pregnancy');
+		cy.dataCy('selected-patient-name').should(
+			'contain.text',
+			'Mbida Christelle',
+		);
+		cy.dataCy('display-edd-lmp').should('contain.text', '07/12/2026');
+		cy.dataCy('obstetric-gp-badge').should('contain.text', 'G3 P2');
+
+		cy.dataCy('risk-pill-high').click();
+		cy.dataCy('pregnancy-form-save').click();
+		cy.url().should('include', '/maternity/pregnancies');
+		cy.url().should('not.include', '/edit');
+	});
+
 	it('should display KPI cards, pregnancy table, working filters and pagination', () => {
 		cy.authenticate('/maternity/pregnancies');
 		cy.dataCy('pregnancy-kpi-cards').should('be.visible');
