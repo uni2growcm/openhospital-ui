@@ -1332,6 +1332,61 @@
 		"export_excel": "ወደ ኤክሴል ላክ",
 		"reports": "ሪፖርቶች",
 		"new_pregnancy": "አዲስ እርግዝና",
+		"kpi": {
+			"ongoing_pregnancies": "በሂደት ላይ ያሉ እርግዝናዎች",
+			"high_risk": "ከፍተኛ ስጋት",
+			"due_in_14_days": "በ14 ቀናት ውስጥ የሚወልዱ",
+			"visits_this_week": "የዚህ ሳምንት ጉብኝቶች",
+			"and": "እና"
+		},
+		"filters": {
+			"patient": "ታካሚ",
+			"patient_placeholder": "ስም ወይም የታካሚ ኮድ",
+			"lmp_from": "የመጨረሻ የወር አበባ ከ",
+			"lmp_to": "የመጨረሻ የወር አበባ እስከ",
+			"risk_level": "የስጋት ደረጃ",
+			"all": "ሁሉም",
+			"more_filters": "ተጨማሪ ማጣሪያዎች፡ የምዝገባ ቀን፣ የዕድሜ ክልል",
+			"registration_date_from": "ምዝገባ ከ",
+			"registration_date_to": "ምዝገባ እስከ",
+			"age_from": "ዝቅተኛ ዕድሜ",
+			"age_to": "ከፍተኛ ዕድሜ"
+		},
+		"risk": {
+			"high": "ከፍተኛ",
+			"medium": "መካከለኛ",
+			"low": "ዝቅተኛ"
+		},
+		"status": {
+			"ongoing": "በሂደት ላይ",
+			"completed": "የተጠናቀቀ",
+			"terminated": "የተቋረጠ"
+		},
+		"outcome": {
+			"delivered": "ወልዳለች",
+			"miscarriage": "ውርጃ"
+		},
+		"table": {
+			"id": "መለያ",
+			"patient": "ታካሚ",
+			"age": "ዕድሜ",
+			"lmp": "LMP",
+			"edd": "EDD",
+			"gestational_age": "የእርግዝና ዕድሜ",
+			"risk": "ስጋት",
+			"status": "ሁኔታ",
+			"next_visit": "ቀጣይ ጉብኝት",
+			"actions": "ድርጊቶች",
+			"weeks_short": "ሳ",
+			"days_short": "ቀ",
+			"total_pregnancies": "ጠቅላላ እርግዝናዎች"
+		},
+		"actions": {
+			"view": "እርግዝናን ይመልከቱ",
+			"visits": "ጉብኝቶች",
+			"patient": "የታካሚ መገለጫ",
+			"more": "ተጨማሪ"
+		},
 		"hiv_infants_subtitle": "ለኤች.አይ.ቪ የተጋለጡ ሕፃናት",
 		"family_planning_subtitle": "የቤተሰብ ምጣኔ መዝገብ፦ ዘዴዎች፣ ጉብኝቶች እና ክትትል",
 		"enrol_infant": "ሕፃን መዝግብ",

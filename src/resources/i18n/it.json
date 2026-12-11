@@ -1354,6 +1354,61 @@
 		"export_excel": "Esporta Excel",
 		"reports": "Report",
 		"new_pregnancy": "Nuova gravidanza",
+		"kpi": {
+			"ongoing_pregnancies": "Gravidanze in corso",
+			"high_risk": "Alto rischio",
+			"due_in_14_days": "Termine entro 14 giorni",
+			"visits_this_week": "Visite questa settimana",
+			"and": "e"
+		},
+		"filters": {
+			"patient": "Paziente",
+			"patient_placeholder": "Nome o codice paziente",
+			"lmp_from": "UM dal",
+			"lmp_to": "UM al",
+			"risk_level": "Livello di rischio",
+			"all": "Tutti",
+			"more_filters": "Altri filtri: data di registrazione, fascia di età",
+			"registration_date_from": "Registrazione dal",
+			"registration_date_to": "Registrazione al",
+			"age_from": "Età min",
+			"age_to": "Età max"
+		},
+		"risk": {
+			"high": "Alto",
+			"medium": "Medio",
+			"low": "Basso"
+		},
+		"status": {
+			"ongoing": "In corso",
+			"completed": "Completata",
+			"terminated": "Interrotta"
+		},
+		"outcome": {
+			"delivered": "Partorito",
+			"miscarriage": "Aborto spontaneo"
+		},
+		"table": {
+			"id": "ID",
+			"patient": "Paziente",
+			"age": "Età",
+			"lmp": "UM",
+			"edd": "DPP",
+			"gestational_age": "Età gestazionale",
+			"risk": "Rischio",
+			"status": "Stato",
+			"next_visit": "Prossima visita",
+			"actions": "Azioni",
+			"weeks_short": "s",
+			"days_short": "g",
+			"total_pregnancies": "Totale gravidanze"
+		},
+		"actions": {
+			"view": "Visualizza gravidanza",
+			"visits": "Visite",
+			"patient": "Profilo paziente",
+			"more": "Altre azioni"
+		},
 		"hiv_infants_subtitle": "Neonati esposti all'HIV",
 		"family_planning_subtitle": "Registro di pianificazione familiare: metodi, visite e follow-up",
 		"enrol_infant": "Registra neonato",

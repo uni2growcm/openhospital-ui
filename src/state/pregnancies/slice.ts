@@ -7,6 +7,9 @@ export const pregnancySlice = createSlice({
 	name: 'pregnancies',
 	initialState: initial,
 	reducers: {
+		resetSearchPregnancies: (state) => {
+			state.search = new ApiResponse({ status: 'IDLE' });
+		},
 		resetPregnancyFormState: (state) => {
 			state.create = new ApiResponse({ status: 'IDLE' });
 			state.update = new ApiResponse({ status: 'IDLE' });
@@ -18,6 +21,24 @@ export const pregnancySlice = createSlice({
 	},
 	extraReducers: (builder) =>
 		builder
+			.addCase(thunks.searchPregnancies.pending, (state) => {
+				state.search = ApiResponse.loading();
+			})
+			.addCase(thunks.searchPregnancies.fulfilled, (state, action) => {
+				state.search = ApiResponse.value(action.payload);
+			})
+			.addCase(thunks.searchPregnancies.rejected, (state, action) => {
+				state.search = ApiResponse.error(action.payload);
+			})
+			.addCase(thunks.getPregnancyStats.pending, (state) => {
+				state.stats = ApiResponse.loading();
+			})
+			.addCase(thunks.getPregnancyStats.fulfilled, (state, action) => {
+				state.stats = ApiResponse.value(action.payload);
+			})
+			.addCase(thunks.getPregnancyStats.rejected, (state, action) => {
+				state.stats = ApiResponse.error(action.payload);
+			})
 			.addCase(thunks.getPregnancy.pending, (state) => {
 				state.current = ApiResponse.loading();
 			})
@@ -56,5 +77,8 @@ export const pregnancySlice = createSlice({
 			}),
 });
 
-export const { resetPregnancyFormState, resetCurrentPregnancy } =
-	pregnancySlice.actions;
+export const {
+	resetSearchPregnancies,
+	resetPregnancyFormState,
+	resetCurrentPregnancy,
+} = pregnancySlice.actions;

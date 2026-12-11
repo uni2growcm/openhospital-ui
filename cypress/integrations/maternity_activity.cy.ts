@@ -107,4 +107,35 @@ describe('Maternity Activity specs', () => {
 		cy.url().should('include', '/maternity/pregnancies');
 		cy.url().should('not.include', '/edit');
 	});
+
+	it('should display KPI cards, pregnancy table, working filters and pagination', () => {
+		cy.authenticate('/maternity/pregnancies');
+		cy.dataCy('pregnancy-kpi-cards').should('be.visible');
+		cy.dataCy('pregnancies-table').find('tbody tr').should('have.length', 10);
+		cy.dataCy('pregnancies-pagination').should('contain.text', '10');
+
+		cy.dataCy('filter-patient').type('20455');
+		cy.dataCy('filter-search-button').click();
+		cy.dataCy('pregnancies-table').find('tbody tr').should('have.length', 1);
+		cy.dataCy('pregnancies-table').should('contain.text', 'Mbida Christelle');
+
+		cy.dataCy('filter-reset-button').click();
+		cy.dataCy('pregnancies-table').find('tbody tr').should('have.length', 10);
+
+		cy.dataCy('filter-risk-level').select('HIGH');
+		cy.dataCy('filter-search-button').click();
+		cy.dataCy('pregnancies-table').find('tbody tr').should('have.length', 3);
+
+		cy.dataCy('filter-reset-button').click();
+		cy.dataCy('status-tab-completed').click();
+		cy.dataCy('pregnancies-table').find('tbody tr').should('have.length', 1);
+		cy.dataCy('pregnancies-table').should('contain.text', 'Eyenga Brigitte');
+
+		cy.dataCy('filter-reset-button').click();
+		cy.dataCy('toggle-more-filters').click();
+		cy.dataCy('more-filters-panel').should('be.visible');
+		cy.dataCy('filter-age-from').type('35');
+		cy.dataCy('filter-search-button').click();
+		cy.dataCy('pregnancies-table').find('tbody tr').should('have.length', 2);
+	});
 });

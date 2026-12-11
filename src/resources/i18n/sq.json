@@ -974,6 +974,61 @@
 		"export_excel": "Eksporto në Excel",
 		"reports": "Raporte",
 		"new_pregnancy": "Shtatzëni e re",
+		"kpi": {
+			"ongoing_pregnancies": "Shtatzënitë në vazhdim",
+			"high_risk": "Rrezik i lartë",
+			"due_in_14_days": "Lindje brenda 14 ditësh",
+			"visits_this_week": "Vizitat këtë javë",
+			"and": "dhe"
+		},
+		"filters": {
+			"patient": "Pacientja",
+			"patient_placeholder": "Emri ose kodi i pacientes",
+			"lmp_from": "LMP nga",
+			"lmp_to": "LMP deri",
+			"risk_level": "Niveli i rrezikut",
+			"all": "Të gjitha",
+			"more_filters": "Më shumë filtra: data e regjistrimit, grupmosha",
+			"registration_date_from": "Regjistrimi nga",
+			"registration_date_to": "Regjistrimi deri",
+			"age_from": "Mosha min",
+			"age_to": "Mosha maks"
+		},
+		"risk": {
+			"high": "I lartë",
+			"medium": "Mesatar",
+			"low": "I ulët"
+		},
+		"status": {
+			"ongoing": "Në vazhdim",
+			"completed": "E përfunduar",
+			"terminated": "E ndërprerë"
+		},
+		"outcome": {
+			"delivered": "Lindur",
+			"miscarriage": "Abort"
+		},
+		"table": {
+			"id": "ID",
+			"patient": "Pacientja",
+			"age": "Mosha",
+			"lmp": "LMP",
+			"edd": "EDD",
+			"gestational_age": "Mosha gestacionale",
+			"risk": "Rreziku",
+			"status": "Statusi",
+			"next_visit": "Vizita tjetër",
+			"actions": "Veprime",
+			"weeks_short": "j",
+			"days_short": "d",
+			"total_pregnancies": "Gjithsej shtatzëni"
+		},
+		"actions": {
+			"view": "Shiko shtatzëninë",
+			"visits": "Vizitat",
+			"patient": "Profili i pacientes",
+			"more": "Më shumë veprime"
+		},
 		"hiv_infants_subtitle": "Foshnjat e ekspozuara ndaj HIV-it",
 		"family_planning_subtitle": "Regjistri i planifikimit familjar: metodat, vizitat dhe ndjekja",
 		"enrol_infant": "Regjistro foshnjën",

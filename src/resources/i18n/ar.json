@@ -574,6 +574,61 @@
 		"export_excel": "تصدير إلى إكسل",
 		"reports": "التقارير",
 		"new_pregnancy": "حمل جديد",
+		"kpi": {
+			"ongoing_pregnancies": "حالات الحمل الجارية",
+			"high_risk": "خطورة عالية",
+			"due_in_14_days": "الولادة خلال 14 يوماً",
+			"visits_this_week": "الزيارات هذا الأسبوع",
+			"and": "و"
+		},
+		"filters": {
+			"patient": "المريضة",
+			"patient_placeholder": "الاسم أو رمز المريضة",
+			"lmp_from": "آخر دورة من",
+			"lmp_to": "آخر دورة إلى",
+			"risk_level": "مستوى الخطورة",
+			"all": "الكل",
+			"more_filters": "فلاتر إضافية: تاريخ التسجيل، الفئة العمرية",
+			"registration_date_from": "التسجيل من",
+			"registration_date_to": "التسجيل إلى",
+			"age_from": "العمر الأدنى",
+			"age_to": "العمر الأقصى"
+		},
+		"risk": {
+			"high": "مرتفع",
+			"medium": "متوسط",
+			"low": "منخفض"
+		},
+		"status": {
+			"ongoing": "جاري",
+			"completed": "مكتمل",
+			"terminated": "منتهي"
+		},
+		"outcome": {
+			"delivered": "تمت الولادة",
+			"miscarriage": "إجهاض"
+		},
+		"table": {
+			"id": "المعرف",
+			"patient": "المريضة",
+			"age": "العمر",
+			"lmp": "آخر دورة",
+			"edd": "موعد الولادة",
+			"gestational_age": "عمر الحمل",
+			"risk": "الخطورة",
+			"status": "الحالة",
+			"next_visit": "الزيارة القادمة",
+			"actions": "الإجراءات",
+			"weeks_short": "أ",
+			"days_short": "ي",
+			"total_pregnancies": "إجمالي حالات الحمل"
+		},
+		"actions": {
+			"view": "عرض الحمل",
+			"visits": "الزيارات",
+			"patient": "ملف المريضة",
+			"more": "المزيد"
+		},
 		"hiv_infants_subtitle": "الرضع المعرضون لفيروس نقص المناعة البشرية",
 		"family_planning_subtitle": "سجل تنظيم الأسرة: الوسائل والزيارات والمتابعة",
 		"enrol_infant": "تسجيل رضيع",

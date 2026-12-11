@@ -197,6 +197,61 @@
 		"export_excel": "导出 Excel",
 		"reports": "报告",
 		"new_pregnancy": "新建妊娠记录",
+		"kpi": {
+			"ongoing_pregnancies": "进行中妊娠",
+			"high_risk": "高风险",
+			"due_in_14_days": "14天内预产",
+			"visits_this_week": "本周随访",
+			"and": "和"
+		},
+		"filters": {
+			"patient": "患者",
+			"patient_placeholder": "姓名或患者编号",
+			"lmp_from": "末次月经自",
+			"lmp_to": "末次月经至",
+			"risk_level": "风险等级",
+			"all": "全部",
+			"more_filters": "更多筛选：登记日期、年龄区间",
+			"registration_date_from": "登记日期自",
+			"registration_date_to": "登记日期至",
+			"age_from": "最小年龄",
+			"age_to": "最大年龄"
+		},
+		"risk": {
+			"high": "高",
+			"medium": "中",
+			"low": "低"
+		},
+		"status": {
+			"ongoing": "进行中",
+			"completed": "已完成",
+			"terminated": "已终止"
+		},
+		"outcome": {
+			"delivered": "已分娩",
+			"miscarriage": "流产"
+		},
+		"table": {
+			"id": "编号",
+			"patient": "患者",
+			"age": "年龄",
+			"lmp": "末次月经",
+			"edd": "预产期",
+			"gestational_age": "孕周",
+			"risk": "风险",
+			"status": "状态",
+			"next_visit": "下次随访",
+			"actions": "操作",
+			"weeks_short": "周",
+			"days_short": "天",
+			"total_pregnancies": "妊娠总数"
+		},
+		"actions": {
+			"view": "查看妊娠",
+			"visits": "随访",
+			"patient": "患者档案",
+			"more": "更多操作"
+		},
 		"hiv_infants_subtitle": "HIV 暴露婴儿",
 		"family_planning_subtitle": "计划生育登记册：方法、就诊和随访",
 		"enrol_infant": "登记婴儿",

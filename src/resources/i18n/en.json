@@ -1435,6 +1435,61 @@
 		"export_excel": "Export Excel",
 		"reports": "Reports",
 		"new_pregnancy": "New pregnancy",
+		"kpi": {
+			"ongoing_pregnancies": "Ongoing pregnancies",
+			"high_risk": "High risk",
+			"due_in_14_days": "Due in 14 days",
+			"visits_this_week": "Visits this week",
+			"and": "and"
+		},
+		"filters": {
+			"patient": "Patient",
+			"patient_placeholder": "Name or patient code",
+			"lmp_from": "LMP from",
+			"lmp_to": "LMP to",
+			"risk_level": "Risk level",
+			"all": "All",
+			"more_filters": "More filters: registration date, age interval",
+			"registration_date_from": "Registration from",
+			"registration_date_to": "Registration to",
+			"age_from": "Min age",
+			"age_to": "Max age"
+		},
+		"risk": {
+			"high": "High",
+			"medium": "Medium",
+			"low": "Low"
+		},
+		"status": {
+			"ongoing": "Ongoing",
+			"completed": "Completed",
+			"terminated": "Terminated"
+		},
+		"outcome": {
+			"delivered": "Delivered",
+			"miscarriage": "Miscarriage"
+		},
+		"table": {
+			"id": "ID",
+			"patient": "Patient",
+			"age": "Age",
+			"lmp": "LMP",
+			"edd": "EDD",
+			"gestational_age": "Gestational age",
+			"risk": "Risk",
+			"status": "Status",
+			"next_visit": "Next visit",
+			"actions": "Actions",
+			"weeks_short": "w",
+			"days_short": "d",
+			"total_pregnancies": "Total pregnancies"
+		},
+		"actions": {
+			"view": "View pregnancy",
+			"visits": "Visits",
+			"patient": "Patient profile",
+			"more": "More actions"
+		},
 		"hiv_infants_subtitle": "HIV-exposed infants",
 		"family_planning_subtitle": "Family planning register: methods, visits and follow-up",
 		"enrol_infant": "Enrol infant",

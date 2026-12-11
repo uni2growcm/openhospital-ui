@@ -24,7 +24,7 @@ import { operationTypes } from './operationTypes';
 import { patients } from './patients';
 import { permissions } from './permissions';
 import { plugins } from './plugins';
-import { pregnanciesHandlers } from './pregnancies';
+import { pregnancies } from './pregnancies';
 import { pregnantTreatmentTypes } from './pregnantTreatmentTypes';
 import { prices } from './prices';
 import { settings } from './settings';
@@ -63,7 +63,7 @@ export const handlers: Parameters<typeof setupWorker> = [
 	...operations,
 	...patients,
 	...permissions,
-	...pregnanciesHandlers,
+	...pregnancies,
 	...pregnantTreatmentTypes,
 	...prices,
 	...settings,
