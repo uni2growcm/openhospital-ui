@@ -73,6 +73,11 @@ export interface FamilyPlanningDTO {
      * @type {number}
      * @memberof FamilyPlanningDTO
      */
+    visitsCount?: number;
+    /**
+     * @type {number}
+     * @memberof FamilyPlanningDTO
+     */
     lock?: number;
 }
 

@@ -8113,6 +8113,9 @@ components:
           type: array
           items:
             $ref: "#/components/schemas/FamilyPlanningVisitDTO"
+        visitsCount:
+          type: integer
+          format: int64
         lock:
           type: integer
           format: int32

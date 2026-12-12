@@ -1518,6 +1518,7 @@
 			"status_stopped": "Arrêté",
 			"status_lost": "Perdu de vue",
 			"code": "Code",
+			"age": "Âge",
 			"registered": "Enregistré",
 			"next": "Suivant",
 			"no_follow_up": "Aucun suivi prévu",

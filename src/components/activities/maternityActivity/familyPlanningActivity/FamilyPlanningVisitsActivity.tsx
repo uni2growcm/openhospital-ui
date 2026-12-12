@@ -1,8 +1,9 @@
 import AddIcon from '@mui/icons-material/Add';
 import ArrowBackIcon from '@mui/icons-material/ArrowBack';
-import DeleteOutlineIcon from '@mui/icons-material/DeleteOutline';
+import DeleteIcon from '@mui/icons-material/Delete';
 import EditOutlinedIcon from '@mui/icons-material/EditOutlined';
 import SearchIcon from '@mui/icons-material/Search';
+import { IconButton } from '@mui/material';
 import { format } from 'date-fns';
 import {
 	type FormEvent,
@@ -18,18 +19,21 @@ import { firstValueFrom } from 'rxjs';
 import {
 	FamilyPlanningApi,
 	type FamilyPlanningDTO,
+	type FamilyPlanningTypologyDTO,
 	type FamilyPlanningVisitDTO,
 	type FamilyPlanningVisitRequestDTO,
-	type FamilyPlanningTypologyDTO,
 	TypologiesApi,
 } from '~/generated';
 import { useAppSelector } from '~/libraries/hooks/redux';
 import { PATHS } from '../../../../consts';
 import { customConfiguration } from '../../../../libraries/apiUtils/configuration';
 import { wrapper } from '../../../../libraries/apiUtils/wrapper';
+import { FIELD_VALIDATION } from '../../../../types';
 import AppHeader from '../../../accessories/appHeader/AppHeader';
 import Footer from '../../../accessories/footer/Footer';
 import Pagination from '../../../accessories/pagination/Pagination';
+import SelectField from '../../../accessories/selectField/SelectField';
+import TextField from '../../../accessories/textField/TextField';
 import { MaternityRegisterHeader } from '../registerActivity/MaternityRegisterActivity';
 import './styles.scss';
 
@@ -349,47 +353,69 @@ export const FamilyPlanningVisitsActivity = () => {
 										setPage(0);
 									}}
 								>
-									<label className="fp-field">
-										<span>{t('maternity.fp.visit_from')}</span>
-										<input
-											data-cy="fp-visits-filter-from"
+									<div className="fp-field">
+										<TextField
+											field={{
+												name: 'visit-from',
+												value: visitFilters.from,
+												onChange: () => {},
+												onBlur: () => {},
+											}}
+											theme="regular"
+											label={t('maternity.fp.visit_from')}
 											type="date"
-											value={visitFilters.from}
+											isValid={false}
+											errorText=""
+											onBlur={() => {}}
+											InputLabelProps={{ shrink: true }}
+											inputProps={{ 'data-cy': 'fp-visits-filter-from' }}
 											onChange={(event) =>
 												updateVisitFilter('from', event.target.value)
 											}
 										/>
-									</label>
-									<label className="fp-field">
-										<span>{t('maternity.fp.visit_to')}</span>
-										<input
-											data-cy="fp-visits-filter-to"
+									</div>
+									<div className="fp-field">
+										<TextField
+											field={{
+												name: 'visit-to',
+												value: visitFilters.to,
+												onChange: () => {},
+												onBlur: () => {},
+											}}
+											theme="regular"
+											label={t('maternity.fp.visit_to')}
 											type="date"
-											value={visitFilters.to}
+											isValid={false}
+											errorText=""
+											onBlur={() => {}}
+											InputLabelProps={{ shrink: true }}
+											inputProps={{ 'data-cy': 'fp-visits-filter-to' }}
 											onChange={(event) =>
 												updateVisitFilter('to', event.target.value)
 											}
 										/>
-									</label>
-									<label className="fp-field">
-										<span>{t('maternity.fp.visit_type')}</span>
-										<select
-											data-cy="fp-visits-filter-type"
-											value={visitFilters.typeCode}
-											onChange={(event) =>
-												updateVisitFilter('typeCode', event.target.value)
-											}
-										>
-											<option value="">
-												{t('maternity.fp.all_visit_types')}
-											</option>
-											{visitTypes.map((visitType) => (
-												<option key={visitType.code} value={visitType.code}>
-													{visitType.description}
-												</option>
-											))}
-										</select>
-									</label>
+									</div>
+									<div className="fp-field" data-cy="fp-visits-filter-type">
+										<SelectField
+											fieldName="visit-type"
+											fieldValue={visitFilters.typeCode}
+											label={t('maternity.fp.visit_type')}
+											isValid={false}
+											errorText=""
+											onBlur={() => {}}
+											onChange={(value) => updateVisitFilter('typeCode', value)}
+											options={[
+												{
+													value: '',
+													label: t('maternity.fp.all_visit_types'),
+												},
+												...visitTypes.map((visitType) => ({
+													value: visitType.code ?? '',
+													label: visitType.description ?? '',
+												})),
+											]}
+										/>
+									</div>
 									<div className="fp-filters__actions">
 										<button
 											className="fp-button fp-button--primary fp-search"
@@ -436,24 +462,26 @@ export const FamilyPlanningVisitsActivity = () => {
 												)}
 											</div>
 											<div className="fp-visits__actions">
-												<button
-													className="fp-icon-button"
+												<IconButton
+													size="small"
+													title={t('maternity.fp.edit_visit')}
 													type="button"
 													data-cy="fp-edit-visit"
 													aria-label={t('maternity.fp.edit_visit')}
 													onClick={() => openModal('edit', visit)}
 												>
-													<EditOutlinedIcon fontSize="small" />
-												</button>
-												<button
-													className="fp-icon-button fp-icon-button--danger"
+													<EditOutlinedIcon fontSize="medium" />
+												</IconButton>
+												<IconButton
+													size="small"
+													title={t('maternity.fp.delete_visit')}
 													type="button"
 													data-cy="fp-delete-visit"
 													aria-label={t('maternity.fp.delete_visit')}
 													onClick={() => openModal('delete', visit)}
 												>
-													<DeleteOutlineIcon fontSize="small" />
-												</button>
+													<DeleteIcon color="primary" fontSize="medium" />
+												</IconButton>
 											</div>
 										</li>
 									))}
@@ -521,14 +549,26 @@ export const FamilyPlanningVisitsActivity = () => {
 								</p>
 							) : (
 								<div className="fp-modal__fields">
-									<label className="fp-field">
-										<span>{t('maternity.fp.visit_date')}</span>
-										<input
-											data-cy="fp-form-visit-date"
+									<div className="fp-field">
+										<TextField
+											field={{
+												name: 'form-visit-date',
+												value: form.visitDate,
+												onChange: () => {},
+												onBlur: () => {},
+											}}
+											theme="regular"
+											label={t('maternity.fp.visit_date')}
 											type="date"
-											required
-											max={today()}
-											value={form.visitDate}
+											isValid={false}
+											errorText=""
+											onBlur={() => {}}
+											required={FIELD_VALIDATION.REQUIRED}
+											InputLabelProps={{ shrink: true }}
+											inputProps={{
+												max: today(),
+												'data-cy': 'fp-form-visit-date',
+											}}
 											onChange={(event) =>
 												setForm((current) => ({
 													...current,
@@ -536,36 +576,46 @@ export const FamilyPlanningVisitsActivity = () => {
 												}))
 											}
 										/>
-									</label>
-									<label className="fp-field">
-										<span>{t('maternity.fp.visit_type')}</span>
-										<select
-											data-cy="fp-form-visit-type"
-											required
-											value={form.visitTypeCode}
-											onChange={(event) =>
+									</div>
+									<div className="fp-field" data-cy="fp-form-visit-type">
+										<SelectField
+											fieldName="form-visit-type"
+											fieldValue={form.visitTypeCode}
+											label={t('maternity.fp.visit_type')}
+											isValid={false}
+											errorText=""
+											onBlur={() => {}}
+											onChange={(value) =>
 												setForm((current) => ({
 													...current,
-													visitTypeCode: event.target.value,
+													visitTypeCode: value,
 												}))
 											}
-										>
-											<option value="" disabled>
-												{t('maternity.fp.select_visit_type')}
-											</option>
-											{visitTypes.map((visitType) => (
-												<option key={visitType.code} value={visitType.code}>
-													{visitType.description}
-												</option>
-											))}
-										</select>
-									</label>
-									<label className="fp-field">
-										<span>{t('maternity.fp.next_appointment')}</span>
-										<input
-											data-cy="fp-form-next-appointment"
+											options={visitTypes.map((visitType) => ({
+												value: visitType.code ?? '',
+												label: visitType.description ?? '',
+											}))}
+											required={FIELD_VALIDATION.REQUIRED}
+										/>
+									</div>
+									<div className="fp-field">
+										<TextField
+											field={{
+												name: 'form-next-appointment',
+												value: form.nextAppointmentDate,
+												onChange: () => {},
+												onBlur: () => {},
+											}}
+											theme="regular"
+											label={t('maternity.fp.next_appointment')}
 											type="date"
-											value={form.nextAppointmentDate}
+											isValid={false}
+											errorText=""
+											onBlur={() => {}}
+											InputLabelProps={{ shrink: true }}
+											inputProps={{
+												'data-cy': 'fp-form-next-appointment',
+											}}
 											onChange={(event) =>
 												setForm((current) => ({
 													...current,
@@ -573,13 +623,23 @@ export const FamilyPlanningVisitsActivity = () => {
 												}))
 											}
 										/>
-									</label>
-									<label className="fp-field fp-field--full">
-										<span>{t('maternity.fp.notes')}</span>
-										<textarea
-											data-cy="fp-form-notes"
+									</div>
+									<div className="fp-field fp-field--full">
+										<TextField
+											field={{
+												name: 'form-notes',
+												value: form.notes,
+												onChange: () => {},
+												onBlur: () => {},
+											}}
+											theme="regular"
+											label={t('maternity.fp.notes')}
+											isValid={false}
+											errorText=""
+											onBlur={() => {}}
+											multiline
 											rows={3}
-											value={form.notes}
+											inputProps={{ 'data-cy': 'fp-form-notes' }}
 											onChange={(event) =>
 												setForm((current) => ({
 													...current,
@@ -587,7 +647,7 @@ export const FamilyPlanningVisitsActivity = () => {
 												}))
 											}
 										/>
-									</label>
+									</div>
 								</div>
 							)}
 							<footer className="fp-modal__actions">

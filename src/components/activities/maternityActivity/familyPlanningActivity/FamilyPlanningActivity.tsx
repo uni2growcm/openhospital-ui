@@ -1,8 +1,9 @@
 import AddIcon from '@mui/icons-material/Add';
-import DeleteOutlineIcon from '@mui/icons-material/DeleteOutline';
 import DescriptionOutlinedIcon from '@mui/icons-material/DescriptionOutlined';
 import DownloadOutlinedIcon from '@mui/icons-material/DownloadOutlined';
 import SearchIcon from '@mui/icons-material/Search';
+import StopCircleOutlinedIcon from '@mui/icons-material/StopCircleOutlined';
+import { IconButton } from '@mui/material';
 import { format } from 'date-fns';
 import {
 	type FormEvent,
@@ -21,33 +22,34 @@ import {
 	type FamilyPlanningMethodChangeDTO,
 	type FamilyPlanningRequestDTO,
 	type FamilyPlanningStatusChangeDTO,
+	type FamilyPlanningTypologyDTO,
 	type FamilyPlanningVisitDTO,
 	type FamilyPlanningVisitRequestDTO,
 	FPStatus,
 	type PatientDTO,
-	type FamilyPlanningTypologyDTO,
 	TypologiesApi,
 } from '~/generated';
 import { useAppSelector } from '~/libraries/hooks/redux';
 import { PATHS } from '../../../../consts';
 import { customConfiguration } from '../../../../libraries/apiUtils/configuration';
 import { wrapper } from '../../../../libraries/apiUtils/wrapper';
+import { FIELD_VALIDATION } from '../../../../types';
 import AppHeader from '../../../accessories/appHeader/AppHeader';
 import Footer from '../../../accessories/footer/Footer';
-import Pagination from '../../../accessories/pagination/Pagination';
 import PatientPicker from '../../../accessories/patientPicker/PatientPicker';
+import SelectField from '../../../accessories/selectField/SelectField';
+import Table from '../../../accessories/table/Table';
+import TextField from '../../../accessories/textField/TextField';
 import { MaternityRegisterHeader } from '../registerActivity/MaternityRegisterActivity';
 import './styles.scss';
 
 type StatusFilter = 'ALL' | FPStatus;
 type ModalKind =
 	| 'new-record'
-	| 'edit-record'
 	| 'new-visit'
 	| 'edit-visit'
 	| 'change-method'
 	| 'stop'
-	| 'delete-record'
 	| 'delete-visit';
 
 interface FilterValues {
@@ -73,6 +75,7 @@ interface FormValues {
 interface ModalState {
 	kind: ModalKind;
 	visit?: FamilyPlanningVisitDTO;
+	record?: FamilyPlanningDTO | null;
 }
 
 const today = () => format(new Date(), 'yyyy-MM-dd');
@@ -112,13 +115,6 @@ const creationStatusOptions: Array<{ value: FPStatus; label: string }> = [
 	{ value: FPStatus.Stopped, label: 'stopped' },
 	{ value: FPStatus.LostToFollowup, label: 'lost' },
 ];
-
-const statusClassName: Record<FPStatus, string> = {
-	[FPStatus.Active]: 'active',
-	[FPStatus.Changed]: 'changed',
-	[FPStatus.Stopped]: 'stopped',
-	[FPStatus.LostToFollowup]: 'lost',
-};
 
 const dateOnly = (value?: string) => value?.slice(0, 10) ?? '';
 const localDateTime = (value: string) => `${value}T00:00:00`;
@@ -302,15 +298,12 @@ export const FamilyPlanningActivity = () => {
 		setFilters((current) => ({ ...current, [key]: value }));
 	};
 
-	const showModal = (kind: ModalKind, visit?: FamilyPlanningVisitDTO) => {
+	const showModal = (
+		kind: ModalKind,
+		record: FamilyPlanningDTO | null = selected,
+		visit?: FamilyPlanningVisitDTO,
+	) => {
 		const initial = initialFormValues();
-		if (kind === 'edit-record' && selected) {
-			initial.patientCode = String(selected.patient?.code ?? '');
-			initial.methodCode = selected.currentMethod?.code ?? '';
-			initial.status = selected.status ?? FPStatus.Active;
-			initial.registrationDate = dateOnly(selected.registrationDate);
-			initial.notes = selected.notes ?? '';
-		}
 		if ((kind === 'new-visit' || kind === 'edit-visit') && visit) {
 			initial.visitDate = dateOnly(visit.visitDate);
 			initial.visitTypeCode = visit.visitType?.code ?? '';
@@ -322,13 +315,13 @@ export const FamilyPlanningActivity = () => {
 		if (kind === 'new-record') {
 			initial.methodCode = methods[0]?.code ?? '';
 		}
-		if (kind === 'change-method' && selected) {
+		if (kind === 'change-method' && record) {
 			initial.methodCode =
-				methods.find((method) => method.code !== selected.currentMethod?.code)
+				methods.find((method) => method.code !== record.currentMethod?.code)
 					?.code ?? '';
 		}
 		setForm(initial);
-		setModal({ kind, visit });
+		setModal({ kind, visit, record });
 		setError('');
 	};
 
@@ -364,7 +357,7 @@ export const FamilyPlanningActivity = () => {
 					return;
 				}
 			}
-			if (modal.kind === 'new-record' || modal.kind === 'edit-record') {
+			if (modal.kind === 'new-record') {
 				const request: FamilyPlanningRequestDTO = {
 					patientCode: Number(form.patientCode),
 					methodCode: form.methodCode,
@@ -372,37 +365,23 @@ export const FamilyPlanningActivity = () => {
 					registrationDate: localDateTime(form.registrationDate),
 					notes: form.notes || undefined,
 				};
-				const saved =
-					modal.kind === 'new-record'
-						? await firstValueFrom(
-								wrapper(() =>
-									familyPlanningApi.createFamilyPlanning({
-										familyPlanningRequestDTO: request,
-									}),
-								),
-							)
-						: await firstValueFrom(
-								wrapper(() =>
-									familyPlanningApi.updateFamilyPlanning({
-										id: selected?.id ?? 0,
-										familyPlanningRequestDTO: request,
-									}),
-								),
-							);
+				const saved = await firstValueFrom(
+					wrapper(() =>
+						familyPlanningApi.createFamilyPlanning({
+							familyPlanningRequestDTO: request,
+						}),
+					),
+				);
 				setModal(null);
-				if (modal.kind === 'new-record') {
-					const nextFilters: FilterValues = {
-						patient: form.patientCode,
-						methodCode: '',
-						registrationFrom: '',
-						registrationTo: '',
-					};
-					setFilters(nextFilters);
-					setStatusFilter('ALL');
-					await loadRecords(nextFilters, 'ALL', saved.id, 0);
-				} else {
-					await reload(saved.id);
-				}
+				const nextFilters: FilterValues = {
+					patient: form.patientCode,
+					methodCode: '',
+					registrationFrom: '',
+					registrationTo: '',
+				};
+				setFilters(nextFilters);
+				setStatusFilter('ALL');
+				await loadRecords(nextFilters, 'ALL', saved.id, 0);
 			} else if (modal.kind === 'new-visit' || modal.kind === 'edit-visit') {
 				if (!selected?.id) {
 					return;
@@ -435,7 +414,7 @@ export const FamilyPlanningActivity = () => {
 				}
 				setModal(null);
 				await reload();
-			} else if (modal.kind === 'change-method' && selected?.id) {
+			} else if (modal.kind === 'change-method' && modal.record?.id) {
 				const request: FamilyPlanningMethodChangeDTO = {
 					methodCode: form.methodCode,
 					date: form.date,
@@ -444,36 +423,32 @@ export const FamilyPlanningActivity = () => {
 				await firstValueFrom(
 					wrapper(() =>
 						familyPlanningApi.changeMethod({
-							id: selected.id ?? 0,
+							id: modal.record?.id ?? 0,
 							familyPlanningMethodChangeDTO: request,
 						}),
 					),
 				);
 				setModal(null);
-				await reload();
-			} else if (modal.kind === 'stop' && selected?.id) {
+				await reload(modal.record.id);
+			} else if (modal.kind === 'stop' && modal.record?.id) {
+				if (!form.reason.trim()) {
+					setError(t('common.required'));
+					return;
+				}
 				const request: FamilyPlanningStatusChangeDTO = {
 					date: form.date,
-					reason: form.reason || undefined,
+					reason: form.reason.trim(),
 				};
 				await firstValueFrom(
 					wrapper(() =>
 						familyPlanningApi.stopFamilyPlanning({
-							id: selected.id ?? 0,
+							id: modal.record?.id ?? 0,
 							familyPlanningStatusChangeDTO: request,
 						}),
 					),
 				);
 				setModal(null);
-				await reload();
-			} else if (modal.kind === 'delete-record' && selected?.id) {
-				await firstValueFrom(
-					wrapper(() =>
-						familyPlanningApi.deleteFamilyPlanning({ id: selected.id ?? 0 }),
-					),
-				);
-				setModal(null);
-				await reload();
+				await reload(modal.record.id);
 			} else if (
 				modal.kind === 'delete-visit' &&
 				selected?.id &&
@@ -501,8 +476,6 @@ export const FamilyPlanningActivity = () => {
 		switch (kind) {
 			case 'new-record':
 				return t('maternity.fp.new_record');
-			case 'edit-record':
-				return t('maternity.fp.edit_record');
 			case 'new-visit':
 				return t('maternity.fp.new_visit');
 			case 'edit-visit':
@@ -511,15 +484,156 @@ export const FamilyPlanningActivity = () => {
 				return t('maternity.fp.change_method');
 			case 'stop':
 				return t('maternity.fp.stop_record');
-			case 'delete-record':
-				return t('maternity.fp.delete_record');
 			case 'delete-visit':
 				return t('maternity.fp.delete_visit');
 		}
 	};
+	const tableHeaders = [
+		'id',
+		'patient',
+		'visitsCount',
+		'nextAppointmentDate',
+		'patientCode',
+		'age',
+		'status',
+		'method',
+		'methodSince',
+		'registrationDate',
+	];
+	const tableLabels = {
+		id: t('maternity.fp.code'),
+		patient: t('maternity.fp.patient'),
+		patientCode: t('maternity.fp.patient_code'),
+		age: t('maternity.fp.age'),
+		status: t('maternity.fp.status'),
+		method: t('maternity.fp.method'),
+		methodSince: t('maternity.fp.since'),
+		registrationDate: t('maternity.fp.registration_date'),
+		nextAppointmentDate: t('maternity.fp.next_appointment'),
+		visitsCount: t('maternity.fp.visits'),
+	};
+	const tableRows = records.map((record) => {
+		const nextAppointmentDate =
+			record.nextAppointmentDate ||
+			record.visits
+				?.map((visit) => visit.nextAppointmentDate)
+				.filter((date): date is string => Boolean(date))
+				.sort()[0];
 
-	const isDelete =
-		modal?.kind === 'delete-record' || modal?.kind === 'delete-visit';
+		return {
+			id: `FP-${record.id ?? ''}`,
+			code: `FP-${record.id ?? ''}`,
+			recordId: record.id,
+			patient: patientName(record),
+			patientCode: record.patient?.code ?? '',
+			age: record.patient?.age
+				? `${record.patient.age} ${t('maternity.fp.years')}`
+				: '',
+			status: t(
+				`maternity.fp.status_${statusOptions.find((status) => status.value === record.status)?.label ?? 'active'}`,
+			),
+			method: record.currentMethod?.description ?? t('maternity.fp.no_method'),
+			methodSince: displayDate(record.methodHistory?.at(-1)?.startDate),
+			registrationDate: displayDate(record.registrationDate),
+			nextAppointmentDate: nextAppointmentDate
+				? displayDate(nextAppointmentDate)
+				: t('maternity.fp.no_follow_up'),
+			visitsCount: record.visitsCount ?? record.visits?.length ?? 0,
+			record,
+		};
+	});
+	const openRecordModal = (kind: 'change-method' | 'stop', row: any) => {
+		const record =
+			records.find((item) => item.id === row.recordId) ?? row.record;
+		showModal(kind, record);
+	};
+	const deleteRecord = async (row: any) => {
+		setSaving(true);
+		setError('');
+		try {
+			await firstValueFrom(
+				wrapper(() =>
+					familyPlanningApi.deleteFamilyPlanning({
+						id: Number(row.recordId),
+					}),
+				),
+			);
+			await reload(
+				selected?.id === Number(row.recordId) ? undefined : selected?.id,
+			);
+		} catch (requestError) {
+			setError(errorText(requestError));
+		} finally {
+			setSaving(false);
+		}
+	};
+	const renderTextField = (
+		fieldName: string,
+		label: string,
+		value: string,
+		onChange: (value: string) => void,
+		options: {
+			type?: string;
+			required?: boolean;
+			multiline?: boolean;
+			rows?: number;
+			dataCy?: string;
+			max?: string;
+		} = {},
+	) => (
+		<div
+			className={`fp-field${options.multiline ? ' fp-field--full' : ''}`}
+			data-cy={options.dataCy}
+		>
+			<TextField
+				field={{
+					name: fieldName,
+					value,
+					onChange: () => {},
+					onBlur: () => {},
+				}}
+				theme="regular"
+				label={label}
+				type={options.type}
+				multiline={options.multiline}
+				rows={options.rows}
+				isValid={false}
+				errorText=""
+				onBlur={() => {}}
+				required={
+					options.required ? FIELD_VALIDATION.REQUIRED : FIELD_VALIDATION.IDLE
+				}
+				onChange={(event) => onChange(event.target.value)}
+				InputLabelProps={options.type === 'date' ? { shrink: true } : undefined}
+				inputProps={{
+					'data-cy': options.dataCy,
+					max: options.max,
+				}}
+			/>
+		</div>
+	);
+	const renderSelectField = (
+		fieldName: string,
+		label: string,
+		value: string,
+		onChange: (value: string) => void,
+		options: Array<{ value: string; label: string }>,
+		dataCy: string,
+	) => (
+		<div className="fp-field" data-cy={dataCy}>
+			<SelectField
+				fieldName={fieldName}
+				fieldValue={value}
+				label={label}
+				isValid={false}
+				errorText=""
+				onBlur={() => {}}
+				onChange={onChange}
+				options={options}
+				required={FIELD_VALIDATION.REQUIRED}
+			/>
+		</div>
+	);
 
 	return (
 		<div className="family-planning maternityRegister">
@@ -562,56 +676,41 @@ export const FamilyPlanningActivity = () => {
 							void loadRecords(filters, statusFilter, selected?.id, 0);
 						}}
 					>
-						<label className="fp-field fp-field--patient">
-							<span>{t('maternity.fp.patient')}</span>
-							<input
-								data-cy="fp-filter-patient"
-								value={filters.patient}
-								onChange={(event) =>
-									updateFilter('patient', event.target.value)
-								}
-								placeholder={t('maternity.fp.name_or_code')}
-							/>
-						</label>
-						<label className="fp-field">
-							<span>{t('maternity.fp.method')}</span>
-							<select
-								data-cy="fp-filter-method"
-								value={filters.methodCode}
-								onChange={(event) =>
-									updateFilter('methodCode', event.target.value)
-								}
-							>
-								<option value="">{t('maternity.fp.all_methods')}</option>
-								{methods.map((method) => (
-									<option key={method.code} value={method.code}>
-										{method.description}
-									</option>
-								))}
-							</select>
-						</label>
-						<label className="fp-field">
-							<span>{t('maternity.fp.registration_from')}</span>
-							<input
-								data-cy="fp-filter-registration-from"
-								type="date"
-								value={filters.registrationFrom}
-								onChange={(event) =>
-									updateFilter('registrationFrom', event.target.value)
-								}
-							/>
-						</label>
-						<label className="fp-field">
-							<span>{t('maternity.fp.registration_to')}</span>
-							<input
-								data-cy="fp-filter-registration-to"
-								type="date"
-								value={filters.registrationTo}
-								onChange={(event) =>
-									updateFilter('registrationTo', event.target.value)
-								}
-							/>
-						</label>
+						{renderTextField(
+							'filter-patient',
+							t('maternity.fp.patient'),
+							filters.patient,
+							(value) => updateFilter('patient', value),
+							{ dataCy: 'fp-filter-patient' },
+						)}
+						{renderSelectField(
+							'filter-method',
+							t('maternity.fp.method'),
+							filters.methodCode,
+							(value) => updateFilter('methodCode', value),
+							[
+								{ value: '', label: t('maternity.fp.all_methods') },
+								...methods.map((method) => ({
+									value: method.code ?? '',
+									label: method.description ?? '',
+								})),
+							],
+							'fp-filter-method',
+						)}
+						{renderTextField(
+							'filter-registration-from',
+							t('maternity.fp.registration_from'),
+							filters.registrationFrom,
+							(value) => updateFilter('registrationFrom', value),
+							{ type: 'date', dataCy: 'fp-filter-registration-from' },
+						)}
+						{renderTextField(
+							'filter-registration-to',
+							t('maternity.fp.registration_to'),
+							filters.registrationTo,
+							(value) => updateFilter('registrationTo', value),
+							{ type: 'date', dataCy: 'fp-filter-registration-to' },
+						)}
 						<div className="fp-filters__actions">
 							<button
 								className="fp-button fp-button--primary fp-search"
@@ -636,32 +735,32 @@ export const FamilyPlanningActivity = () => {
 							</button>
 						</div>
 					</form>
-					<fieldset
-						className="fp-status-tabs"
-						aria-label={t('maternity.fp.status')}
-					>
-						{statusOptions.map((option) => (
-							<button
-								key={option.value}
-								className={`fp-status-tab${statusFilter === option.value ? ' is-selected' : ''}`}
-								data-cy={`fp-status-${option.label}`}
-								type="button"
-								aria-pressed={statusFilter === option.value}
-								onClick={() => {
-									setStatusFilter(option.value);
-									void loadRecords(filters, option.value, selected?.id, 0);
-								}}
-							>
-								{t(`maternity.fp.status_${option.label}`)} ·{' '}
-								{option.value === 'ALL'
-									? Object.values(counts).reduce(
-											(total, count) => total + count,
-											0,
-										)
-									: (counts[option.value] ?? 0)}
-							</button>
-						))}
-					</fieldset>
+					<div className="fp-status-filter" data-cy="fp-status-filter">
+						<SelectField
+							fieldName="fp-status"
+							fieldValue={statusFilter}
+							label={t('maternity.fp.status')}
+							isValid={false}
+							errorText=""
+							onBlur={() => {}}
+							onChange={(value) => {
+								const nextStatus = value as StatusFilter;
+								setStatusFilter(nextStatus);
+								void loadRecords(filters, nextStatus, selected?.id, 0);
+							}}
+							options={statusOptions.map((option) => ({
+								value: option.value,
+								label: `${t(`maternity.fp.status_${option.label}`)} · ${
+									option.value === 'ALL'
+										? Object.values(counts).reduce(
+												(total, count) => total + count,
+												0,
+											)
+										: (counts[option.value] ?? 0)
+								}`,
+							}))}
+						/>
+					</div>
 				</section>
 
 				{error && (
@@ -684,199 +783,66 @@ export const FamilyPlanningActivity = () => {
 								{t('maternity.fp.empty_list')}
 							</p>
 						) : (
-							<div className="fp-list__cards">
-								{records.map((record) => (
-									<button
-										key={record.id}
-										className={`fp-record-card${selected?.id === record.id ? ' is-selected' : ''}`}
-										data-cy="fp-record-card"
-										type="button"
-										onClick={() => record.id && void loadDetail(record.id)}
-									>
-										<span
-											className={`fp-status fp-status--${statusClassName[record.status ?? FPStatus.Active]}`}
-										>
-											{t(
-												`maternity.fp.status_${statusOptions.find((status) => status.value === record.status)?.label ?? 'active'}`,
-											)}
-										</span>
-										<strong>{patientName(record)}</strong>
-										<span>
-											FP-{record.id} · {t('maternity.fp.code')}{' '}
-											{record.patient?.code} ·{' '}
-											{record.currentMethod?.description ??
-												t('maternity.fp.no_method')}
-										</span>
-										<span>
-											{t('maternity.fp.registered')}:{' '}
-											{displayDate(record.registrationDate)}
-										</span>
-										<span>
-											{record.nextAppointmentDate
-												? `${t('maternity.fp.next')}: ${displayDate(record.nextAppointmentDate)}`
-												: t('maternity.fp.no_follow_up')}
-										</span>
-									</button>
-								))}
-							</div>
-						)}
-						<Pagination
-							page={page}
-							totalPages={totalPages}
-							totalElements={totalElements}
-							pageSize={pageSize}
-							setPageSize={(nextPageSize) => {
-								pageSizeRef.current = nextPageSize;
-								setPageSize(nextPageSize);
-							}}
-							className="fp-record-pagination"
-							setPage={(nextPage) =>
-								void loadRecords(
-									filters,
-									statusFilter,
-									undefined,
-									nextPage,
-									pageSizeRef.current,
-								)
-							}
-						/>
-					</section>
-
-					<section className="fp-detail" aria-label={t('maternity.fp.details')}>
-						{selected ? (
-							<>
-								<header className="fp-detail__header">
-									<div>
-										<p className="fp-detail__eyebrow">
-											FP-{selected.id} · {t('maternity.fp.registered')}{' '}
-											{displayDate(selected.registrationDate)}
-										</p>
-										<h2>{patientName(selected)}</h2>
-										<p className="fp-detail__patient">
-											{t('maternity.fp.code')} {selected.patient?.code}
-											{selected.patient?.age
-												? ` · ${selected.patient.age} ${t('maternity.fp.years')}`
-												: ''}
-										</p>
-									</div>
-									<span
-										className={`fp-status fp-status--${statusClassName[selected.status ?? FPStatus.Active]}`}
-									>
-										{t(
-											`maternity.fp.status_${statusOptions.find((status) => status.value === selected.status)?.label ?? 'active'}`,
-										)}
-									</span>
-								</header>
-
-								<div className="fp-summary">
-									<div className="fp-summary__card">
-										<span>{t('maternity.fp.current_method')}</span>
-										<strong>
-											{selected.currentMethod?.description ??
-												t('maternity.fp.no_method')}
-										</strong>
-										<small>
-											{t('maternity.fp.since')}{' '}
-											{displayDate(selected.methodHistory?.at(-1)?.startDate)}
-										</small>
-									</div>
-									<div className="fp-summary__card">
-										<span>{t('maternity.fp.next_appointment')}</span>
-										<strong>
-											{selected.nextAppointmentDate
-												? displayDate(selected.nextAppointmentDate)
-												: t('maternity.fp.not_planned')}
-										</strong>
-									</div>
-								</div>
-
-								<div className="fp-actions">
-									<button
-										className="fp-button fp-button--primary"
-										data-cy="fp-open-visits"
-										type="button"
-										onClick={() =>
-											selected.id &&
-											navigate(
-												PATHS.maternity_family_planning_visits.replace(
-													':id',
-													String(selected.id),
-												),
-											)
-										}
-									>
-										{t('maternity.fp.open_visits')} (
-										{selected.visits?.length ?? 0})
-									</button>
-									<button
-										className="fp-button"
-										data-cy="fp-change-method"
-										type="button"
-										onClick={() => showModal('change-method')}
-									>
-										{t('maternity.fp.change_method')}
-									</button>
-									<button
-										className="fp-button"
-										data-cy="fp-edit-record"
-										type="button"
-										onClick={() => showModal('edit-record')}
-									>
-										{t('maternity.fp.edit_record')}
-									</button>
-									<button
-										className="fp-button fp-button--danger-outline"
-										data-cy="fp-stop-record"
-										type="button"
-										disabled={selected.status === FPStatus.Stopped}
-										onClick={() => showModal('stop')}
-									>
-										{t('maternity.fp.stop_record')}
-									</button>
-									<button
-										className="fp-icon-button fp-icon-button--danger"
-										data-cy="fp-delete-record"
-										type="button"
-										aria-label={t('maternity.fp.delete_record')}
-										onClick={() => showModal('delete-record')}
-									>
-										<DeleteOutlineIcon fontSize="small" />
-									</button>
-								</div>
-
-								<div className="fp-history">
-									<section className="fp-history__methods">
-										<h3>{t('maternity.fp.method_history')}</h3>
-										{selected.methodHistory?.length ? (
-											<ol className="fp-timeline" data-cy="fp-method-history">
-												{[...selected.methodHistory]
-													.reverse()
-													.map((history) => (
-														<li key={history.id}>
-															<strong>{history.method?.description}</strong>
-															<span>
-																{displayDate(history.startDate)} →{' '}
-																{history.endDate
-																	? displayDate(history.endDate)
-																	: t('maternity.fp.ongoing')}
-															</span>
-															{history.stopReason && (
-																<small>{history.stopReason}</small>
-															)}
-														</li>
-													))}
-											</ol>
-										) : (
-											<p className="fp-history__empty">
-												{t('maternity.fp.empty_history')}
-											</p>
-										)}
-									</section>
-								</div>
-							</>
-						) : (
-							<div className="fp-detail__blank" data-cy="fp-empty-detail">
-								<p>{t('maternity.fp.select_or_create')}</p>
+							<div className="fp-record-table">
+								<Table
+									rowData={tableRows}
+									tableHeader={tableHeaders}
+									labelData={tableLabels}
+									columnsOrder={['id', 'patient', 'method', 'status']}
+									initialOrderBy="id"
+									rowsPerPage={pageSize}
+									rowKey="id"
+									onView={(row) =>
+										navigate(
+											PATHS.maternity_family_planning_visits.replace(
+												':id',
+												String(row.recordId),
+											),
+										)
+									}
+									onEdit={(row) => openRecordModal('change-method', row)}
+									onDelete={deleteRecord}
+									displayRowAction={(row, action) =>
+										action !== 'edit' || row.record?.status !== FPStatus.Stopped
+									}
+									renderCustomActions={(row) =>
+										row.record?.status !== FPStatus.Stopped ? (
+											<IconButton
+												data-cy="fp-stop-record"
+												size="small"
+												title={t('maternity.fp.stop_record')}
+												aria-label={t('maternity.fp.stop_record')}
+												onClick={() => openRecordModal('stop', row)}
+											>
+												<StopCircleOutlinedIcon color="error" />
+											</IconButton>
+										) : null
+									}
+									labels={{
+										view: { tooltip: t('maternity.fp.open_visits') },
+										edit: { tooltip: t('maternity.fp.change_method') },
+										delete: { tooltip: t('maternity.fp.delete_record') },
+									}}
+									serverPagination={{
+										page,
+										totalPages,
+										totalElements,
+										pageSize,
+										className: 'fp-record-pagination',
+										setPageSize: (nextPageSize) => {
+											pageSizeRef.current = nextPageSize;
+											setPageSize(nextPageSize);
+										},
+										setPage: (nextPage) =>
+											void loadRecords(
+												filters,
+												statusFilter,
+												undefined,
+												nextPage,
+												pageSizeRef.current,
+											),
+									}}
+								/>
 							</div>
 						)}
 					</section>
@@ -914,268 +880,216 @@ export const FamilyPlanningActivity = () => {
 									{error}
 								</p>
 							)}
-							{isDelete ? (
-								<p className="fp-modal__confirm">
-									{modal.kind === 'delete-record'
-										? t('maternity.fp.confirm_delete_record')
-										: t('maternity.fp.confirm_delete_visit')}
-								</p>
-							) : (
-								<div className="fp-modal__fields">
-									{(modal.kind === 'new-record' ||
-										modal.kind === 'edit-record') && (
-										<>
-											{modal.kind === 'new-record' && (
-												<PatientPicker
-													fieldName="patient"
-													fieldValue={Number(form.patientCode) || 0}
-													label={t('maternity.fp.patient')}
-													isValid={Boolean(error && !form.patientCode)}
-													errorText={!form.patientCode ? error : ''}
-													onBlur={(_event, patient: PatientDTO) => {
-														if (patient.code) {
-															setForm((current) => ({
-																...current,
-																patientCode: String(patient.code),
-															}));
-														}
-													}}
-													onPatientSelect={(patient) => {
-														setForm((current) => ({
-															...current,
-															patientCode: String(patient?.code ?? ''),
-														}));
-														setError('');
-													}}
-												/>
-											)}
-											<label className="fp-field">
-												<span>{t('maternity.fp.method')}</span>
-												<select
-													data-cy="fp-form-method"
-													required
-													value={form.methodCode}
-													onChange={(event) =>
-														setForm((current) => ({
-															...current,
-															methodCode: event.target.value,
-														}))
-													}
-												>
-													<option value="" disabled>
-														{t('maternity.fp.select_method')}
-													</option>
-													{methods.map((method) => (
-														<option key={method.code} value={method.code}>
-															{method.description}
-														</option>
-													))}
-												</select>
-											</label>
-											<label className="fp-field">
-												<span>{t('maternity.fp.registration_date')}</span>
-												<input
-													data-cy="fp-form-registration-date"
-													type="date"
-													required
-													max={today()}
-													value={form.registrationDate}
-													onChange={(event) =>
-														setForm((current) => ({
-															...current,
-															registrationDate: event.target.value,
-														}))
-													}
-												/>
-											</label>
-											{modal.kind === 'new-record' && (
-												<label className="fp-field">
-													<span>{t('maternity.fp.status')}</span>
-													<select
-														data-cy="fp-form-status"
-														required
-														value={form.status}
-														onChange={(event) =>
-															setForm((current) => ({
-																...current,
-																status: event.target.value as FPStatus,
-															}))
-														}
-													>
-														{creationStatusOptions.map((status) => (
-															<option key={status.value} value={status.value}>
-																{t(`maternity.fp.status_${status.label}`)}
-															</option>
-														))}
-													</select>
-												</label>
-											)}
-										</>
-									)}
-									{(modal.kind === 'new-visit' ||
-										modal.kind === 'edit-visit') && (
-										<>
-											<label className="fp-field">
-												<span>{t('maternity.fp.visit_date')}</span>
-												<input
-													data-cy="fp-form-visit-date"
-													type="date"
-													required
-													max={today()}
-													value={form.visitDate}
-													onChange={(event) =>
-														setForm((current) => ({
-															...current,
-															visitDate: event.target.value,
-														}))
-													}
-												/>
-											</label>
-											<label className="fp-field">
-												<span>{t('maternity.fp.visit_type')}</span>
-												<select
-													data-cy="fp-form-visit-type"
-													required
-													value={form.visitTypeCode}
-													onChange={(event) =>
-														setForm((current) => ({
-															...current,
-															visitTypeCode: event.target.value,
-														}))
-													}
-												>
-													<option value="" disabled>
-														{t('maternity.fp.select_visit_type')}
-													</option>
-													{visitTypes.map((visitType) => (
-														<option key={visitType.code} value={visitType.code}>
-															{visitType.description}
-														</option>
-													))}
-												</select>
-											</label>
-											<label className="fp-field">
-												<span>{t('maternity.fp.next_appointment')}</span>
-												<input
-													data-cy="fp-form-next-appointment"
-													type="date"
-													value={form.nextAppointmentDate}
-													onChange={(event) =>
-														setForm((current) => ({
-															...current,
-															nextAppointmentDate: event.target.value,
-														}))
-													}
-												/>
-											</label>
-										</>
-									)}
-									{modal.kind === 'change-method' && (
-										<>
-											<label className="fp-field">
-												<span>{t('maternity.fp.method')}</span>
-												<select
-													data-cy="fp-form-method"
-													required
-													value={form.methodCode}
-													onChange={(event) =>
-														setForm((current) => ({
-															...current,
-															methodCode: event.target.value,
-														}))
-													}
-												>
-													<option value="" disabled>
-														{t('maternity.fp.select_method')}
-													</option>
-													{methods
-														.filter(
-															(method) =>
-																method.code !== selected?.currentMethod?.code,
-														)
-														.map((method) => (
-															<option key={method.code} value={method.code}>
-																{method.description}
-															</option>
-														))}
-												</select>
-											</label>
-											<label className="fp-field">
-												<span>{t('maternity.fp.change_date')}</span>
-												<input
-													data-cy="fp-form-change-date"
-													type="date"
-													required
-													max={today()}
-													value={form.date}
-													onChange={(event) =>
-														setForm((current) => ({
-															...current,
-															date: event.target.value,
-														}))
-													}
-												/>
-											</label>
-										</>
-									)}
-									{modal.kind === 'stop' && (
-										<label className="fp-field">
-											<span>{t('maternity.fp.stop_date')}</span>
-											<input
-												data-cy="fp-form-stop-date"
-												type="date"
-												required
-												max={today()}
-												value={form.date}
-												onChange={(event) =>
+							<div className="fp-modal__fields">
+								{modal.kind === 'new-record' && (
+									<>
+										<PatientPicker
+											fieldName="patient"
+											fieldValue={Number(form.patientCode) || 0}
+											label={t('maternity.fp.patient')}
+											isValid={Boolean(error && !form.patientCode)}
+											errorText={!form.patientCode ? error : ''}
+											onBlur={(_event, patient: PatientDTO) => {
+												if (patient.code) {
 													setForm((current) => ({
 														...current,
-														date: event.target.value,
-													}))
+														patientCode: String(patient.code),
+													}));
 												}
-											/>
-										</label>
-									)}
-									{(modal.kind === 'edit-record' ||
-										modal.kind === 'new-record' ||
-										modal.kind === 'new-visit' ||
-										modal.kind === 'edit-visit' ||
-										modal.kind === 'change-method' ||
-										modal.kind === 'stop') && (
-										<label className="fp-field fp-field--full">
-											<span>
-												{modal.kind === 'change-method' || modal.kind === 'stop'
-													? t('maternity.fp.reason')
-													: t('maternity.fp.notes')}
-											</span>
-											<textarea
-												data-cy="fp-form-notes"
-												rows={3}
-												value={
-													modal.kind === 'change-method' ||
-													modal.kind === 'stop'
-														? form.reason
-														: form.notes
-												}
-												onChange={(event) =>
-													setForm((current) =>
-														modal.kind === 'change-method' ||
-														modal.kind === 'stop'
-															? {
-																	...current,
-																	reason: event.target.value,
-																}
-															: {
-																	...current,
-																	notes: event.target.value,
-																},
+											}}
+											onPatientSelect={(patient) => {
+												setForm((current) => ({
+													...current,
+													patientCode: String(patient?.code ?? ''),
+												}));
+												setError('');
+											}}
+										/>
+										{renderSelectField(
+											'method',
+											t('maternity.fp.method'),
+											form.methodCode,
+											(value) =>
+												setForm((current) => ({
+													...current,
+													methodCode: value,
+												})),
+											[
+												{ value: '', label: t('maternity.fp.select_method') },
+												...methods.map((method) => ({
+													value: method.code ?? '',
+													label: method.description ?? '',
+												})),
+											],
+											'fp-form-method',
+										)}
+										{renderTextField(
+											'registrationDate',
+											t('maternity.fp.registration_date'),
+											form.registrationDate,
+											(value) =>
+												setForm((current) => ({
+													...current,
+													registrationDate: value,
+												})),
+											{
+												type: 'date',
+												required: true,
+												max: today(),
+												dataCy: 'fp-form-registration-date',
+											},
+										)}
+										{renderSelectField(
+											'status',
+											t('maternity.fp.status'),
+											form.status,
+											(value) =>
+												setForm((current) => ({
+													...current,
+													status: value as FPStatus,
+												})),
+											creationStatusOptions.map((status) => ({
+												value: status.value,
+												label: t(`maternity.fp.status_${status.label}`),
+											})),
+											'fp-form-status',
+										)}
+									</>
+								)}
+								{(modal.kind === 'new-visit' ||
+									modal.kind === 'edit-visit') && (
+									<>
+										{renderTextField(
+											'visitDate',
+											t('maternity.fp.visit_date'),
+											form.visitDate,
+											(value) =>
+												setForm((current) => ({
+													...current,
+													visitDate: value,
+												})),
+											{
+												type: 'date',
+												required: true,
+												max: today(),
+												dataCy: 'fp-form-visit-date',
+											},
+										)}
+										{renderSelectField(
+											'visitType',
+											t('maternity.fp.visit_type'),
+											form.visitTypeCode,
+											(value) =>
+												setForm((current) => ({
+													...current,
+													visitTypeCode: value,
+												})),
+											[
+												{
+													value: '',
+													label: t('maternity.fp.select_visit_type'),
+												},
+												...visitTypes.map((visitType) => ({
+													value: visitType.code ?? '',
+													label: visitType.description ?? '',
+												})),
+											],
+											'fp-form-visit-type',
+										)}
+										{renderTextField(
+											'nextAppointmentDate',
+											t('maternity.fp.next_appointment'),
+											form.nextAppointmentDate,
+											(value) =>
+												setForm((current) => ({
+													...current,
+													nextAppointmentDate: value,
+												})),
+											{ type: 'date', dataCy: 'fp-form-next-appointment' },
+										)}
+									</>
+								)}
+								{modal.kind === 'change-method' && (
+									<>
+										{renderSelectField(
+											'method',
+											t('maternity.fp.method'),
+											form.methodCode,
+											(value) =>
+												setForm((current) => ({
+													...current,
+													methodCode: value,
+												})),
+											[
+												{ value: '', label: t('maternity.fp.select_method') },
+												...methods
+													.filter(
+														(method) =>
+															method.code !== modal.record?.currentMethod?.code,
 													)
-												}
-											/>
-										</label>
+													.map((method) => ({
+														value: method.code ?? '',
+														label: method.description ?? '',
+													})),
+											],
+											'fp-form-method',
+										)}
+										{renderTextField(
+											'date',
+											t('maternity.fp.change_date'),
+											form.date,
+											(value) =>
+												setForm((current) => ({ ...current, date: value })),
+											{
+												type: 'date',
+												required: true,
+												max: today(),
+												dataCy: 'fp-form-change-date',
+											},
+										)}
+									</>
+								)}
+								{modal.kind === 'stop' &&
+									renderTextField(
+										'date',
+										t('maternity.fp.stop_date'),
+										form.date,
+										(value) =>
+											setForm((current) => ({ ...current, date: value })),
+										{
+											type: 'date',
+											required: true,
+											max: today(),
+											dataCy: 'fp-form-stop-date',
+										},
 									)}
-								</div>
-							)}
+								{(modal.kind === 'new-record' ||
+									modal.kind === 'new-visit' ||
+									modal.kind === 'edit-visit' ||
+									modal.kind === 'change-method' ||
+									modal.kind === 'stop') &&
+									renderTextField(
+										'notes',
+										modal.kind === 'change-method' || modal.kind === 'stop'
+											? t('maternity.fp.reason')
+											: t('maternity.fp.notes'),
+										modal.kind === 'change-method' || modal.kind === 'stop'
+											? form.reason
+											: form.notes,
+										(value) =>
+											setForm((current) =>
+												modal.kind === 'change-method' || modal.kind === 'stop'
+													? { ...current, reason: value }
+													: { ...current, notes: value },
+											),
+										{
+											multiline: true,
+											rows: 3,
+											required: modal.kind === 'stop',
+											dataCy: 'fp-form-notes',
+										},
+									)}
+							</div>
 							<footer className="fp-modal__actions">
 								<button
 									className="fp-button"
@@ -1186,16 +1100,12 @@ export const FamilyPlanningActivity = () => {
 									{t('maternity.fp.cancel')}
 								</button>
 								<button
-									className={`fp-button ${isDelete ? 'fp-button--danger' : 'fp-button--primary'}`}
+									className="fp-button fp-button--primary"
 									type="submit"
 									data-cy="fp-modal-save"
 									disabled={saving}
 								>
-									{saving
-										? t('maternity.fp.saving')
-										: isDelete
-											? t('maternity.fp.delete')
-											: t('maternity.fp.save')}
+									{saving ? t('maternity.fp.saving') : t('maternity.fp.save')}
 								</button>
 							</footer>
 						</form>
