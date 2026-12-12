@@ -43,56 +43,7 @@ describe('Family Planning Activity specs', () => {
 	});
 
 	it('shows the updated visit count and next appointment in the records table', () => {
-		cy.intercept('POST', '**/familyplannings/118/visits', {
-			statusCode: 201,
-			body: {
-				id: 11802,
-				visitDate: '2026-12-11T00:00:00',
-				visitType: { code: 'INITIATION', description: 'Initiation' },
-				nextAppointmentDate: '2027-03-01',
-				lock: 0,
-			},
-		}).as('createVisit');
-		cy.intercept(
-			{ method: 'GET', pathname: '/familyplannings' },
-			{
-				statusCode: 200,
-				body: {
-					data: [
-						{
-							id: 118,
-							patient: {
-								code: 20377,
-								firstName: 'Eyenga',
-								secondName: 'Brigitte',
-								age: 29,
-							},
-							status: 'ACTIVE',
-							currentMethod: { code: 'IMPLANT', description: 'Implant' },
-							registrationDate: '2026-10-05T00:00:00',
-							methodHistory: [{ startDate: '2026-10-05' }],
-							visits: [
-								{ id: 11801, visitDate: '2026-10-05T00:00:00' },
-								{
-									id: 11802,
-									visitDate: '2026-12-11T00:00:00',
-									nextAppointmentDate: '2027-03-01',
-								},
-							],
-						},
-					],
-					counts: {
-						ACTIVE: 1,
-						CHANGED: 0,
-						STOPPED: 0,
-						LOST_TO_FOLLOWUP: 0,
-					},
-					totalElements: 1,
-					page: 0,
-					size: 20,
-				},
-			},
-		);
+		cy.intercept('POST', '**/familyplannings/118/visits').as('createVisit');
 		cy.authenticate('/maternity/family-planning/118/visits');
 		cy.dataCy('fp-new-visit').click();
 		cy.dataCy('fp-form-next-appointment').clear().type('2027-03-01');
@@ -137,7 +88,7 @@ describe('Family Planning Activity specs', () => {
 	it('requires a reason before stopping a family planning record', () => {
 		cy.authenticate('/maternity/family-planning');
 		cy.dataCy('fp-stop-record').first().click();
-		cy.dataCy('fp-form-notes').find('textarea').type('   ');
+		cy.dataCy('fp-form-notes').find('textarea:visible').type('   ');
 		cy.dataCy('fp-modal-save').click();
 
 		cy.dataCy('fp-modal-error').should('be.visible');

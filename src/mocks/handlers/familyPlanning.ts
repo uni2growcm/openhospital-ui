@@ -260,6 +260,7 @@ const responseFor = (record: FamilyPlanningDTO) => ({
 	...record,
 	methodHistory: record.methodHistory ?? [],
 	visits: record.visits ?? [],
+	visitsCount: record.visits?.length ?? 0,
 });
 
 export const familyPlanning = [
