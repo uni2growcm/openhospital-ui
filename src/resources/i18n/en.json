@@ -1523,6 +1523,7 @@
 			"status_stopped": "Stopped",
 			"status_lost": "Lost to follow-up",
 			"code": "Code",
+			"age": "Age",
 			"registered": "Registered",
 			"next": "Next",
 			"no_follow_up": "No follow-up planned",
