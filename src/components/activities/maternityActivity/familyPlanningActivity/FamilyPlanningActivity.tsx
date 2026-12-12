@@ -799,9 +799,6 @@ export const FamilyPlanningActivity = () => {
 									}
 									onEdit={(row) => openRecordModal('change-method', row)}
 									onDelete={deleteRecord}
-									displayRowAction={(row, action) =>
-										action !== 'edit' || row.record?.status !== FPStatus.Stopped
-									}
 									renderCustomActions={(row) =>
 										row.record?.status !== FPStatus.Stopped ? (
 											<IconButton
@@ -811,7 +808,7 @@ export const FamilyPlanningActivity = () => {
 												aria-label={t('maternity.fp.stop_record')}
 												onClick={() => openRecordModal('stop', row)}
 											>
-												<StopCircleOutlinedIcon color="error" />
+												<StopCircleOutlinedIcon color="primary" />
 											</IconButton>
 										) : null
 									}

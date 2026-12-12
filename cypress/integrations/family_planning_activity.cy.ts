@@ -94,4 +94,24 @@ describe('Family Planning Activity specs', () => {
 		cy.dataCy('fp-modal-error').should('be.visible');
 		cy.dataCy('fp-modal').should('be.visible');
 	});
+
+	it('keeps the edit action available for stopped records', () => {
+		cy.authenticate('/maternity/family-planning');
+
+		cy.get('.fp-record-table tbody tr')
+			.filter(':contains("FP-110")')
+			.within(() => {
+				cy.dataCy('table-edit-action').should('be.visible');
+				cy.dataCy('fp-stop-record').should('not.exist');
+			});
+	});
+
+	it('uses the primary red for the stop action', () => {
+		cy.authenticate('/maternity/family-planning');
+
+		cy.dataCy('fp-stop-record')
+			.first()
+			.find('svg')
+			.should('have.css', 'color', 'rgb(252, 24, 18)');
+	});
 });
