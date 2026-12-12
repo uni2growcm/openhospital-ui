@@ -497,7 +497,6 @@ export const FamilyPlanningActivity = () => {
 		'age',
 		'status',
 		'method',
-		'methodSince',
 		'registrationDate',
 	];
 	const tableLabels = {
@@ -507,7 +506,6 @@ export const FamilyPlanningActivity = () => {
 		age: t('maternity.fp.age'),
 		status: t('maternity.fp.status'),
 		method: t('maternity.fp.method'),
-		methodSince: t('maternity.fp.since'),
 		registrationDate: t('maternity.fp.registration_date'),
 		nextAppointmentDate: t('maternity.fp.next_appointment'),
 		visitsCount: t('maternity.fp.visits'),
@@ -533,7 +531,6 @@ export const FamilyPlanningActivity = () => {
 				`maternity.fp.status_${statusOptions.find((status) => status.value === record.status)?.label ?? 'active'}`,
 			),
 			method: record.currentMethod?.description ?? t('maternity.fp.no_method'),
-			methodSince: displayDate(record.methodHistory?.at(-1)?.startDate),
 			registrationDate: displayDate(record.registrationDate),
 			nextAppointmentDate: nextAppointmentDate
 				? displayDate(nextAppointmentDate)
