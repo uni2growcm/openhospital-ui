@@ -12,7 +12,7 @@ jobs:
     steps:
       - uses: actions/checkout@v1
       - name: Installing...
-        run: npm i
+        run: npm ci
       - name: Building...
         env:
           CI: false
@@ -24,7 +24,7 @@ jobs:
     steps:
       - uses: actions/checkout@v1
       - name: Installing...
-        run: npm i
+        run: npm ci
       - name: Testing...
         run: npm test
 
@@ -48,7 +48,7 @@ jobs:
       - uses: actions/checkout@v2
       - uses: fregante/setup-git-user@v1
       - name: Installing...
-        run: npm i
+        run: npm ci
       - name: Building
         env:
           CI: false

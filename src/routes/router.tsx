@@ -116,10 +116,19 @@ export const useAppRouter = () => {
 								})),
 						},
 						{
+							path: 'maternity/family-planning/:id/visits',
+							lazy: async () =>
+								import(
+									'../components/activities/maternityActivity/familyPlanningActivity/FamilyPlanningVisitsActivity'
+								).then((module) => ({
+									Component: module.FamilyPlanningVisitsActivity,
+								})),
+						},
+						{
 							path: 'maternity/family-planning',
 							lazy: async () =>
 								import(
-									'../components/activities/maternityActivity/registerActivity/MaternityRegisterActivity'
+									'../components/activities/maternityActivity/familyPlanningActivity/FamilyPlanningActivity'
 								).then((module) => ({
 									Component: module.FamilyPlanningActivity,
 								})),
