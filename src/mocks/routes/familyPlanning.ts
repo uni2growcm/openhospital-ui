@@ -1,5 +1,9 @@
 import type { PollyServer } from '@pollyjs/core';
-import { FPStatus } from '~/generated';
+import {
+	FPStatus,
+	type FamilyPlanningVisitDTO,
+	type FamilyPlanningVisitRequestDTO,
+} from '~/generated';
 import {
 	methods,
 	seedRecords,
@@ -7,6 +11,9 @@ import {
 } from '../handlers/familyPlanning';
 
 export const familyPlanningRoutes = (server: PollyServer) => {
+	const records = seedRecords();
+	let nextVisitId = 20000;
+
 	server.get('/typologies').intercept((req, res) => {
 		const family = req.query.family;
 		res
@@ -16,7 +23,7 @@ export const familyPlanningRoutes = (server: PollyServer) => {
 
 	server.namespace('/familyplannings', () => {
 		server.get('/').intercept((req, res) => {
-			const records = seedRecords().filter((record) => {
+			const filteredRecords = records.filter((record) => {
 				const status = req.query.status;
 				const methodCode = req.query.methodCode;
 				return (
@@ -32,22 +39,22 @@ export const familyPlanningRoutes = (server: PollyServer) => {
 				[FPStatus.Stopped]: 0,
 				[FPStatus.LostToFollowup]: 0,
 			};
-			for (const record of seedRecords()) {
+			for (const record of records) {
 				if (record.status) {
 					counts[record.status] += 1;
 				}
 			}
 			res.status(200).json({
-				data: records.slice(page * size, (page + 1) * size),
+				data: filteredRecords.slice(page * size, (page + 1) * size),
 				counts,
-				totalElements: records.length,
+				totalElements: filteredRecords.length,
 				page,
 				size,
 			});
 		});
 
 		server.get('/:id').intercept((req, res) => {
-			const record = seedRecords().find(
+			const record = records.find(
 				(item) => item.id === Number(req.params.id),
 			);
 			if (!record) {
@@ -55,6 +62,33 @@ export const familyPlanningRoutes = (server: PollyServer) => {
 				return;
 			}
 			res.status(200).json(record);
+		});
+
+		server.post('/:id/visits').intercept((req, res) => {
+			const record = records.find(
+				(item) => item.id === Number(req.params.id),
+			);
+			if (!record) {
+				res.status(404).json({ message: 'Family Planning not found.' });
+				return;
+			}
+
+			const body = req.jsonBody() as FamilyPlanningVisitRequestDTO;
+			const visitType = visitTypes.find(
+				(item) => item.code === body.visitTypeCode,
+			);
+			const visit: FamilyPlanningVisitDTO = {
+				id: nextVisitId++,
+				visitDate: body.visitDate,
+				visitType,
+				nextAppointmentDate: body.nextAppointmentDate,
+				notes: body.notes,
+				lock: 0,
+			};
+			record.visits = [...(record.visits ?? []), visit];
+			record.nextAppointmentDate = body.nextAppointmentDate;
+
+			res.status(201).json(visit);
 		});
 	});
 };

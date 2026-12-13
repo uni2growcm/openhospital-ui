@@ -43,15 +43,11 @@ describe('Family Planning Activity specs', () => {
 	});
 
 	it('shows the updated visit count and next appointment in the records table', () => {
-		cy.intercept('POST', '**/familyplannings/118/visits').as('createVisit');
 		cy.authenticate('/maternity/family-planning/118/visits');
 		cy.dataCy('fp-new-visit').click();
 		cy.dataCy('fp-form-next-appointment').clear().type('2027-03-01');
 		cy.dataCy('fp-modal-save').click();
-		cy.wait('@createVisit')
-			.its('request.body.nextAppointmentDate')
-			.should('equal', '2027-03-01');
-
+		cy.dataCy('fp-modal').should('not.exist');
 		cy.dataCy('fp-back-to-records').click();
 		cy.get('.fp-record-table tbody tr')
 			.filter(':contains("FP-118")')
