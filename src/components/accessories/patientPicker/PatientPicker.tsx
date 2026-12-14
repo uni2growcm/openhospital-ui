@@ -45,6 +45,7 @@ const PatientPicker: FC<IProps> = ({
 	label,
 	initialValue,
 	enableFocus = true,
+	onPatientSelect,
 }) => {
 	const [value, setValue] = useState((initialValue ?? {}) as PatientDTO);
 	const { t } = useTranslation();
@@ -120,6 +121,7 @@ const PatientPicker: FC<IProps> = ({
 
 	const handleClick = (patient: PatientDTO) => {
 		setValue(patient);
+		onPatientSelect?.(patient);
 		setHasFocus(true);
 		handleClose();
 	};
@@ -170,12 +172,12 @@ const PatientPicker: FC<IProps> = ({
 						</div>
 						<div className="searchPatient__results_list">
 							{getCurrentPatients(patientData)?.map((patient) => (
-								<div key={patient.code} onClick={() => handleClick(patient)}>
-									<PatientSearchItem
-										patient={patient}
-										hideAdditionalInformation={true}
-									/>
-								</div>
+								<PatientSearchItem
+									key={patient.code}
+									patient={patient}
+									hideAdditionalInformation={true}
+									getPatientSuccessCallback={handleClick}
+								/>
 							))}
 						</div>
 					</div>
@@ -221,6 +223,7 @@ const PatientPicker: FC<IProps> = ({
 										onMouseDown={(event: any) => {
 											event.stopPropagation();
 											setValue({} as any);
+											onPatientSelect?.(undefined);
 										}}
 										aria-label="close"
 									>

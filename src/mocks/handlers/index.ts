@@ -13,6 +13,7 @@ import { examinations } from './examinations';
 import { examRows } from './examRows';
 import { exams } from './exams';
 import { examTypes } from './examTypes';
+import { familyPlanning } from './familyPlanning';
 import { hospitals } from './hospitals';
 import { labExamRequest } from './labExamRequest';
 import { laboratories } from './labs';
@@ -54,6 +55,7 @@ export const handlers: Parameters<typeof setupWorker> = [
 	...examinations,
 	...examTypes,
 	...exams,
+	...familyPlanning,
 	...laboratories,
 	...labExamRequest,
 	...medicalTypes,

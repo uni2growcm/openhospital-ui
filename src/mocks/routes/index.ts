@@ -12,6 +12,7 @@ export * from './exam';
 export * from './examinations';
 export * from './examRow';
 export * from './examTypes';
+export * from './familyPlanning';
 export * from './hospital';
 export * from './lab';
 export * from './labExamRequest';

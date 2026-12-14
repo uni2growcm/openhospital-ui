@@ -77,6 +77,21 @@ export const typologiesDTO: TypologyDTO[] = [
 		family: TypologyDTOFamilyEnum.Familyplanningvisittype,
 	},
 	{
+		code: 'INITIATION',
+		description: 'Initiation',
+		family: TypologyDTOFamilyEnum.Familyplanningvisittype,
+	},
+	{
+		code: 'FOLLOWUP',
+		description: 'Follow-up',
+		family: TypologyDTOFamilyEnum.Familyplanningvisittype,
+	},
+	{
+		code: 'COUNSELLING',
+		description: 'Counselling',
+		family: TypologyDTOFamilyEnum.Familyplanningvisittype,
+	},
+	{
 		code: 'HIV_FIRSTLINE',
 		description: 'First-line antiretroviral therapy',
 		family: TypologyDTOFamilyEnum.Hivtreatmenttype,
