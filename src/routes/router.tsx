@@ -107,6 +107,24 @@ export const useAppRouter = () => {
 								})),
 						},
 						{
+							path: 'maternity/pregnancies/new',
+							lazy: async () =>
+								import(
+									'../components/activities/maternityActivity/pregnancyFormActivity/PregnancyFormActivity'
+								).then((module) => ({
+									Component: module.PregnancyFormActivity,
+								})),
+						},
+						{
+							path: 'maternity/pregnancies/:id/edit',
+							lazy: async () =>
+								import(
+									'../components/activities/maternityActivity/pregnancyFormActivity/PregnancyFormActivity'
+								).then((module) => ({
+									Component: module.PregnancyFormActivity,
+								})),
+						},
+						{
 							path: 'maternity/hiv-infants',
 							lazy: async () =>
 								import(
