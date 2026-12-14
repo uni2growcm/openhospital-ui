@@ -1,9 +1,16 @@
+import EditOutlinedIcon from '@mui/icons-material/EditOutlined';
 import EventNoteOutlinedIcon from '@mui/icons-material/EventNoteOutlined';
 import MoreVertIcon from '@mui/icons-material/MoreVert';
 import PersonOutlineIcon from '@mui/icons-material/PersonOutline';
 import VisibilityOutlinedIcon from '@mui/icons-material/VisibilityOutlined';
-import { CircularProgress } from '@mui/material';
-import type { FC } from 'react';
+import {
+	CircularProgress,
+	ListItemIcon,
+	ListItemText,
+	Menu,
+	MenuItem,
+} from '@mui/material';
+import { type FC, type MouseEvent, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import Pagination from '../../../../accessories/pagination/Pagination';
 import {
@@ -28,6 +35,7 @@ interface IPregnancyTableProps {
 	onStatusChange: (status: PregnancyStatusFilter) => void;
 	onPageChange: (page: number) => void;
 	onPageSizeChange: (size: number) => void;
+	onEdit: (pregnancyId: number) => void;
 }
 
 const STATUS_TABS: { key: PregnancyStatusFilter; labelKey: string }[] = [
@@ -49,8 +57,32 @@ export const PregnancyTable: FC<IPregnancyTableProps> = ({
 	onStatusChange,
 	onPageChange,
 	onPageSizeChange,
+	onEdit,
 }) => {
 	const { t } = useTranslation();
+	const [menuState, setMenuState] = useState<{
+		anchorEl: HTMLElement;
+		pregnancyId: number;
+	} | null>(null);
+
+	const handleOpenMenu = (
+		event: MouseEvent<HTMLButtonElement>,
+		pregnancyId: number,
+	) => {
+		setMenuState({ anchorEl: event.currentTarget, pregnancyId });
+	};
+
+	const handleCloseMenu = () => {
+		setMenuState(null);
+	};
+
+	const handleEditClick = () => {
+		if (menuState) {
+			const id = menuState.pregnancyId;
+			handleCloseMenu();
+			onEdit(id);
+		}
+	};
 
 	const renderGestationalAge = (record: PregnancyRecord) => {
 		if (record.status === 'COMPLETED') {
@@ -243,8 +275,10 @@ export const PregnancyTable: FC<IPregnancyTableProps> = ({
 										</button>
 										<button
 											type="button"
+											data-cy={`row-more-actions-${record.id}`}
 											className="pregnancies__icon-btn"
 											aria-label={t('maternity.actions.more')}
+											onClick={(e) => handleOpenMenu(e, record.id)}
 										>
 											<MoreVertIcon fontSize="small" />
 										</button>
@@ -255,6 +289,21 @@ export const PregnancyTable: FC<IPregnancyTableProps> = ({
 					</tbody>
 				</table>
 			</div>
+
+			<Menu
+				anchorEl={menuState?.anchorEl ?? null}
+				open={Boolean(menuState)}
+				onClose={handleCloseMenu}
+				anchorOrigin={{ vertical: 'bottom', horizontal: 'right' }}
+				transformOrigin={{ vertical: 'top', horizontal: 'right' }}
+			>
+				<MenuItem data-cy="row-action-edit" onClick={handleEditClick}>
+					<ListItemIcon>
+						<EditOutlinedIcon fontSize="small" />
+					</ListItemIcon>
+					<ListItemText>{t('common.edit')}</ListItemText>
+				</MenuItem>
+			</Menu>
 
 			<div data-cy="pregnancies-pagination">
 				<Pagination

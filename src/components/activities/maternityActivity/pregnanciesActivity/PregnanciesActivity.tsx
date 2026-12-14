@@ -3,6 +3,7 @@ import DescriptionOutlinedIcon from '@mui/icons-material/DescriptionOutlined';
 import DownloadOutlinedIcon from '@mui/icons-material/DownloadOutlined';
 import { type FC, useEffect, useMemo, useState } from 'react';
 import { useTranslation } from 'react-i18next';
+import { useNavigate } from 'react-router';
 import { resolveApiErrorMessage } from '~/libraries/apiUtils/resolveApiErrorMessage';
 import { useAppDispatch, useAppSelector } from '~/libraries/hooks/redux';
 import { PATHS } from '../../../../consts';
@@ -64,6 +65,7 @@ const buildBaseQueryParams = (
 
 export const PregnanciesActivity: FC = () => {
 	const { t } = useTranslation();
+	const navigate = useNavigate();
 	const dispatch = useAppDispatch();
 
 	const [draftFilters, setDraftFilters] = useState<PregnancyFilters>(
@@ -198,6 +200,7 @@ export const PregnanciesActivity: FC = () => {
 									color="primary"
 									dataCy="new-pregnancy-button"
 									className="pregnancies__action-btn pregnancies__action-btn--primary"
+									onClick={() => navigate(PATHS.maternity_pregnancies_new)}
 								>
 									<AddIcon fontSize="small" />
 									<span>{t('maternity.new_pregnancy')}</span>
@@ -233,6 +236,14 @@ export const PregnanciesActivity: FC = () => {
 							onStatusChange={handleStatusChange}
 							onPageChange={setPage}
 							onPageSizeChange={setPageSize}
+							onEdit={(pregnancyId) =>
+								navigate(
+									PATHS.maternity_pregnancies_edit.replace(
+										':id',
+										String(pregnancyId),
+									),
+								)
+							}
 						/>
 					</div>
 				</div>
