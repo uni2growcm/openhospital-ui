@@ -12,7 +12,9 @@
  */
 
 import type {
+    PageableObject,
     PregnancyDTO,
+    SortObject,
 } from './';
 
 /**
@@ -20,16 +22,6 @@ import type {
  * @interface PagePregnancyDTO
  */
 export interface PagePregnancyDTO {
-    /**
-     * @type {Array<PregnancyDTO>}
-     * @memberof PagePregnancyDTO
-     */
-    content?: Array<PregnancyDTO>;
-    /**
-     * @type {number}
-     * @memberof PagePregnancyDTO
-     */
-    totalElements?: number;
     /**
      * @type {number}
      * @memberof PagePregnancyDTO
@@ -39,12 +31,32 @@ export interface PagePregnancyDTO {
      * @type {number}
      * @memberof PagePregnancyDTO
      */
+    totalElements?: number;
+    /**
+     * @type {PageableObject}
+     * @memberof PagePregnancyDTO
+     */
+    pageable?: PageableObject;
+    /**
+     * @type {number}
+     * @memberof PagePregnancyDTO
+     */
     size?: number;
+    /**
+     * @type {Array<PregnancyDTO>}
+     * @memberof PagePregnancyDTO
+     */
+    content?: Array<PregnancyDTO>;
     /**
      * @type {number}
      * @memberof PagePregnancyDTO
      */
     number?: number;
+    /**
+     * @type {SortObject}
+     * @memberof PagePregnancyDTO
+     */
+    sort?: SortObject;
     /**
      * @type {number}
      * @memberof PagePregnancyDTO

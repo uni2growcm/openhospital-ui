@@ -12,81 +12,175 @@
  */
 
 /**
+ * Class representing a pregnancy
  * @export
  * @interface PregnancyDTO
  */
 export interface PregnancyDTO {
     /**
+     * Pregnancy identifier
      * @type {number}
      * @memberof PregnancyDTO
      */
     id?: number;
     /**
+     * Patient code
      * @type {number}
      * @memberof PregnancyDTO
      */
-    patientCode?: number;
+    patientCode: number;
     /**
+     * Patient full name
      * @type {string}
      * @memberof PregnancyDTO
      */
     patientName?: string;
     /**
+     * Patient age in years
      * @type {number}
      * @memberof PregnancyDTO
      */
     patientAge?: number;
     /**
+     * Patient sex
+     * @type {string}
+     * @memberof PregnancyDTO
+     */
+    patientSex?: string;
+    /**
+     * Pregnancy registration date and time
      * @type {string}
      * @memberof PregnancyDTO
      */
     date?: string;
     /**
+     * Last menstrual period (LMP) date
      * @type {string}
      * @memberof PregnancyDTO
      */
     lmp?: string;
     /**
+     * Estimated due date calculated from LMP
      * @type {string}
      * @memberof PregnancyDTO
      */
     eddLmp?: string;
     /**
+     * Estimated due date adjusted by ultrasound
      * @type {string}
      * @memberof PregnancyDTO
      */
     eddScan?: string;
     /**
+     * Total number of pregnancies (gravidity)
      * @type {number}
      * @memberof PregnancyDTO
      */
     gravidity?: number;
     /**
+     * Number of viable deliveries (parity)
      * @type {number}
      * @memberof PregnancyDTO
      */
     parity?: number;
     /**
+     * Number of miscarriages/abortions
      * @type {number}
      * @memberof PregnancyDTO
      */
     miscarriages?: number;
     /**
+     * Number of term deliveries (>= 37 weeks)
+     * @type {number}
+     * @memberof PregnancyDTO
+     */
+    termDeliveries?: number;
+    /**
+     * Number of preterm deliveries (< 37 weeks)
+     * @type {number}
+     * @memberof PregnancyDTO
+     */
+    pretermDeliveries?: number;
+    /**
+     * Number of stillbirths
+     * @type {number}
+     * @memberof PregnancyDTO
+     */
+    stillbirths?: number;
+    /**
+     * Number of living children
+     * @type {number}
+     * @memberof PregnancyDTO
+     */
+    livingChildren?: number;
+    /**
+     * Number of deceased children
+     * @type {number}
+     * @memberof PregnancyDTO
+     */
+    deceasedChildren?: number;
+    /**
+     * Desired number of children
+     * @type {number}
+     * @memberof PregnancyDTO
+     */
+    desiredChildren?: number;
+    /**
+     * Currently breastfeeding (Y or N)
+     * @type {string}
+     * @memberof PregnancyDTO
+     */
+    breastfeeding?: string;
+    /**
+     * Age of last child - years
+     * @type {number}
+     * @memberof PregnancyDTO
+     */
+    lastChildYears?: number;
+    /**
+     * Age of last child - months
+     * @type {number}
+     * @memberof PregnancyDTO
+     */
+    lastChildMonths?: number;
+    /**
+     * Age of last child - weeks
+     * @type {number}
+     * @memberof PregnancyDTO
+     */
+    lastChildWeeks?: number;
+    /**
+     * Age of last child - days
+     * @type {number}
+     * @memberof PregnancyDTO
+     */
+    lastChildDays?: number;
+    /**
+     * Pregnancy risk level
      * @type {string}
      * @memberof PregnancyDTO
      */
     riskLevel?: PregnancyDTORiskLevelEnum;
     /**
+     * Pregnancy status
      * @type {string}
      * @memberof PregnancyDTO
      */
     status?: PregnancyDTOStatusEnum;
     /**
+     * Optimistic lock version
+     * @type {number}
+     * @memberof PregnancyDTO
+     */
+    lock?: number;
+    /**
+     * Next scheduled antenatal visit date
      * @type {string}
      * @memberof PregnancyDTO
      */
     nextVisitDate?: string;
     /**
+     * Delivery or termination outcome date
      * @type {string}
      * @memberof PregnancyDTO
      */

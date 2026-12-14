@@ -17,41 +17,49 @@
  */
 export interface PregnancyStatsDTO {
     /**
+     * Total number of matching pregnancies
      * @type {number}
      * @memberof PregnancyStatsDTO
      */
     totalCount?: number;
     /**
+     * Number of ongoing pregnancies
      * @type {number}
      * @memberof PregnancyStatsDTO
      */
     ongoingCount?: number;
     /**
+     * Number of completed pregnancies
      * @type {number}
      * @memberof PregnancyStatsDTO
      */
     completedCount?: number;
     /**
+     * Number of terminated pregnancies
      * @type {number}
      * @memberof PregnancyStatsDTO
      */
     terminatedCount?: number;
     /**
+     * Number of high-risk ongoing pregnancies
      * @type {number}
      * @memberof PregnancyStatsDTO
      */
     highRiskCount?: number;
     /**
+     * Number of ongoing pregnancies due within 14 days
      * @type {number}
      * @memberof PregnancyStatsDTO
      */
     dueIn14DaysCount?: number;
     /**
+     * EDD dates for pregnancies due within 14 days
      * @type {Array<string>}
      * @memberof PregnancyStatsDTO
      */
     dueIn14DaysDates?: Array<string>;
     /**
+     * Number of ongoing pregnancies with a visit scheduled this week
      * @type {number}
      * @memberof PregnancyStatsDTO
      */

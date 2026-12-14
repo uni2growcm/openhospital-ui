@@ -26,12 +26,12 @@ export interface PageTypologyDTO {
      * @type {number}
      * @memberof PageTypologyDTO
      */
-    totalElements?: number;
+    totalPages?: number;
     /**
      * @type {number}
      * @memberof PageTypologyDTO
      */
-    totalPages?: number;
+    totalElements?: number;
     /**
      * @type {PageableObject}
      * @memberof PageTypologyDTO

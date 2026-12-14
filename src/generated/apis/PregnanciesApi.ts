@@ -13,12 +13,17 @@
 
 import type { Observable } from 'rxjs';
 import type { AjaxResponse } from 'rxjs/ajax';
-import { BaseAPI } from '../runtime';
+import { BaseAPI, throwIfNullOrUndefined, encodeURI } from '../runtime';
 import type { OperationOpts, HttpHeaders, HttpQuery } from '../runtime';
 import type {
     PagePregnancyDTO,
+    PregnancyDTO,
     PregnancyStatsDTO,
 } from '../models';
+
+export interface GetPregnancyRequest {
+    id: number;
+}
 
 export interface GetPregnancyStatsRequest {
     patientCode?: number;
@@ -30,6 +35,14 @@ export interface GetPregnancyStatsRequest {
     lmpDateTo?: string;
     ageFrom?: number;
     ageTo?: number;
+}
+
+export interface HasActivePregnancyRequest {
+    patientCode: number;
+}
+
+export interface NewPregnancyRequest {
+    pregnancyDTO: PregnancyDTO;
 }
 
 export interface SearchPregnanciesRequest {
@@ -47,10 +60,32 @@ export interface SearchPregnanciesRequest {
     size?: number;
 }
 
+export interface UpdatePregnancyRequest {
+    id: number;
+    pregnancyDTO: PregnancyDTO;
+}
+
 /**
  * no description
  */
 export class PregnanciesApi extends BaseAPI {
+
+    /**
+     */
+    getPregnancy({ id }: GetPregnancyRequest): Observable<PregnancyDTO>
+    getPregnancy({ id }: GetPregnancyRequest, opts?: OperationOpts): Observable<AjaxResponse<PregnancyDTO>>
+    getPregnancy({ id }: GetPregnancyRequest, opts?: OperationOpts): Observable<PregnancyDTO | AjaxResponse<PregnancyDTO>> {
+        throwIfNullOrUndefined(id, 'id', 'getPregnancy');
+
+        const headers: HttpHeaders = {
+        };
+
+        return this.request<PregnancyDTO>({
+            url: '/pregnancies/{id}'.replace('{id}', encodeURI(id)),
+            method: 'GET',
+            headers,
+        }, opts?.responseOpts);
+    };
 
     /**
      */
@@ -66,10 +101,10 @@ export class PregnanciesApi extends BaseAPI {
         if (patientCode != null) { query['patientCode'] = patientCode; }
         if (patientSearch != null) { query['patientSearch'] = patientSearch; }
         if (riskLevel != null) { query['riskLevel'] = riskLevel; }
-        if (fromDate != null) { query['fromDate'] = fromDate; }
-        if (toDate != null) { query['toDate'] = toDate; }
-        if (lmpDateFrom != null) { query['lmpDateFrom'] = lmpDateFrom; }
-        if (lmpDateTo != null) { query['lmpDateTo'] = lmpDateTo; }
+        if (fromDate != null) { query['fromDate'] = (fromDate as any).toISOString().split('T')[0]; }
+        if (toDate != null) { query['toDate'] = (toDate as any).toISOString().split('T')[0]; }
+        if (lmpDateFrom != null) { query['lmpDateFrom'] = (lmpDateFrom as any).toISOString().split('T')[0]; }
+        if (lmpDateTo != null) { query['lmpDateTo'] = (lmpDateTo as any).toISOString().split('T')[0]; }
         if (ageFrom != null) { query['ageFrom'] = ageFrom; }
         if (ageTo != null) { query['ageTo'] = ageTo; }
 
@@ -78,6 +113,42 @@ export class PregnanciesApi extends BaseAPI {
             method: 'GET',
             headers,
             query,
+        }, opts?.responseOpts);
+    };
+
+    /**
+     */
+    hasActivePregnancy({ patientCode }: HasActivePregnancyRequest): Observable<boolean>
+    hasActivePregnancy({ patientCode }: HasActivePregnancyRequest, opts?: OperationOpts): Observable<AjaxResponse<boolean>>
+    hasActivePregnancy({ patientCode }: HasActivePregnancyRequest, opts?: OperationOpts): Observable<boolean | AjaxResponse<boolean>> {
+        throwIfNullOrUndefined(patientCode, 'patientCode', 'hasActivePregnancy');
+
+        const headers: HttpHeaders = {
+        };
+
+        return this.request<boolean>({
+            url: '/pregnancies/patient/{patientCode}/active'.replace('{patientCode}', encodeURI(patientCode)),
+            method: 'GET',
+            headers,
+        }, opts?.responseOpts);
+    };
+
+    /**
+     */
+    newPregnancy({ pregnancyDTO }: NewPregnancyRequest): Observable<PregnancyDTO>
+    newPregnancy({ pregnancyDTO }: NewPregnancyRequest, opts?: OperationOpts): Observable<AjaxResponse<PregnancyDTO>>
+    newPregnancy({ pregnancyDTO }: NewPregnancyRequest, opts?: OperationOpts): Observable<PregnancyDTO | AjaxResponse<PregnancyDTO>> {
+        throwIfNullOrUndefined(pregnancyDTO, 'pregnancyDTO', 'newPregnancy');
+
+        const headers: HttpHeaders = {
+            'Content-Type': 'application/json',
+        };
+
+        return this.request<PregnancyDTO>({
+            url: '/pregnancies',
+            method: 'POST',
+            headers,
+            body: pregnancyDTO,
         }, opts?.responseOpts);
     };
 
@@ -96,10 +167,10 @@ export class PregnanciesApi extends BaseAPI {
         if (patientSearch != null) { query['patientSearch'] = patientSearch; }
         if (status != null) { query['status'] = status; }
         if (riskLevel != null) { query['riskLevel'] = riskLevel; }
-        if (fromDate != null) { query['fromDate'] = fromDate; }
-        if (toDate != null) { query['toDate'] = toDate; }
-        if (lmpDateFrom != null) { query['lmpDateFrom'] = lmpDateFrom; }
-        if (lmpDateTo != null) { query['lmpDateTo'] = lmpDateTo; }
+        if (fromDate != null) { query['fromDate'] = (fromDate as any).toISOString().split('T')[0]; }
+        if (toDate != null) { query['toDate'] = (toDate as any).toISOString().split('T')[0]; }
+        if (lmpDateFrom != null) { query['lmpDateFrom'] = (lmpDateFrom as any).toISOString().split('T')[0]; }
+        if (lmpDateTo != null) { query['lmpDateTo'] = (lmpDateTo as any).toISOString().split('T')[0]; }
         if (ageFrom != null) { query['ageFrom'] = ageFrom; }
         if (ageTo != null) { query['ageTo'] = ageTo; }
         if (page != null) { query['page'] = page; }
@@ -110,6 +181,26 @@ export class PregnanciesApi extends BaseAPI {
             method: 'GET',
             headers,
             query,
+        }, opts?.responseOpts);
+    };
+
+    /**
+     */
+    updatePregnancy({ id, pregnancyDTO }: UpdatePregnancyRequest): Observable<PregnancyDTO>
+    updatePregnancy({ id, pregnancyDTO }: UpdatePregnancyRequest, opts?: OperationOpts): Observable<AjaxResponse<PregnancyDTO>>
+    updatePregnancy({ id, pregnancyDTO }: UpdatePregnancyRequest, opts?: OperationOpts): Observable<PregnancyDTO | AjaxResponse<PregnancyDTO>> {
+        throwIfNullOrUndefined(id, 'id', 'updatePregnancy');
+        throwIfNullOrUndefined(pregnancyDTO, 'pregnancyDTO', 'updatePregnancy');
+
+        const headers: HttpHeaders = {
+            'Content-Type': 'application/json',
+        };
+
+        return this.request<PregnancyDTO>({
+            url: '/pregnancies/{id}'.replace('{id}', encodeURI(id)),
+            method: 'PUT',
+            headers,
+            body: pregnancyDTO,
         }, opts?.responseOpts);
     };
 
