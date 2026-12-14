@@ -301,7 +301,9 @@
 			"weeks": "týdny",
 			"days": "dny",
 			"save_and_add_first_visit": "Uložit a přidat první návštěvu",
-			"lmp_future_error": "Datum poslední menstruace nemůže být v budoucnosti."
+			"lmp_future_error": "Datum poslední menstruace nemůže být v budoucnosti.",
+			"cancel_title": "Zrušit",
+			"cancel_confirm": "Opravdu chcete zrušit? Neuložené změny budou ztraceny."
 		}
 	},
 	"errors": {

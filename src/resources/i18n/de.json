@@ -1083,7 +1083,9 @@
 			"weeks": "Wochen",
 			"days": "Tage",
 			"save_and_add_first_visit": "Speichern und ersten Besuch hinzufügen",
-			"lmp_future_error": "Das Datum der letzten Menstruation darf nicht in der Zukunft liegen."
+			"lmp_future_error": "Das Datum der letzten Menstruation darf nicht in der Zukunft liegen.",
+			"cancel_title": "Abbrechen",
+			"cancel_confirm": "Möchten Sie wirklich abbrechen? Nicht gespeicherte Änderungen gehen verloren."
 		}
 	},
 	"country": {

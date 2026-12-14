@@ -1436,7 +1436,9 @@
 			"weeks": "ሳምንታት",
 			"days": "ቀናት",
 			"save_and_add_first_visit": "አስቀምጥ እና የመጀመሪያ ጉብኝት ጨምር",
-			"lmp_future_error": "የመጨረሻ የወር አበባ ቀን ከዛሬ በኋላ ሊሆን አይችልም።"
+			"lmp_future_error": "የመጨረሻ የወር አበባ ቀን ከዛሬ በኋላ ሊሆን አይችልም።",
+			"cancel_title": "ሰርዝ",
+			"cancel_confirm": "እርግጠኛ ነዎት መሰረዝ ይፈልጋሉ? ያልተቀመጡ ለውጦች ይጠፋሉ።"
 		}
 	},
 	"articleFamily": {

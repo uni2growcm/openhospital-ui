@@ -1436,7 +1436,9 @@
 			"weeks": "ሰሙናት",
 			"days": "መዓልታት",
 			"save_and_add_first_visit": "ዕቀብን ቀዳማይ ምብጻሕ ወስኽን",
-			"lmp_future_error": "ዕለት ናይ መወዳእታ ጽግያት ኣብ መጻኢ ክኸውን ኣይክእልን።"
+			"lmp_future_error": "ዕለት ናይ መወዳእታ ጽግያት ኣብ መጻኢ ክኸውን ኣይክእልን።",
+			"cancel_title": "ሰርዝ",
+			"cancel_confirm": "ክትስርዝ ከም እትደሊ ርግጸኛ ዲኻ? ዘይተዓቀበ ለውጥታት ክጠፍእ እዩ።"
 		}
 	},
 	"articleFamily": {

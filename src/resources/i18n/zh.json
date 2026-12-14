@@ -301,7 +301,9 @@
 			"weeks": "周",
 			"days": "天",
 			"save_and_add_first_visit": "保存并添加首次产检",
-			"lmp_future_error": "末次月经日期不能晚于今天。"
+			"lmp_future_error": "末次月经日期不能晚于今天。",
+			"cancel_title": "取消",
+			"cancel_confirm": "确定要取消吗？未保存的更改将会丢失。"
 		}
 	},
 	"errors": {

@@ -678,7 +678,9 @@
 			"weeks": "semanas",
 			"days": "días",
 			"save_and_add_first_visit": "Guardar y añadir primera visita",
-			"lmp_future_error": "La fecha de última menstruación (FUM) no puede estar en el futuro."
+			"lmp_future_error": "La fecha de última menstruación (FUM) no puede estar en el futuro.",
+			"cancel_title": "Cancelar",
+			"cancel_confirm": "¿Está seguro de que desea cancelar? Los cambios no guardados se perderán."
 		}
 	},
 	"errors": {

@@ -5,6 +5,7 @@ import { useTranslation } from 'react-i18next';
 import { useNavigate, useParams } from 'react-router';
 import { resolveApiErrorMessage } from '~/libraries/apiUtils/resolveApiErrorMessage';
 import { useAppDispatch, useAppSelector } from '~/libraries/hooks/redux';
+import warningIcon from '../../../../assets/warning-icon.png';
 import { PATHS } from '../../../../consts';
 import {
 	checkActivePregnancy,
@@ -16,6 +17,7 @@ import {
 } from '../../../../state/pregnancies';
 import AppHeader from '../../../accessories/appHeader/AppHeader';
 import Button from '../../../accessories/button/Button';
+import ConfirmationDialog from '../../../accessories/confirmationDialog/ConfirmationDialog';
 import Footer from '../../../accessories/footer/Footer';
 import InfoBox from '../../../accessories/infoBox/InfoBox';
 import ObstetricHistorySection from './components/ObstetricHistorySection';
@@ -46,6 +48,7 @@ export const PregnancyFormActivity: FC = () => {
 	const [selectedPatient, setSelectedPatient] =
 		useState<SelectedPatientInfo | null>(null);
 	const [selectorOpen, setSelectorOpen] = useState(false);
+	const [openCancelDialog, setOpenCancelDialog] = useState(false);
 	const [validationErrors, setValidationErrors] = useState<{
 		patient?: string;
 		lmp?: string;
@@ -183,7 +186,7 @@ export const PregnancyFormActivity: FC = () => {
 								className="pregnancy-form__back-btn"
 								data-cy="pregnancy-form-back"
 								aria-label={t('common.back')}
-								onClick={() => navigate(PATHS.maternity_pregnancies)}
+								onClick={() => setOpenCancelDialog(true)}
 							>
 								<ChevronLeftIcon fontSize="small" />
 							</button>
@@ -234,7 +237,7 @@ export const PregnancyFormActivity: FC = () => {
 										dataCy="pregnancy-form-cancel"
 										className="pregnancy-form__secondary-btn"
 										disabled={isSubmitting}
-										onClick={() => navigate(PATHS.maternity_pregnancies)}
+										onClick={() => setOpenCancelDialog(true)}
 									>
 										{t('common.cancel')}
 									</Button>
@@ -260,6 +263,20 @@ export const PregnancyFormActivity: FC = () => {
 				open={selectorOpen}
 				onClose={() => setSelectorOpen(false)}
 				onSelect={handleSelectPatient}
+			/>
+
+			<ConfirmationDialog
+				isOpen={openCancelDialog}
+				title={t('maternity.form.cancel_title')}
+				icon={warningIcon}
+				info={t('maternity.form.cancel_confirm')}
+				primaryButtonLabel={t('common.ok')}
+				secondaryButtonLabel={t('common.cancel')}
+				handlePrimaryButtonClick={() => {
+					setOpenCancelDialog(false);
+					navigate(PATHS.maternity_pregnancies);
+				}}
+				handleSecondaryButtonClick={() => setOpenCancelDialog(false)}
 			/>
 
 			<Footer />

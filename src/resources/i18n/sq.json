@@ -1078,7 +1078,9 @@
 			"weeks": "javë",
 			"days": "ditë",
 			"save_and_add_first_visit": "Ruaj dhe shto vizitën e parë",
-			"lmp_future_error": "Data e periodave të fundit nuk mund të jetë në të ardhmen."
+			"lmp_future_error": "Data e periodave të fundit nuk mund të jetë në të ardhmen.",
+			"cancel_title": "Anulo",
+			"cancel_confirm": "Jeni i sigurt që doni të anuloni? Ndryshimet e paruajtura do të humbasin."
 		}
 	},
 	"country": {

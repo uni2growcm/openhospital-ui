@@ -678,7 +678,9 @@
 			"weeks": "wiki",
 			"days": "siku",
 			"save_and_add_first_visit": "Hifadhi na ongeza ziara ya kwanza",
-			"lmp_future_error": "Tarehe ya hedhi ya mwisho haiwezi kuwa ya baadaye."
+			"lmp_future_error": "Tarehe ya hedhi ya mwisho haiwezi kuwa ya baadaye.",
+			"cancel_title": "Ghairi",
+			"cancel_confirm": "Una uhakika unataka kughairi? Mabadiliko ambayo hayajahifadhiwa yatapotea."
 		}
 	},
 	"errors": {

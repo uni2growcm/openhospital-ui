@@ -509,9 +509,9 @@
     transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease !important;
 
     &:hover {
-      background-color: $c-color-primary !important;
+      background-color: $c-white !important;
       border-color: $c-color-primary !important;
-      color: $c-white !important;
+      color: $c-color-primary !important;
     }
   }
 

@@ -1458,7 +1458,9 @@
 			"weeks": "settimane",
 			"days": "giorni",
 			"save_and_add_first_visit": "Salva e aggiungi prima visita",
-			"lmp_future_error": "La data dell'ultima mestruazione non può essere nel futuro."
+			"lmp_future_error": "La data dell'ultima mestruazione non può essere nel futuro.",
+			"cancel_title": "Annulla",
+			"cancel_confirm": "Sei sicuro di voler annullare? Le modifiche non salvate andranno perse."
 		}
 	},
 	"country": {

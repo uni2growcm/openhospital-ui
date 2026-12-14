@@ -1534,7 +1534,9 @@
 			"weeks": "semaines",
 			"days": "jours",
 			"save_and_add_first_visit": "Enregistrer et ajouter la première visite",
-			"lmp_future_error": "La date des dernières règles (DDR) ne peut pas être dans le futur."
+			"lmp_future_error": "La date des dernières règles (DDR) ne peut pas être dans le futur.",
+			"cancel_title": "Annuler",
+			"cancel_confirm": "Êtes-vous sûr de vouloir annuler ? Les modifications non enregistrées seront perdues."
 		}
 	},
 	"reductionPlan": {
