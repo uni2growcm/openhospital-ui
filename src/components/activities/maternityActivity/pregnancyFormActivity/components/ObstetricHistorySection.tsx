@@ -131,36 +131,21 @@ export const ObstetricHistorySection: FC<IObstetricHistorySectionProps> = ({
 			</p>
 
 			<div className="pregnancy-form__bottom-row">
-				<div className="pregnancy-form__pill-group">
-					<span className="pregnancy-form__label">
+				<div className="pregnancy-form__field">
+					<label htmlFor="pregnancy-breastfeeding">
 						{t('maternity.form.currently_breastfeeding')}
-					</span>
-					<div className="pregnancy-form__pills">
-						<button
-							type="button"
-							data-cy="breastfeeding-yes"
-							className={`pregnancy-form__pill ${
-								values.breastfeeding === 'Y'
-									? 'pregnancy-form__pill--dark-active'
-									: ''
-							}`}
-							onClick={() => onChange('breastfeeding', 'Y')}
-						>
-							{t('common.yes')}
-						</button>
-						<button
-							type="button"
-							data-cy="breastfeeding-no"
-							className={`pregnancy-form__pill ${
-								values.breastfeeding === 'N'
-									? 'pregnancy-form__pill--dark-active'
-									: ''
-							}`}
-							onClick={() => onChange('breastfeeding', 'N')}
-						>
-							{t('common.no')}
-						</button>
-					</div>
+					</label>
+					<select
+						id="pregnancy-breastfeeding"
+						data-cy="select-breastfeeding"
+						value={values.breastfeeding}
+						onChange={(e) =>
+							onChange('breastfeeding', e.target.value as 'Y' | 'N')
+						}
+					>
+						<option value="Y">{t('common.yes')}</option>
+						<option value="N">{t('common.no')}</option>
+					</select>
 				</div>
 
 				<div className="pregnancy-form__last-child">

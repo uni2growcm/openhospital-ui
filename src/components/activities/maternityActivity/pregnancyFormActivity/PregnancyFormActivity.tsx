@@ -240,32 +240,15 @@ export const PregnancyFormActivity: FC = () => {
 									</Button>
 									<Button
 										type="button"
-										variant={isEditMode ? 'contained' : 'outlined'}
-										color={isEditMode ? 'primary' : 'inherit'}
+										variant="contained"
+										color="primary"
 										dataCy="pregnancy-form-save"
-										className={
-											isEditMode
-												? 'pregnancy-form__primary-btn'
-												: 'pregnancy-form__secondary-btn'
-										}
+										className="pregnancy-form__primary-btn"
 										disabled={isSubmitting}
 										onClick={handleSave}
 									>
 										{t('common.save')}
 									</Button>
-									{!isEditMode && (
-										<Button
-											type="button"
-											variant="contained"
-											color="primary"
-											dataCy="pregnancy-form-save-and-visit"
-											className="pregnancy-form__primary-btn"
-											disabled={isSubmitting}
-											onClick={handleSave}
-										>
-											{t('maternity.form.save_and_add_first_visit')}
-										</Button>
-									)}
 								</div>
 							</>
 						)}

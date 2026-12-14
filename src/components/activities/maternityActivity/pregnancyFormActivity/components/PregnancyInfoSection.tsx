@@ -92,7 +92,8 @@ export const PregnancyInfoSection: FC<IPregnancyInfoSectionProps> = ({
 
 				<div className="pregnancy-form__field">
 					<label htmlFor="pregnancy-lmp">
-						{t('maternity.form.lmp_label')} *
+						{t('maternity.form.lmp_label')}{' '}
+						<span className="pregnancy-form__required">*</span>
 					</label>
 					<input
 						id="pregnancy-lmp"
@@ -157,54 +158,47 @@ export const PregnancyInfoSection: FC<IPregnancyInfoSectionProps> = ({
 			)}
 
 			<div className="pregnancy-form__pills-row">
-				<div className="pregnancy-form__pill-group">
-					<span className="pregnancy-form__label">
+				<div className="pregnancy-form__field">
+					<label htmlFor="pregnancy-risk-level">
 						{t('maternity.form.risk_level')}
-					</span>
-					<div className="pregnancy-form__pills">
-						{RISK_OPTIONS.map((option) => {
-							const isActive = values.riskLevel === option.value;
-							return (
-								<button
-									key={option.value}
-									type="button"
-									data-cy={`risk-pill-${option.value.toLowerCase()}`}
-									className={`pregnancy-form__pill ${
-										isActive
-											? `pregnancy-form__pill--risk-${option.value.toLowerCase()}`
-											: ''
-									}`}
-									onClick={() => onChange('riskLevel', option.value)}
-								>
-									{t(option.labelKey)}
-								</button>
-							);
-						})}
-					</div>
+					</label>
+					<select
+						id="pregnancy-risk-level"
+						data-cy="select-risk-level"
+						value={values.riskLevel}
+						onChange={(e) =>
+							onChange(
+								'riskLevel',
+								e.target.value as PregnancyDTORiskLevelEnum,
+							)
+						}
+					>
+						{RISK_OPTIONS.map((option) => (
+							<option key={option.value} value={option.value}>
+								{t(option.labelKey)}
+							</option>
+						))}
+					</select>
 				</div>
 
-				<div className="pregnancy-form__pill-group">
-					<span className="pregnancy-form__label">
+				<div className="pregnancy-form__field">
+					<label htmlFor="pregnancy-status">
 						{t('maternity.form.status')}
-					</span>
-					<div className="pregnancy-form__pills">
-						{STATUS_OPTIONS.map((option) => {
-							const isActive = values.status === option.value;
-							return (
-								<button
-									key={option.value}
-									type="button"
-									data-cy={`status-pill-${option.value.toLowerCase()}`}
-									className={`pregnancy-form__pill ${
-										isActive ? 'pregnancy-form__pill--dark-active' : ''
-									}`}
-									onClick={() => onChange('status', option.value)}
-								>
-									{t(option.labelKey)}
-								</button>
-							);
-						})}
-					</div>
+					</label>
+					<select
+						id="pregnancy-status"
+						data-cy="select-status"
+						value={values.status}
+						onChange={(e) =>
+							onChange('status', e.target.value as PregnancyDTOStatusEnum)
+						}
+					>
+						{STATUS_OPTIONS.map((option) => (
+							<option key={option.value} value={option.value}>
+								{t(option.labelKey)}
+							</option>
+						))}
+					</select>
 				</div>
 			</div>
 		</section>

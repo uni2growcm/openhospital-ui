@@ -77,8 +77,8 @@ describe('Maternity Activity specs', () => {
 		cy.dataCy('display-edd-lmp').should('contain.text', '07/12/2026');
 		cy.dataCy('gestational-age-banner').should('be.visible');
 
-		cy.dataCy('risk-pill-medium').click();
-		cy.dataCy('status-pill-ongoing').click();
+		cy.dataCy('select-risk-level').select('MEDIUM');
+		cy.dataCy('select-status').select('ONGOING');
 
 		cy.dataCy('counter-gravidity-inc').click().click();
 		cy.dataCy('counter-parity-inc').click().click();
@@ -86,7 +86,7 @@ describe('Maternity Activity specs', () => {
 		cy.dataCy('counter-desiredChildren-inc').click();
 		cy.dataCy('obstetric-gp-badge').should('contain.text', 'G3 P2');
 
-		cy.dataCy('breastfeeding-yes').click();
+		cy.dataCy('select-breastfeeding').select('Y');
 		cy.dataCy('input-last-child-years').clear().type('2');
 		cy.dataCy('input-last-child-months').clear().type('6');
 	});
@@ -102,7 +102,7 @@ describe('Maternity Activity specs', () => {
 		cy.dataCy('display-edd-lmp').should('contain.text', '07/12/2026');
 		cy.dataCy('obstetric-gp-badge').should('contain.text', 'G3 P2');
 
-		cy.dataCy('risk-pill-high').click();
+		cy.dataCy('select-risk-level').select('HIGH');
 		cy.dataCy('pregnancy-form-save').click();
 		cy.url().should('include', '/maternity/pregnancies');
 		cy.url().should('not.include', '/edit');
