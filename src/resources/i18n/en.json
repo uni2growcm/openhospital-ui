@@ -1543,7 +1543,6 @@
 			"cancel_title": "Cancel",
 			"cancel_confirm": "Are you sure you want to cancel? Unsaved changes will be lost."
 		},
-		"new_fp_record": "New FP record",
 		"fp": {
 			"title": "Family planning",
 			"filters": "Family planning filters",

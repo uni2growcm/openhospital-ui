@@ -305,7 +305,6 @@
 			"cancel_title": "取消",
 			"cancel_confirm": "确定要取消吗？未保存的更改将会丢失。"
 		},
-		"new_fp_record": "新建计划生育记录",
 		"fp": {
 			"title": "计划生育",
 			"filters": "计划生育筛选条件",
