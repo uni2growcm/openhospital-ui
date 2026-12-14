@@ -506,12 +506,21 @@
     background-color: $c-white !important;
     border-color: #d9d9d9 !important;
     color: $c-black !important;
-    transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease !important;
 
     &:hover {
       background-color: $c-white !important;
+      border-color: #d9d9d9 !important;
+      color: $c-black !important;
+    }
+  }
+
+  .pregnancy-form__select-patient-btn {
+    transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease !important;
+
+    &:hover {
+      background-color: $c-color-primary !important;
       border-color: $c-color-primary !important;
-      color: $c-color-primary !important;
+      color: $c-white !important;
     }
   }
 

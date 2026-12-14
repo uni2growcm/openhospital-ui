@@ -68,7 +68,7 @@ export const PatientSection: FC<IPatientSectionProps> = ({
 						type="button"
 						variant="outlined"
 						dataCy="change-patient-button"
-						className="pregnancy-form__secondary-btn"
+						className="pregnancy-form__secondary-btn pregnancy-form__select-patient-btn"
 						onClick={onOpenSelector}
 					>
 						{patient
