@@ -7,11 +7,22 @@ export const pregnancySlice = createSlice({
 	name: 'pregnancies',
 	initialState: initial,
 	reducers: {
+		resetSearchPregnancies: (state) => {
+			state.search = new ApiResponse({ status: 'IDLE' });
+		},
 		searchPregnanciesReset: (state) => {
 			state.search = initial.search;
 		},
 		getPregnancyStatsReset: (state) => {
 			state.stats = initial.stats;
+		},
+		resetPregnancyFormState: (state) => {
+			state.create = new ApiResponse({ status: 'IDLE' });
+			state.update = new ApiResponse({ status: 'IDLE' });
+		},
+		resetCurrentPregnancy: (state) => {
+			state.current = new ApiResponse({ status: 'IDLE' });
+			state.hasActive = new ApiResponse({ status: 'IDLE' });
 		},
 		getPregnancyByIdReset: (state) => {
 			state.detail = initial.detail;
@@ -114,6 +125,42 @@ export const pregnancySlice = createSlice({
 			})
 			.addCase(thunks.getVisitTypologies.rejected, (state, action) => {
 				state.visitTypologies = ApiResponse.error(action.payload);
+			})
+			.addCase(thunks.getPregnancy.pending, (state) => {
+				state.current = ApiResponse.loading();
+			})
+			.addCase(thunks.getPregnancy.fulfilled, (state, action) => {
+				state.current = ApiResponse.value(action.payload);
+			})
+			.addCase(thunks.getPregnancy.rejected, (state, action) => {
+				state.current = ApiResponse.error(action.payload);
+			})
+			.addCase(thunks.checkActivePregnancy.pending, (state) => {
+				state.hasActive = ApiResponse.loading();
+			})
+			.addCase(thunks.checkActivePregnancy.fulfilled, (state, action) => {
+				state.hasActive = ApiResponse.value(action.payload);
+			})
+			.addCase(thunks.checkActivePregnancy.rejected, (state, action) => {
+				state.hasActive = ApiResponse.error(action.payload);
+			})
+			.addCase(thunks.createPregnancy.pending, (state) => {
+				state.create = ApiResponse.loading();
+			})
+			.addCase(thunks.createPregnancy.fulfilled, (state, action) => {
+				state.create = ApiResponse.value(action.payload);
+			})
+			.addCase(thunks.createPregnancy.rejected, (state, action) => {
+				state.create = ApiResponse.error(action.payload);
+			})
+			.addCase(thunks.updatePregnancy.pending, (state) => {
+				state.update = ApiResponse.loading();
+			})
+			.addCase(thunks.updatePregnancy.fulfilled, (state, action) => {
+				state.update = ApiResponse.value(action.payload);
+			})
+			.addCase(thunks.updatePregnancy.rejected, (state, action) => {
+				state.update = ApiResponse.error(action.payload);
 			}),
 });
 
@@ -126,4 +173,7 @@ export const {
 	getPregnancyVisitByIdReset,
 	createPregnancyVisitReset,
 	updatePregnancyVisitReset,
+	resetSearchPregnancies,
+	resetPregnancyFormState,
+	resetCurrentPregnancy,
 } = pregnancySlice.actions;

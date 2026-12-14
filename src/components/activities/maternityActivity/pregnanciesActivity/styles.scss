@@ -251,25 +251,7 @@
     align-items: center;
     gap: 8px;
     flex-shrink: 0;
-  }
-
-  .pregnancies__more-filters-toggle {
-    display: flex;
-    align-items: center;
-  }
-
-  .pregnancies__more-filters-btn {
-    background: none;
-    border: none;
-    padding: 0;
-    cursor: pointer;
-    font-size: 12px;
-    font-weight: 700;
-    color: $c-black;
-
-    &:hover {
-      text-decoration: underline;
-    }
+    margin-left: auto;
   }
 
   /* Table Card */

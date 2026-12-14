@@ -11,4 +11,8 @@ export const initial: IPregnancyState = {
 	createVisit: new ApiResponse({ status: 'IDLE' }),
 	updateVisit: new ApiResponse({ status: 'IDLE' }),
 	visitTypologies: new ApiResponse({ status: 'IDLE' }),
+	current: new ApiResponse({ status: 'IDLE' }),
+	create: new ApiResponse({ status: 'IDLE' }),
+	update: new ApiResponse({ status: 'IDLE' }),
+	hasActive: new ApiResponse({ status: 'IDLE' }),
 };

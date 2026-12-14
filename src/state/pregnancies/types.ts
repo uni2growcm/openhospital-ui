@@ -18,4 +18,8 @@ export type IPregnancyState = {
 	createVisit: ApiResponse<PregnancyVisitDTO>;
 	updateVisit: ApiResponse<PregnancyVisitDTO>;
 	visitTypologies: ApiResponse<TypologyDTO[]>;
+	current: ApiResponse<PregnancyDTO>;
+	create: ApiResponse<PregnancyDTO>;
+	update: ApiResponse<PregnancyDTO>;
+	hasActive: ApiResponse<boolean>;
 };

@@ -1,5 +1,5 @@
 import SearchIcon from '@mui/icons-material/Search';
-import { type FC, type FormEvent, useState } from 'react';
+import type { FC, FormEvent } from 'react';
 import { useTranslation } from 'react-i18next';
 import Button from '../../../../accessories/button/Button';
 import type { PregnancyFilters, PregnancyRiskFilter } from '../types';
@@ -21,7 +21,6 @@ export const PregnancyFiltersBar: FC<IPregnancyFiltersBarProps> = ({
 	onReset,
 }) => {
 	const { t } = useTranslation();
-	const [showMoreFilters, setShowMoreFilters] = useState(false);
 
 	const handleSubmit = (event: FormEvent<HTMLFormElement>) => {
 		event.preventDefault();
@@ -99,6 +98,71 @@ export const PregnancyFiltersBar: FC<IPregnancyFiltersBarProps> = ({
 							<option value="LOW">{t('maternity.risk.low')}</option>
 						</select>
 					</div>
+				</div>
+
+				<div
+					data-cy="more-filters-panel"
+					className="pregnancies__filters-row pregnancies__filters-row--extra"
+				>
+					<div className="pregnancies__filter-group">
+						<label htmlFor="pregnancy-filter-reg-from">
+							{t('maternity.filters.registration_date_from')}
+						</label>
+						<input
+							id="pregnancy-filter-reg-from"
+							data-cy="filter-reg-date-from"
+							type="date"
+							value={draftFilters.registrationDateFrom}
+							onChange={(e) =>
+								onChange('registrationDateFrom', e.target.value)
+							}
+						/>
+					</div>
+
+					<div className="pregnancies__filter-group">
+						<label htmlFor="pregnancy-filter-reg-to">
+							{t('maternity.filters.registration_date_to')}
+						</label>
+						<input
+							id="pregnancy-filter-reg-to"
+							data-cy="filter-reg-date-to"
+							type="date"
+							value={draftFilters.registrationDateTo}
+							onChange={(e) => onChange('registrationDateTo', e.target.value)}
+						/>
+					</div>
+
+					<div className="pregnancies__filter-group pregnancies__filter-group--age">
+						<label htmlFor="pregnancy-filter-age-from">
+							{t('maternity.filters.age_from')}
+						</label>
+						<input
+							id="pregnancy-filter-age-from"
+							data-cy="filter-age-from"
+							type="number"
+							min={0}
+							max={120}
+							placeholder="0"
+							value={draftFilters.ageFrom}
+							onChange={(e) => onChange('ageFrom', e.target.value)}
+						/>
+					</div>
+
+					<div className="pregnancies__filter-group pregnancies__filter-group--age">
+						<label htmlFor="pregnancy-filter-age-to">
+							{t('maternity.filters.age_to')}
+						</label>
+						<input
+							id="pregnancy-filter-age-to"
+							data-cy="filter-age-to"
+							type="number"
+							min={0}
+							max={120}
+							placeholder="99"
+							value={draftFilters.ageTo}
+							onChange={(e) => onChange('ageTo', e.target.value)}
+						/>
+					</div>
 
 					<div className="pregnancies__filter-actions">
 						<Button
@@ -121,84 +185,6 @@ export const PregnancyFiltersBar: FC<IPregnancyFiltersBarProps> = ({
 						</Button>
 					</div>
 				</div>
-
-				<div className="pregnancies__more-filters-toggle">
-					<button
-						type="button"
-						data-cy="toggle-more-filters"
-						className="pregnancies__more-filters-btn"
-						onClick={() => setShowMoreFilters((prev) => !prev)}
-					>
-						{t('maternity.filters.more_filters')}
-					</button>
-				</div>
-
-				{showMoreFilters && (
-					<div
-						data-cy="more-filters-panel"
-						className="pregnancies__filters-row pregnancies__filters-row--extra"
-					>
-						<div className="pregnancies__filter-group">
-							<label htmlFor="pregnancy-filter-reg-from">
-								{t('maternity.filters.registration_date_from')}
-							</label>
-							<input
-								id="pregnancy-filter-reg-from"
-								data-cy="filter-reg-date-from"
-								type="date"
-								value={draftFilters.registrationDateFrom}
-								onChange={(e) =>
-									onChange('registrationDateFrom', e.target.value)
-								}
-							/>
-						</div>
-
-						<div className="pregnancies__filter-group">
-							<label htmlFor="pregnancy-filter-reg-to">
-								{t('maternity.filters.registration_date_to')}
-							</label>
-							<input
-								id="pregnancy-filter-reg-to"
-								data-cy="filter-reg-date-to"
-								type="date"
-								value={draftFilters.registrationDateTo}
-								onChange={(e) => onChange('registrationDateTo', e.target.value)}
-							/>
-						</div>
-
-						<div className="pregnancies__filter-group pregnancies__filter-group--age">
-							<label htmlFor="pregnancy-filter-age-from">
-								{t('maternity.filters.age_from')}
-							</label>
-							<input
-								id="pregnancy-filter-age-from"
-								data-cy="filter-age-from"
-								type="number"
-								min={0}
-								max={120}
-								placeholder="0"
-								value={draftFilters.ageFrom}
-								onChange={(e) => onChange('ageFrom', e.target.value)}
-							/>
-						</div>
-
-						<div className="pregnancies__filter-group pregnancies__filter-group--age">
-							<label htmlFor="pregnancy-filter-age-to">
-								{t('maternity.filters.age_to')}
-							</label>
-							<input
-								id="pregnancy-filter-age-to"
-								data-cy="filter-age-to"
-								type="number"
-								min={0}
-								max={120}
-								placeholder="99"
-								value={draftFilters.ageTo}
-								onChange={(e) => onChange('ageTo', e.target.value)}
-							/>
-						</div>
-					</div>
-				)}
 			</form>
 		</section>
 	);
