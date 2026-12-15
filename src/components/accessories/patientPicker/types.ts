@@ -8,6 +8,7 @@ export interface IProps {
 	isValid: boolean;
 	errorText: string;
 	onBlur: (e: React.FocusEvent<HTMLInputElement>, value: PatientDTO) => void;
+	onPatientSelect?: (patient: PatientDTO | undefined) => void;
 	theme?: string;
 	enableFocus?: boolean;
 }

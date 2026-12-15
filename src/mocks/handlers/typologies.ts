@@ -10,7 +10,12 @@ export const typologies = [
 	http.get('/typologies', ({ request }) => {
 		const family = new URL(request.url).searchParams.get('family');
 		const data = family
-			? typologiesDTO.filter((typology) => typology.family === family)
+			? typologiesDTO.filter((typology) =>
+					family === 'FAMILYPLANNINGVISITTYPE'
+						? String(typology.family).toUpperCase() ===
+							'FAMILYPLANNINGVISITTYPE'
+						: typology.family === family,
+				)
 			: typologiesDTO;
 
 		return HttpResponse.json(data, { status: 200 });

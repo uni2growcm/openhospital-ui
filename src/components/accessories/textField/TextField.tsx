@@ -49,7 +49,7 @@ const TextField: FunctionComponent<IProps> = ({
 				disabled={disabled}
 				InputProps={InputProps}
 				inputProps={{ maxLength, ...inputProps }}
-				InputLabelProps={InputLabelProps ?? { shrink: !!field.value }}
+				InputLabelProps={InputLabelProps}
 				required={required === FIELD_VALIDATION.REQUIRED}
 			/>
 			{maxLength && maxLength > 0 && (

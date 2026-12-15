@@ -27,6 +27,7 @@ export const PATHS = {
 	maternity_pregnancy_visit_edit: '/maternity/pregnancies/:id/visits/:visitId/edit',
 	maternity_hiv_infants: '/maternity/hiv-infants',
 	maternity_family_planning: '/maternity/family-planning',
+	maternity_family_planning_visits: '/maternity/family-planning/:id/visits',
 	dashboard: '/dashboard',
 	admin: '/admin',
 	admin_types_base: '/admin/types',
