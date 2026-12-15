@@ -122,7 +122,8 @@ describe('Maternity Activity specs', () => {
 		cy.dataCy('filter-reset-button').click();
 		cy.dataCy('pregnancies-table').find('tbody tr').should('have.length', 10);
 
-		cy.dataCy('filter-risk-level').select('HIGH');
+		cy.dataCy('filter-risk-level').click();
+		cy.get('[role="option"][data-value="HIGH"]').click();
 		cy.dataCy('filter-search-button').click();
 		cy.dataCy('pregnancies-table').find('tbody tr').should('have.length', 3);
 
