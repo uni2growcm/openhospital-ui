@@ -753,14 +753,7 @@ export const PregnancyVisitFormActivity: FC = () => {
 										</select>
 									</div>
 								</section>
-							) : (
-								<div
-									className="pregnancy-visit-form__postnatal-banner"
-									data-cy="visit-postnatal-banner"
-								>
-									{t('maternity.visit_form.postnatal_info')}
-								</div>
-							)}
+							) : null}
 
 							{/* 4. Examination and tests */}
 							<section className="pregnancy-visit-form__card">

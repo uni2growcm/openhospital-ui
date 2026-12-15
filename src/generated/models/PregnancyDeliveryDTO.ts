@@ -40,6 +40,18 @@ export interface PregnancyDeliveryDTO {
      */
     deliveryDate?: string;
     /**
+     * Labor onset date and time
+     * @type {string}
+     * @memberof PregnancyDeliveryDTO
+     */
+    laborOnsetDateTime?: string;
+    /**
+     * Rupture of membranes date and time
+     * @type {string}
+     * @memberof PregnancyDeliveryDTO
+     */
+    ruptureMembranesDateTime?: string;
+    /**
      * Delivery typology code
      * @type {string}
      * @memberof PregnancyDeliveryDTO
@@ -105,6 +117,42 @@ export interface PregnancyDeliveryDTO {
      * @memberof PregnancyDeliveryDTO
      */
     fatherName?: string;
+    /**
+     * Father age in years
+     * @type {number}
+     * @memberof PregnancyDeliveryDTO
+     */
+    fatherAge?: number;
+    /**
+     * Father birthplace
+     * @type {string}
+     * @memberof PregnancyDeliveryDTO
+     */
+    fatherBirthplace?: string;
+    /**
+     * Father profession
+     * @type {string}
+     * @memberof PregnancyDeliveryDTO
+     */
+    fatherProfession?: string;
+    /**
+     * Father address
+     * @type {string}
+     * @memberof PregnancyDeliveryDTO
+     */
+    fatherAddress?: string;
+    /**
+     * Whether the mother is alive
+     * @type {boolean}
+     * @memberof PregnancyDeliveryDTO
+     */
+    motherAlive?: boolean;
+    /**
+     * Whether the father is alive
+     * @type {boolean}
+     * @memberof PregnancyDeliveryDTO
+     */
+    fatherAlive?: boolean;
     /**
      * Feeding mode
      * @type {string}

@@ -152,6 +152,24 @@ export const useAppRouter = () => {
 								})),
 						},
 						{
+							path: 'maternity/pregnancies/:id/delivery/new',
+							lazy: async () =>
+								import(
+									'../components/activities/maternityActivity/pregnancyDeliveryFormActivity/PregnancyDeliveryFormActivity'
+								).then((module) => ({
+									Component: module.PregnancyDeliveryFormActivity,
+								})),
+						},
+						{
+							path: 'maternity/pregnancies/:id/delivery/edit',
+							lazy: async () =>
+								import(
+									'../components/activities/maternityActivity/pregnancyDeliveryFormActivity/PregnancyDeliveryFormActivity'
+								).then((module) => ({
+									Component: module.PregnancyDeliveryFormActivity,
+								})),
+						},
+						{
 							path: 'maternity/hiv-infants',
 							lazy: async () =>
 								import(

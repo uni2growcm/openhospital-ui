@@ -23,9 +23,23 @@ import type {
     PregnancyVisitDTO,
 } from '../models';
 
+export interface CreatePregnancyDeliveryRequest {
+    id: number;
+    pregnancyDeliveryDTO: PregnancyDeliveryDTO;
+}
+
 export interface CreatePregnancyVisitRequest {
     id: number;
     pregnancyVisitDTO: PregnancyVisitDTO;
+}
+
+export interface DeletePregnancyRequest {
+    id: number;
+}
+
+export interface DeletePregnancyVisitRequest {
+    id: number;
+    visitId: number;
 }
 
 export interface GetPregnancyRequest {
@@ -85,6 +99,11 @@ export interface UpdatePregnancyRequest {
     pregnancyDTO: PregnancyDTO;
 }
 
+export interface UpdatePregnancyDeliveryRequest {
+    id: number;
+    pregnancyDeliveryDTO: PregnancyDeliveryDTO;
+}
+
 export interface UpdatePregnancyVisitRequest {
     id: number;
     visitId: number;
@@ -95,6 +114,26 @@ export interface UpdatePregnancyVisitRequest {
  * no description
  */
 export class PregnanciesApi extends BaseAPI {
+
+    /**
+     */
+    createPregnancyDelivery({ id, pregnancyDeliveryDTO }: CreatePregnancyDeliveryRequest): Observable<PregnancyDeliveryDTO>
+    createPregnancyDelivery({ id, pregnancyDeliveryDTO }: CreatePregnancyDeliveryRequest, opts?: OperationOpts): Observable<AjaxResponse<PregnancyDeliveryDTO>>
+    createPregnancyDelivery({ id, pregnancyDeliveryDTO }: CreatePregnancyDeliveryRequest, opts?: OperationOpts): Observable<PregnancyDeliveryDTO | AjaxResponse<PregnancyDeliveryDTO>> {
+        throwIfNullOrUndefined(id, 'id', 'createPregnancyDelivery');
+        throwIfNullOrUndefined(pregnancyDeliveryDTO, 'pregnancyDeliveryDTO', 'createPregnancyDelivery');
+
+        const headers: HttpHeaders = {
+            'Content-Type': 'application/json',
+        };
+
+        return this.request<PregnancyDeliveryDTO>({
+            url: '/pregnancies/{id}/delivery'.replace('{id}', encodeURI(id)),
+            method: 'POST',
+            headers,
+            body: pregnancyDeliveryDTO,
+        }, opts?.responseOpts);
+    };
 
     /**
      */
@@ -113,6 +152,41 @@ export class PregnanciesApi extends BaseAPI {
             method: 'POST',
             headers,
             body: pregnancyVisitDTO,
+        }, opts?.responseOpts);
+    };
+
+    /**
+     */
+    deletePregnancy({ id }: DeletePregnancyRequest): Observable<boolean>
+    deletePregnancy({ id }: DeletePregnancyRequest, opts?: OperationOpts): Observable<AjaxResponse<boolean>>
+    deletePregnancy({ id }: DeletePregnancyRequest, opts?: OperationOpts): Observable<boolean | AjaxResponse<boolean>> {
+        throwIfNullOrUndefined(id, 'id', 'deletePregnancy');
+
+        const headers: HttpHeaders = {
+        };
+
+        return this.request<boolean>({
+            url: '/pregnancies/{id}'.replace('{id}', encodeURI(id)),
+            method: 'DELETE',
+            headers,
+        }, opts?.responseOpts);
+    };
+
+    /**
+     */
+    deletePregnancyVisit({ id, visitId }: DeletePregnancyVisitRequest): Observable<boolean>
+    deletePregnancyVisit({ id, visitId }: DeletePregnancyVisitRequest, opts?: OperationOpts): Observable<AjaxResponse<boolean>>
+    deletePregnancyVisit({ id, visitId }: DeletePregnancyVisitRequest, opts?: OperationOpts): Observable<boolean | AjaxResponse<boolean>> {
+        throwIfNullOrUndefined(id, 'id', 'deletePregnancyVisit');
+        throwIfNullOrUndefined(visitId, 'visitId', 'deletePregnancyVisit');
+
+        const headers: HttpHeaders = {
+        };
+
+        return this.request<boolean>({
+            url: '/pregnancies/{id}/visits/{visitId}'.replace('{id}', encodeURI(id)).replace('{visitId}', encodeURI(visitId)),
+            method: 'DELETE',
+            headers,
         }, opts?.responseOpts);
     };
 
@@ -299,6 +373,26 @@ export class PregnanciesApi extends BaseAPI {
             method: 'PUT',
             headers,
             body: pregnancyDTO,
+        }, opts?.responseOpts);
+    };
+
+    /**
+     */
+    updatePregnancyDelivery({ id, pregnancyDeliveryDTO }: UpdatePregnancyDeliveryRequest): Observable<PregnancyDeliveryDTO>
+    updatePregnancyDelivery({ id, pregnancyDeliveryDTO }: UpdatePregnancyDeliveryRequest, opts?: OperationOpts): Observable<AjaxResponse<PregnancyDeliveryDTO>>
+    updatePregnancyDelivery({ id, pregnancyDeliveryDTO }: UpdatePregnancyDeliveryRequest, opts?: OperationOpts): Observable<PregnancyDeliveryDTO | AjaxResponse<PregnancyDeliveryDTO>> {
+        throwIfNullOrUndefined(id, 'id', 'updatePregnancyDelivery');
+        throwIfNullOrUndefined(pregnancyDeliveryDTO, 'pregnancyDeliveryDTO', 'updatePregnancyDelivery');
+
+        const headers: HttpHeaders = {
+            'Content-Type': 'application/json',
+        };
+
+        return this.request<PregnancyDeliveryDTO>({
+            url: '/pregnancies/{id}/delivery'.replace('{id}', encodeURI(id)),
+            method: 'PUT',
+            headers,
+            body: pregnancyDeliveryDTO,
         }, opts?.responseOpts);
     };
 

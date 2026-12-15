@@ -4,6 +4,7 @@ import DownloadOutlinedIcon from '@mui/icons-material/DownloadOutlined';
 import { type FC, useEffect, useMemo, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { useNavigate } from 'react-router';
+import warningIcon from '~/assets/warning-icon.png';
 import { resolveApiErrorMessage } from '~/libraries/apiUtils/resolveApiErrorMessage';
 import { useAppDispatch, useAppSelector } from '~/libraries/hooks/redux';
 import { PATHS } from '../../../../consts';
@@ -15,11 +16,14 @@ import type {
 	SearchPregnanciesStatusEnum,
 } from '../../../../generated';
 import {
+	deletePregnancy,
+	deletePregnancyReset,
 	getPregnancyStats,
 	searchPregnancies,
 } from '../../../../state/pregnancies';
 import AppHeader from '../../../accessories/appHeader/AppHeader';
 import Button from '../../../accessories/button/Button';
+import ConfirmationDialog from '../../../accessories/confirmationDialog/ConfirmationDialog';
 import Footer from '../../../accessories/footer/Footer';
 import InfoBox from '../../../accessories/infoBox/InfoBox';
 import PregnancyFiltersBar from './components/PregnancyFiltersBar';
@@ -88,6 +92,24 @@ export const PregnanciesActivity: FC = () => {
 
 	const searchState = useAppSelector((state) => state.pregnancies.search);
 	const statsState = useAppSelector((state) => state.pregnancies.stats);
+	const deleteState = useAppSelector((state) => state.pregnancies.delete);
+	const [pregnancyIdToDelete, setPregnancyIdToDelete] = useState<number | null>(
+		null,
+	);
+	const [refreshKey, setRefreshKey] = useState(0);
+
+	useEffect(() => {
+		return () => {
+			dispatch(deletePregnancyReset());
+		};
+	}, [dispatch]);
+
+	useEffect(() => {
+		if (deleteState.status === 'SUCCESS') {
+			dispatch(deletePregnancyReset());
+			setRefreshKey((k) => k + 1);
+		}
+	}, [deleteState.status, dispatch]);
 
 	useEffect(() => {
 		const baseParams = buildBaseQueryParams(appliedFilters);
@@ -104,12 +126,12 @@ export const PregnanciesActivity: FC = () => {
 			size: pageSize,
 		};
 		dispatch(searchPregnancies(searchParams));
-	}, [dispatch, appliedFilters, page, pageSize]);
+	}, [dispatch, appliedFilters, page, pageSize, refreshKey]);
 
 	useEffect(() => {
 		const statsParams = buildBaseQueryParams(appliedFilters);
 		dispatch(getPregnancyStats(statsParams));
-	}, [dispatch, appliedFilters]);
+	}, [dispatch, appliedFilters, refreshKey]);
 
 	const { stats, statusCounts } = useMemo(
 		() => mapPregnancyStatsDto(statsState.data),
@@ -224,6 +246,13 @@ export const PregnanciesActivity: FC = () => {
 							/>
 						)}
 
+						{deleteState.status === 'FAIL' && (
+							<InfoBox
+								type="error"
+								message={resolveApiErrorMessage(deleteState.error, t)}
+							/>
+						)}
+
 						<PregnancyTable
 							records={records}
 							totalElements={totalElements}
@@ -245,10 +274,29 @@ export const PregnanciesActivity: FC = () => {
 									),
 								)
 							}
+							onDelete={setPregnancyIdToDelete}
 						/>
 					</div>
 				</div>
 			</div>
+
+			<ConfirmationDialog
+				isOpen={pregnancyIdToDelete !== null}
+				title={t('maternity.delete.title')}
+				info={t('maternity.delete.confirm')}
+				icon={warningIcon}
+				primaryButtonLabel={t('common.delete')}
+				secondaryButtonLabel={t('common.cancel')}
+				handlePrimaryButtonClick={() => {
+					if (pregnancyIdToDelete !== null) {
+						const id = pregnancyIdToDelete;
+						setPregnancyIdToDelete(null);
+						dispatch(deletePregnancy(id));
+					}
+				}}
+				handleSecondaryButtonClick={() => setPregnancyIdToDelete(null)}
+			/>
+
 			<Footer />
 		</div>
 	);

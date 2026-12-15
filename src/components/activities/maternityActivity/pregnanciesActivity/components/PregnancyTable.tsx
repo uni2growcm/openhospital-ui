@@ -1,3 +1,4 @@
+import DeleteOutlineIcon from '@mui/icons-material/DeleteOutline';
 import EditOutlinedIcon from '@mui/icons-material/EditOutlined';
 import EventNoteOutlinedIcon from '@mui/icons-material/EventNoteOutlined';
 import MoreVertIcon from '@mui/icons-material/MoreVert';
@@ -37,6 +38,7 @@ interface IPregnancyTableProps {
 	onPageSizeChange: (size: number) => void;
 	onView?: (id: number) => void;
 	onEdit: (pregnancyId: number) => void;
+	onDelete: (pregnancyId: number) => void;
 }
 
 const STATUS_TABS: { key: PregnancyStatusFilter; labelKey: string }[] = [
@@ -60,6 +62,7 @@ export const PregnancyTable: FC<IPregnancyTableProps> = ({
 	onPageSizeChange,
 	onView,
 	onEdit,
+	onDelete,
 }) => {
 	const { t } = useTranslation();
 	const [menuState, setMenuState] = useState<{
@@ -83,6 +86,14 @@ export const PregnancyTable: FC<IPregnancyTableProps> = ({
 			const id = menuState.pregnancyId;
 			handleCloseMenu();
 			onEdit(id);
+		}
+	};
+
+	const handleDeleteClick = () => {
+		if (menuState) {
+			const id = menuState.pregnancyId;
+			handleCloseMenu();
+			onDelete(id);
 		}
 	};
 
@@ -310,6 +321,16 @@ export const PregnancyTable: FC<IPregnancyTableProps> = ({
 						<EditOutlinedIcon fontSize="small" />
 					</ListItemIcon>
 					<ListItemText>{t('common.edit')}</ListItemText>
+				</MenuItem>
+				<MenuItem
+					data-cy="row-action-delete"
+					onClick={handleDeleteClick}
+					sx={{ color: 'error.main' }}
+				>
+					<ListItemIcon sx={{ color: 'error.main' }}>
+						<DeleteOutlineIcon fontSize="small" />
+					</ListItemIcon>
+					<ListItemText>{t('common.delete')}</ListItemText>
 				</MenuItem>
 			</Menu>
 

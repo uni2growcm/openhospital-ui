@@ -42,6 +42,18 @@ export const pregnancySlice = createSlice({
 		updatePregnancyVisitReset: (state) => {
 			state.updateVisit = initial.updateVisit;
 		},
+		deletePregnancyVisitReset: (state) => {
+			state.deleteVisit = initial.deleteVisit;
+		},
+		deletePregnancyReset: (state) => {
+			state.delete = initial.delete;
+		},
+		createPregnancyDeliveryReset: (state) => {
+			state.createDelivery = initial.createDelivery;
+		},
+		updatePregnancyDeliveryReset: (state) => {
+			state.updateDelivery = initial.updateDelivery;
+		},
 	},
 	extraReducers: (builder) =>
 		builder
@@ -161,6 +173,51 @@ export const pregnancySlice = createSlice({
 			})
 			.addCase(thunks.updatePregnancy.rejected, (state, action) => {
 				state.update = ApiResponse.error(action.payload);
+			})
+			.addCase(thunks.deletePregnancy.pending, (state) => {
+				state.delete = ApiResponse.loading();
+			})
+			.addCase(thunks.deletePregnancy.fulfilled, (state, action) => {
+				state.delete = ApiResponse.value(action.payload);
+			})
+			.addCase(thunks.deletePregnancy.rejected, (state, action) => {
+				state.delete = ApiResponse.error(action.payload);
+			})
+			.addCase(thunks.deletePregnancyVisit.pending, (state) => {
+				state.deleteVisit = ApiResponse.loading();
+			})
+			.addCase(thunks.deletePregnancyVisit.fulfilled, (state, action) => {
+				state.deleteVisit = ApiResponse.value(action.payload);
+			})
+			.addCase(thunks.deletePregnancyVisit.rejected, (state, action) => {
+				state.deleteVisit = ApiResponse.error(action.payload);
+			})
+			.addCase(thunks.createPregnancyDelivery.pending, (state) => {
+				state.createDelivery = ApiResponse.loading();
+			})
+			.addCase(thunks.createPregnancyDelivery.fulfilled, (state, action) => {
+				state.createDelivery = ApiResponse.value(action.payload);
+			})
+			.addCase(thunks.createPregnancyDelivery.rejected, (state, action) => {
+				state.createDelivery = ApiResponse.error(action.payload);
+			})
+			.addCase(thunks.updatePregnancyDelivery.pending, (state) => {
+				state.updateDelivery = ApiResponse.loading();
+			})
+			.addCase(thunks.updatePregnancyDelivery.fulfilled, (state, action) => {
+				state.updateDelivery = ApiResponse.value(action.payload);
+			})
+			.addCase(thunks.updatePregnancyDelivery.rejected, (state, action) => {
+				state.updateDelivery = ApiResponse.error(action.payload);
+			})
+			.addCase(thunks.getDeliveryTypologies.pending, (state) => {
+				state.deliveryTypologies = ApiResponse.loading();
+			})
+			.addCase(thunks.getDeliveryTypologies.fulfilled, (state, action) => {
+				state.deliveryTypologies = ApiResponse.value(action.payload);
+			})
+			.addCase(thunks.getDeliveryTypologies.rejected, (state, action) => {
+				state.deliveryTypologies = ApiResponse.error(action.payload);
 			}),
 });
 
@@ -173,6 +230,10 @@ export const {
 	getPregnancyVisitByIdReset,
 	createPregnancyVisitReset,
 	updatePregnancyVisitReset,
+	deletePregnancyVisitReset,
+	deletePregnancyReset,
+	createPregnancyDeliveryReset,
+	updatePregnancyDeliveryReset,
 	resetSearchPregnancies,
 	resetPregnancyFormState,
 	resetCurrentPregnancy,

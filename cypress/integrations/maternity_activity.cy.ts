@@ -180,4 +180,61 @@ describe('Maternity Activity specs', () => {
 			.find('tbody tr')
 			.should('have.length', 4);
 	});
+
+	it('should record a delivery with newborn and mark pregnancy as completed', () => {
+		cy.authenticate('/maternity/pregnancies/3019');
+		cy.dataCy('record-delivery-button').should('be.visible').click();
+		cy.url().should('include', '/maternity/pregnancies/3019/delivery/new');
+		cy.dataCy('delivery-form-activity').should('be.visible');
+
+		cy.dataCy('delivery-type-select').select('DT_NORMAL');
+		cy.dataCy('delivery-date').clear().type('2026-10-18T07:40');
+		cy.dataCy('delivery-labor-onset').clear().type('2026-10-17T22:00');
+		cy.dataCy('delivery-rom').clear().type('2026-10-18T04:30');
+		cy.dataCy('delivery-mode-select').select('SVD');
+		cy.dataCy('delivery-perineal').select('FIRST_DEGREE');
+		cy.dataCy('delivery-blood-loss').clear().type('160');
+		cy.dataCy('delivery-placenta-weight').clear().type('520');
+
+		cy.dataCy('newborn-first-name').clear().type('Baby');
+		cy.dataCy('newborn-last-name').clear().type('Ngo Nyemb');
+		cy.dataCy('newborn-birth-date').clear().type('2026-10-18T07:40');
+		cy.dataCy('newborn-birth-weight').clear().type('3150');
+		cy.dataCy('newborn-apgar-1').clear().type('8');
+		cy.dataCy('newborn-apgar-5').clear().type('9');
+
+		cy.dataCy('delivery-father-name').clear().type('Nyemb Jean-Pierre');
+		cy.dataCy('delivery-father-age').clear().type('24');
+		cy.dataCy('delivery-feeding-mode').select('Exclusive breastfeeding');
+		cy.dataCy('delivery-lochia').select('Normal');
+
+		cy.dataCy('delivery-save-button').click();
+		cy.dataCy('approve-dialog').click();
+
+		cy.url().should('include', '/maternity/pregnancies/3019');
+		cy.dataCy('pregnancy-details-delivery-card')
+			.should('contain.text', 'Baby Ngo Nyemb')
+			.and('contain.text', '3150 g');
+	});
+
+	it('should delete a pregnancy visit after confirmation', () => {
+		cy.authenticate('/maternity/pregnancies/3021');
+		cy.dataCy('pregnancy-details-visits-table')
+			.find('tbody tr')
+			.should('have.length', 4);
+		cy.dataCy('pregnancy-details-delete-visit').click();
+		cy.dataCy('approve-dialog').click();
+		cy.dataCy('pregnancy-details-visits-table')
+			.find('tbody tr')
+			.should('have.length', 3);
+	});
+
+	it('should delete a pregnancy from the listing after confirmation', () => {
+		cy.authenticate('/maternity/pregnancies');
+		cy.dataCy('pregnancy-row-3012').should('be.visible');
+		cy.dataCy('row-more-actions-3012').click();
+		cy.dataCy('row-action-delete').click();
+		cy.dataCy('approve-dialog').click();
+		cy.dataCy('pregnancy-row-3012').should('not.exist');
+	});
 });
