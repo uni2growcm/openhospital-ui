@@ -1,7 +1,7 @@
 import AddIcon from '@mui/icons-material/Add';
 import ArrowBackIosNewIcon from '@mui/icons-material/ArrowBackIosNew';
 import CloseIcon from '@mui/icons-material/Close';
-import { CircularProgress } from '@mui/material';
+import { CircularProgress, TextField } from '@mui/material';
 import { type FC, type FormEvent, useEffect, useMemo, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { useNavigate, useParams } from 'react-router-dom';
@@ -573,123 +573,116 @@ export const PregnancyDeliveryFormActivity: FC = () => {
 									</h2>
 
 									<div className="delivery-form__grid delivery-form__grid--4">
-										<div
-											className={`delivery-form__field ${
+										<TextField
+											id="delivery-type"
+											select
+											required
+											fullWidth
+											size="small"
+											variant="outlined"
+											label={t('maternity.delivery_form.fields.delivery_type')}
+											value={values.deliveryTypeCode}
+											onChange={(e) =>
+												updateField('deliveryTypeCode', e.target.value)
+											}
+											error={Boolean(errors.deliveryTypeCode)}
+											helperText={
 												errors.deliveryTypeCode
-													? 'delivery-form__field--error'
-													: ''
-											}`}
+													? t(errors.deliveryTypeCode)
+													: undefined
+											}
+											slotProps={{
+												select: { native: true },
+												htmlInput: { 'data-cy': 'delivery-type-select' },
+												inputLabel: { shrink: true },
+											}}
 										>
-											<label htmlFor="delivery-type">
-												{t('maternity.delivery_form.fields.delivery_type')}
-												<span className="delivery-form__required">*</span>
-											</label>
-											<select
-												id="delivery-type"
-												data-cy="delivery-type-select"
-												value={values.deliveryTypeCode}
-												onChange={(e) =>
-													updateField('deliveryTypeCode', e.target.value)
-												}
-											>
-												<option value="">
-													{t('maternity.delivery_form.select_placeholder')}
+											<option value="">
+												{t('maternity.delivery_form.select_placeholder')}
+											</option>
+											{deliveryTypes.map((dt) => (
+												<option key={dt.code} value={dt.code}>
+													{dt.description}
 												</option>
-												{deliveryTypes.map((dt) => (
-													<option key={dt.code} value={dt.code}>
-														{dt.description}
-													</option>
-												))}
-											</select>
-											{errors.deliveryTypeCode && (
-												<span className="delivery-form__error">
-													{t(errors.deliveryTypeCode)}
-												</span>
-											)}
-										</div>
+											))}
+										</TextField>
 
-										<div
-											className={`delivery-form__field ${
+										<TextField
+											id="delivery-labor-onset"
+											type="datetime-local"
+											fullWidth
+											size="small"
+											variant="outlined"
+											label={t('maternity.delivery_form.fields.labour_onset')}
+											value={values.laborOnsetDateTime}
+											onChange={(e) =>
+												updateField('laborOnsetDateTime', e.target.value)
+											}
+											error={Boolean(errors.laborOnsetDateTime)}
+											helperText={
 												errors.laborOnsetDateTime
-													? 'delivery-form__field--error'
-													: ''
-											}`}
-										>
-											<label htmlFor="delivery-labor-onset">
-												{t('maternity.delivery_form.fields.labour_onset')}
-											</label>
-											<input
-												id="delivery-labor-onset"
-												data-cy="delivery-labor-onset"
-												type="datetime-local"
-												max={maxDateTime}
-												value={values.laborOnsetDateTime}
-												onChange={(e) =>
-													updateField('laborOnsetDateTime', e.target.value)
-												}
-											/>
-											{errors.laborOnsetDateTime && (
-												<span className="delivery-form__error">
-													{t(errors.laborOnsetDateTime)}
-												</span>
-											)}
-										</div>
+													? t(errors.laborOnsetDateTime)
+													: undefined
+											}
+											slotProps={{
+												htmlInput: {
+													max: maxDateTime,
+													'data-cy': 'delivery-labor-onset',
+												},
+												inputLabel: { shrink: true },
+											}}
+										/>
 
-										<div
-											className={`delivery-form__field ${
+										<TextField
+											id="delivery-rom"
+											type="datetime-local"
+											fullWidth
+											size="small"
+											variant="outlined"
+											label={t('maternity.delivery_form.fields.rom')}
+											value={values.ruptureMembranesDateTime}
+											onChange={(e) =>
+												updateField('ruptureMembranesDateTime', e.target.value)
+											}
+											error={Boolean(errors.ruptureMembranesDateTime)}
+											helperText={
 												errors.ruptureMembranesDateTime
-													? 'delivery-form__field--error'
-													: ''
-											}`}
-										>
-											<label htmlFor="delivery-rom">
-												{t('maternity.delivery_form.fields.rom')}
-											</label>
-											<input
-												id="delivery-rom"
-												data-cy="delivery-rom"
-												type="datetime-local"
-												max={maxDateTime}
-												value={values.ruptureMembranesDateTime}
-												onChange={(e) =>
-													updateField(
-														'ruptureMembranesDateTime',
-														e.target.value,
-													)
-												}
-											/>
-											{errors.ruptureMembranesDateTime && (
-												<span className="delivery-form__error">
-													{t(errors.ruptureMembranesDateTime)}
-												</span>
-											)}
-										</div>
+													? t(errors.ruptureMembranesDateTime)
+													: undefined
+											}
+											slotProps={{
+												htmlInput: {
+													max: maxDateTime,
+													'data-cy': 'delivery-rom',
+												},
+												inputLabel: { shrink: true },
+											}}
+										/>
 
-										<div
-											className={`delivery-form__field ${
-												errors.deliveryDate ? 'delivery-form__field--error' : ''
-											}`}
-										>
-											<label htmlFor="delivery-date">
-												{t('maternity.delivery_form.fields.delivery_date')}
-												<span className="delivery-form__required">*</span>
-											</label>
-											<input
-												id="delivery-date"
-												data-cy="delivery-date"
-												type="datetime-local"
-												max={maxDateTime}
-												value={values.deliveryDate}
-												onChange={(e) =>
-													updateField('deliveryDate', e.target.value)
-												}
-											/>
-											{errors.deliveryDate && (
-												<span className="delivery-form__error">
-													{t(errors.deliveryDate)}
-												</span>
-											)}
-										</div>
+										<TextField
+											id="delivery-date"
+											type="datetime-local"
+											required
+											fullWidth
+											size="small"
+											variant="outlined"
+											label={t('maternity.delivery_form.fields.delivery_date')}
+											value={values.deliveryDate}
+											onChange={(e) =>
+												updateField('deliveryDate', e.target.value)
+											}
+											error={Boolean(errors.deliveryDate)}
+											helperText={
+												errors.deliveryDate ? t(errors.deliveryDate) : undefined
+											}
+											slotProps={{
+												htmlInput: {
+													max: maxDateTime,
+													'data-cy': 'delivery-date',
+												},
+												inputLabel: { shrink: true },
+											}}
+										/>
 									</div>
 
 									{(laborDuration || romDuration) && (
@@ -733,218 +726,231 @@ export const PregnancyDeliveryFormActivity: FC = () => {
 									)}
 
 									<div className="delivery-form__grid delivery-form__grid--2">
-										<div className="delivery-form__field">
-											<label htmlFor="delivery-mode">
-												{t('maternity.delivery_form.fields.delivery_mode')}
-											</label>
-											<select
-												id="delivery-mode"
-												data-cy="delivery-mode-select"
-												value={values.deliveryMode}
-												onChange={(e) =>
-													updateField(
-														'deliveryMode',
-														e.target
-															.value as PregnancyDeliveryDTODeliveryModeEnum,
-													)
-												}
-											>
-												{DELIVERY_MODES.map((mode) => (
-													<option key={mode.value} value={mode.value}>
-														{t(mode.labelKey)}
-													</option>
-												))}
-											</select>
-										</div>
+										<TextField
+											id="delivery-mode"
+											select
+											fullWidth
+											size="small"
+											variant="outlined"
+											label={t('maternity.delivery_form.fields.delivery_mode')}
+											value={values.deliveryMode}
+											onChange={(e) =>
+												updateField(
+													'deliveryMode',
+													e.target.value as PregnancyDeliveryDTODeliveryModeEnum,
+												)
+											}
+											slotProps={{
+												select: { native: true },
+												htmlInput: { 'data-cy': 'delivery-mode-select' },
+												inputLabel: { shrink: true },
+											}}
+										>
+											{DELIVERY_MODES.map((mode) => (
+												<option key={mode.value} value={mode.value}>
+													{t(mode.labelKey)}
+												</option>
+											))}
+										</TextField>
 
-										<div className="delivery-form__field">
-											<label htmlFor="delivery-indication">
-												{t('maternity.delivery_form.fields.indication')}
-											</label>
-											<input
-												id="delivery-indication"
-												data-cy="delivery-indication"
-												type="text"
-												value={values.indication}
-												onChange={(e) =>
-													updateField('indication', e.target.value)
-												}
-											/>
-										</div>
+										<TextField
+											id="delivery-indication"
+											fullWidth
+											size="small"
+											variant="outlined"
+											label={t('maternity.delivery_form.fields.indication')}
+											value={values.indication}
+											onChange={(e) =>
+												updateField('indication', e.target.value)
+											}
+											slotProps={{
+												htmlInput: { 'data-cy': 'delivery-indication' },
+											}}
+										/>
 									</div>
 
 									<div className="delivery-form__grid delivery-form__grid--4">
-										<div className="delivery-form__field">
-											<label htmlFor="delivery-anesthesia">
-												{t('maternity.delivery_form.fields.anesthesia')}
-											</label>
-											<select
-												id="delivery-anesthesia"
-												data-cy="delivery-anesthesia"
-												value={values.anesthesiaUsed}
-												onChange={(e) =>
-													updateField('anesthesiaUsed', e.target.value)
-												}
-											>
-												<option value="">
-													{t('maternity.delivery_form.select_placeholder')}
-												</option>
-												{ANESTHESIA_OPTIONS.map((opt) => (
-													<option key={opt.value} value={opt.value}>
-														{t(opt.labelKey)}
-													</option>
-												))}
-											</select>
-										</div>
-
-										<div className="delivery-form__field">
-											<label htmlFor="delivery-perineal">
-												{t('maternity.delivery_form.fields.perineal_integrity')}
-											</label>
-											<select
-												id="delivery-perineal"
-												data-cy="delivery-perineal"
-												value={values.perinealIntegrity}
-												onChange={(e) =>
-													updateField(
-														'perinealIntegrity',
-														e.target
-															.value as PregnancyDeliveryDTOPerinealIntegrityEnum | '',
-													)
-												}
-											>
-												<option value="">
-													{t('maternity.delivery_form.select_placeholder')}
-												</option>
-												{PERINEAL_OPTIONS.map((opt) => (
-													<option key={opt.value} value={opt.value}>
-														{t(opt.labelKey)}
-													</option>
-												))}
-											</select>
-										</div>
-
-										<div
-											className={`delivery-form__field ${
-												errors.estimatedBloodLoss
-													? 'delivery-form__field--error'
-													: ''
-											}`}
+										<TextField
+											id="delivery-anesthesia"
+											select
+											fullWidth
+											size="small"
+											variant="outlined"
+											label={t('maternity.delivery_form.fields.anesthesia')}
+											value={values.anesthesiaUsed}
+											onChange={(e) =>
+												updateField('anesthesiaUsed', e.target.value)
+											}
+											slotProps={{
+												select: { native: true },
+												htmlInput: { 'data-cy': 'delivery-anesthesia' },
+												inputLabel: { shrink: true },
+											}}
 										>
-											<label htmlFor="delivery-blood-loss">
-												{t('maternity.delivery_form.fields.blood_loss')}
-											</label>
-											<div className="delivery-form__input-unit">
-												<input
-													id="delivery-blood-loss"
-													data-cy="delivery-blood-loss"
-													type="number"
-													min={0}
-													value={values.estimatedBloodLoss}
-													onChange={(e) =>
-														updateField('estimatedBloodLoss', e.target.value)
-													}
-												/>
-												<span>ml</span>
-											</div>
-											{errors.estimatedBloodLoss ? (
-												<span className="delivery-form__error">
-													{t(errors.estimatedBloodLoss)}
-												</span>
-											) : (
-												<span
-													className={`delivery-form__helper ${
-														isPph ? 'delivery-form__helper--warning' : ''
-													}`}
-												>
-													{t('maternity.delivery_form.pph_hint')}
-												</span>
-											)}
-										</div>
+											<option value="">
+												{t('maternity.delivery_form.select_placeholder')}
+											</option>
+											{ANESTHESIA_OPTIONS.map((opt) => (
+												<option key={opt.value} value={opt.value}>
+													{t(opt.labelKey)}
+												</option>
+											))}
+										</TextField>
 
-										<div className="delivery-form__field">
-											<label htmlFor="delivery-clinician">
-												{t('maternity.delivery_form.fields.clinician')}
-											</label>
-											<input
-												id="delivery-clinician"
-												data-cy="delivery-clinician"
-												type="text"
-												value={values.attendingClinicianId}
-												onChange={(e) =>
-													updateField('attendingClinicianId', e.target.value)
-												}
-											/>
-										</div>
+										<TextField
+											id="delivery-perineal"
+											select
+											fullWidth
+											size="small"
+											variant="outlined"
+											label={t(
+												'maternity.delivery_form.fields.perineal_integrity',
+											)}
+											value={values.perinealIntegrity}
+											onChange={(e) =>
+												updateField(
+													'perinealIntegrity',
+													e.target
+														.value as PregnancyDeliveryDTOPerinealIntegrityEnum | '',
+												)
+											}
+											slotProps={{
+												select: { native: true },
+												htmlInput: { 'data-cy': 'delivery-perineal' },
+												inputLabel: { shrink: true },
+											}}
+										>
+											<option value="">
+												{t('maternity.delivery_form.select_placeholder')}
+											</option>
+											{PERINEAL_OPTIONS.map((opt) => (
+												<option key={opt.value} value={opt.value}>
+													{t(opt.labelKey)}
+												</option>
+											))}
+										</TextField>
+
+										<TextField
+											id="delivery-blood-loss"
+											type="number"
+											fullWidth
+											size="small"
+											variant="outlined"
+											label={`${t('maternity.delivery_form.fields.blood_loss')} (ml)`}
+											value={values.estimatedBloodLoss}
+											onChange={(e) =>
+												updateField('estimatedBloodLoss', e.target.value)
+											}
+											error={Boolean(errors.estimatedBloodLoss)}
+											helperText={
+												errors.estimatedBloodLoss ? (
+													t(errors.estimatedBloodLoss)
+												) : (
+													<span
+														className={
+															isPph ? 'delivery-form__helper--warning' : ''
+														}
+													>
+														{t('maternity.delivery_form.pph_hint')}
+													</span>
+												)
+											}
+											slotProps={{
+												htmlInput: {
+													min: 0,
+													'data-cy': 'delivery-blood-loss',
+												},
+											}}
+										/>
+
+										<TextField
+											id="delivery-clinician"
+											fullWidth
+											size="small"
+											variant="outlined"
+											label={t('maternity.delivery_form.fields.clinician')}
+											value={values.attendingClinicianId}
+											onChange={(e) =>
+												updateField('attendingClinicianId', e.target.value)
+											}
+											slotProps={{
+												htmlInput: { 'data-cy': 'delivery-clinician' },
+											}}
+										/>
 									</div>
 
 									<div className="delivery-form__grid delivery-form__grid--3">
-										<div className="delivery-form__field">
-											<label htmlFor="delivery-placenta-complete">
-												{t('maternity.delivery_form.fields.placenta_complete')}
-											</label>
-											<select
-												id="delivery-placenta-complete"
-												data-cy="delivery-placenta-complete"
-												value={values.placentaComplete ? 'YES' : 'NO'}
-												onChange={(e) =>
-													updateField(
-														'placentaComplete',
-														e.target.value === 'YES',
-													)
-												}
-											>
-												<option value="YES">{t('common.yes')}</option>
-												<option value="NO">{t('common.no')}</option>
-											</select>
-										</div>
-
-										<div
-											className={`delivery-form__field ${
-												errors.placentaWeight
-													? 'delivery-form__field--error'
-													: ''
-											}`}
-										>
-											<label htmlFor="delivery-placenta-weight">
-												{t('maternity.delivery_form.fields.placenta_weight')}
-											</label>
-											<div className="delivery-form__input-unit">
-												<input
-													id="delivery-placenta-weight"
-													data-cy="delivery-placenta-weight"
-													type="number"
-													min={0}
-													value={values.placentaWeight}
-													onChange={(e) =>
-														updateField('placentaWeight', e.target.value)
-													}
-												/>
-												<span>g</span>
-											</div>
-											{errors.placentaWeight && (
-												<span className="delivery-form__error">
-													{t(errors.placentaWeight)}
-												</span>
+										<TextField
+											id="delivery-placenta-complete"
+											select
+											fullWidth
+											size="small"
+											variant="outlined"
+											label={t(
+												'maternity.delivery_form.fields.placenta_complete',
 											)}
-										</div>
+											value={values.placentaComplete ? 'YES' : 'NO'}
+											onChange={(e) =>
+												updateField(
+													'placentaComplete',
+													e.target.value === 'YES',
+												)
+											}
+											slotProps={{
+												select: { native: true },
+												htmlInput: { 'data-cy': 'delivery-placenta-complete' },
+												inputLabel: { shrink: true },
+											}}
+										>
+											<option value="YES">{t('common.yes')}</option>
+											<option value="NO">{t('common.no')}</option>
+										</TextField>
 
-										<div className="delivery-form__field">
-											<label htmlFor="delivery-mother-alive">
-												{t('maternity.delivery_form.fields.mother_alive')}
-											</label>
-											<select
-												id="delivery-mother-alive"
-												data-cy="delivery-mother-alive"
-												value={values.motherAlive ? 'YES' : 'NO'}
-												onChange={(e) =>
-													updateField('motherAlive', e.target.value === 'YES')
-												}
-											>
-												<option value="YES">{t('common.yes')}</option>
-												<option value="NO">{t('common.no')}</option>
-											</select>
-										</div>
+										<TextField
+											id="delivery-placenta-weight"
+											type="number"
+											fullWidth
+											size="small"
+											variant="outlined"
+											label={`${t('maternity.delivery_form.fields.placenta_weight')} (g)`}
+											value={values.placentaWeight}
+											onChange={(e) =>
+												updateField('placentaWeight', e.target.value)
+											}
+											error={Boolean(errors.placentaWeight)}
+											helperText={
+												errors.placentaWeight
+													? t(errors.placentaWeight)
+													: undefined
+											}
+											slotProps={{
+												htmlInput: {
+													min: 0,
+													'data-cy': 'delivery-placenta-weight',
+												},
+											}}
+										/>
+
+										<TextField
+											id="delivery-mother-alive"
+											select
+											fullWidth
+											size="small"
+											variant="outlined"
+											label={t('maternity.delivery_form.fields.mother_alive')}
+											value={values.motherAlive ? 'YES' : 'NO'}
+											onChange={(e) =>
+												updateField('motherAlive', e.target.value === 'YES')
+											}
+											slotProps={{
+												select: { native: true },
+												htmlInput: { 'data-cy': 'delivery-mother-alive' },
+												inputLabel: { shrink: true },
+											}}
+										>
+											<option value="YES">{t('common.yes')}</option>
+											<option value="NO">{t('common.no')}</option>
+										</TextField>
 									</div>
 								</section>
 
@@ -1014,228 +1020,216 @@ export const PregnancyDeliveryFormActivity: FC = () => {
 									{activeNewborn && (
 										<>
 											<div className="delivery-form__grid delivery-form__grid--4">
-												<div
-													className={`delivery-form__field ${
+												<TextField
+													id="nb-first-name"
+													required
+													fullWidth
+													size="small"
+													variant="outlined"
+													label={t('maternity.delivery_form.fields.first_name')}
+													value={activeNewborn.firstName}
+													onChange={(e) =>
+														updateNewbornField(
+															activeNewbornIdx,
+															'firstName',
+															e.target.value,
+														)
+													}
+													error={Boolean(activeNbErrors.firstName)}
+													helperText={
 														activeNbErrors.firstName
-															? 'delivery-form__field--error'
-															: ''
-													}`}
-												>
-													<label htmlFor="nb-first-name">
-														{t('maternity.delivery_form.fields.first_name')}
-														<span className="delivery-form__required">*</span>
-													</label>
-													<input
-														id="nb-first-name"
-														data-cy="newborn-first-name"
-														type="text"
-														value={activeNewborn.firstName}
-														onChange={(e) =>
-															updateNewbornField(
-																activeNewbornIdx,
-																'firstName',
-																e.target.value,
-															)
-														}
-													/>
-													{activeNbErrors.firstName && (
-														<span className="delivery-form__error">
-															{t(activeNbErrors.firstName)}
-														</span>
-													)}
-												</div>
+															? t(activeNbErrors.firstName)
+															: undefined
+													}
+													slotProps={{
+														htmlInput: { 'data-cy': 'newborn-first-name' },
+													}}
+												/>
 
-												<div
-													className={`delivery-form__field ${
+												<TextField
+													id="nb-last-name"
+													required
+													fullWidth
+													size="small"
+													variant="outlined"
+													label={t('maternity.delivery_form.fields.last_name')}
+													value={activeNewborn.secondName}
+													onChange={(e) =>
+														updateNewbornField(
+															activeNewbornIdx,
+															'secondName',
+															e.target.value,
+														)
+													}
+													error={Boolean(activeNbErrors.secondName)}
+													helperText={
 														activeNbErrors.secondName
-															? 'delivery-form__field--error'
-															: ''
-													}`}
+															? t(activeNbErrors.secondName)
+															: undefined
+													}
+													slotProps={{
+														htmlInput: { 'data-cy': 'newborn-last-name' },
+													}}
+												/>
+
+												<TextField
+													id="nb-sex"
+													select
+													required
+													fullWidth
+													size="small"
+													variant="outlined"
+													label={t('maternity.delivery_form.fields.sex')}
+													value={activeNewborn.babySex}
+													onChange={(e) =>
+														updateNewbornField(
+															activeNewbornIdx,
+															'babySex',
+															e.target.value as 'F' | 'M',
+														)
+													}
+													slotProps={{
+														select: { native: true },
+														htmlInput: { 'data-cy': 'newborn-sex' },
+														inputLabel: { shrink: true },
+													}}
 												>
-													<label htmlFor="nb-last-name">
-														{t('maternity.delivery_form.fields.last_name')}
-														<span className="delivery-form__required">*</span>
-													</label>
-													<input
-														id="nb-last-name"
-														data-cy="newborn-last-name"
-														type="text"
-														value={activeNewborn.secondName}
-														onChange={(e) =>
-															updateNewbornField(
-																activeNewbornIdx,
-																'secondName',
-																e.target.value,
-															)
-														}
-													/>
-													{activeNbErrors.secondName && (
-														<span className="delivery-form__error">
-															{t(activeNbErrors.secondName)}
-														</span>
-													)}
-												</div>
+													<option value="F">{t('common.female')}</option>
+													<option value="M">{t('common.male')}</option>
+												</TextField>
 
-												<div className="delivery-form__field">
-													<label htmlFor="nb-sex">
-														{t('maternity.delivery_form.fields.sex')}
-														<span className="delivery-form__required">*</span>
-													</label>
-													<select
-														id="nb-sex"
-														data-cy="newborn-sex"
-														value={activeNewborn.babySex}
-														onChange={(e) =>
-															updateNewbornField(
-																activeNewbornIdx,
-																'babySex',
-																e.target.value as 'F' | 'M',
-															)
-														}
-													>
-														<option value="F">{t('common.female')}</option>
-														<option value="M">{t('common.male')}</option>
-													</select>
-												</div>
-
-												<div
-													className={`delivery-form__field ${
+												<TextField
+													id="nb-birth-date"
+													type="datetime-local"
+													required
+													fullWidth
+													size="small"
+													variant="outlined"
+													label={t('maternity.delivery_form.fields.birth_date')}
+													value={activeNewborn.birthDate}
+													onChange={(e) =>
+														updateNewbornField(
+															activeNewbornIdx,
+															'birthDate',
+															e.target.value,
+														)
+													}
+													error={Boolean(activeNbErrors.birthDate)}
+													helperText={
 														activeNbErrors.birthDate
-															? 'delivery-form__field--error'
-															: ''
-													}`}
-												>
-													<label htmlFor="nb-birth-date">
-														{t('maternity.delivery_form.fields.birth_date')}
-														<span className="delivery-form__required">*</span>
-													</label>
-													<input
-														id="nb-birth-date"
-														data-cy="newborn-birth-date"
-														type="datetime-local"
-														max={maxDateTime}
-														value={activeNewborn.birthDate}
-														onChange={(e) =>
-															updateNewbornField(
-																activeNewbornIdx,
-																'birthDate',
-																e.target.value,
-															)
-														}
-													/>
-													{activeNbErrors.birthDate && (
-														<span className="delivery-form__error">
-															{t(activeNbErrors.birthDate)}
-														</span>
-													)}
-												</div>
+															? t(activeNbErrors.birthDate)
+															: undefined
+													}
+													slotProps={{
+														htmlInput: {
+															max: maxDateTime,
+															'data-cy': 'newborn-birth-date',
+														},
+														inputLabel: { shrink: true },
+													}}
+												/>
 											</div>
 
 											<div className="delivery-form__grid delivery-form__grid--4">
-												<div
-													className={`delivery-form__field ${
+												<TextField
+													id="nb-weight"
+													type="number"
+													required
+													fullWidth
+													size="small"
+													variant="outlined"
+													label={`${t('maternity.delivery_form.fields.birth_weight')} (g)`}
+													value={activeNewborn.birthWeight}
+													onChange={(e) =>
+														updateNewbornField(
+															activeNewbornIdx,
+															'birthWeight',
+															e.target.value,
+														)
+													}
+													error={Boolean(activeNbErrors.birthWeight)}
+													helperText={
 														activeNbErrors.birthWeight
-															? 'delivery-form__field--error'
-															: ''
-													}`}
-												>
-													<label htmlFor="nb-weight">
-														{t('maternity.delivery_form.fields.birth_weight')}
-														<span className="delivery-form__required">*</span>
-													</label>
-													<div className="delivery-form__input-unit">
-														<input
-															id="nb-weight"
-															data-cy="newborn-birth-weight"
-															type="number"
-															min={1}
-															step="1"
-															value={activeNewborn.birthWeight}
-															onChange={(e) =>
-																updateNewbornField(
-																	activeNewbornIdx,
-																	'birthWeight',
-																	e.target.value,
-																)
-															}
-														/>
-														<span>g</span>
-													</div>
-													{activeNbErrors.birthWeight && (
-														<span className="delivery-form__error">
-															{t(activeNbErrors.birthWeight)}
-														</span>
+															? t(activeNbErrors.birthWeight)
+															: undefined
+													}
+													slotProps={{
+														htmlInput: {
+															min: 1,
+															step: '1',
+															'data-cy': 'newborn-birth-weight',
+														},
+													}}
+												/>
+
+												<TextField
+													id="nb-length"
+													type="number"
+													fullWidth
+													size="small"
+													variant="outlined"
+													label={`${t('maternity.delivery_form.fields.birth_length')} (cm)`}
+													value={activeNewborn.birthLength}
+													onChange={(e) =>
+														updateNewbornField(
+															activeNewbornIdx,
+															'birthLength',
+															e.target.value,
+														)
+													}
+													slotProps={{
+														htmlInput: {
+															min: 0,
+															step: '0.1',
+															'data-cy': 'newborn-birth-length',
+														},
+													}}
+												/>
+
+												<TextField
+													id="nb-head-circ"
+													type="number"
+													fullWidth
+													size="small"
+													variant="outlined"
+													label={`${t('maternity.delivery_form.fields.head_circumference')} (cm)`}
+													value={activeNewborn.headCircumference}
+													onChange={(e) =>
+														updateNewbornField(
+															activeNewbornIdx,
+															'headCircumference',
+															e.target.value,
+														)
+													}
+													slotProps={{
+														htmlInput: {
+															min: 0,
+															step: '0.1',
+															'data-cy': 'newborn-head-circumference',
+														},
+													}}
+												/>
+
+												<TextField
+													id="nb-birth-order"
+													fullWidth
+													size="small"
+													variant="outlined"
+													label={t(
+														'maternity.delivery_form.fields.birth_order',
 													)}
-												</div>
-
-												<div className="delivery-form__field">
-													<label htmlFor="nb-length">
-														{t('maternity.delivery_form.fields.birth_length')}
-													</label>
-													<div className="delivery-form__input-unit">
-														<input
-															id="nb-length"
-															data-cy="newborn-birth-length"
-															type="number"
-															min={0}
-															step="0.1"
-															value={activeNewborn.birthLength}
-															onChange={(e) =>
-																updateNewbornField(
-																	activeNewbornIdx,
-																	'birthLength',
-																	e.target.value,
-																)
-															}
-														/>
-														<span>cm</span>
-													</div>
-												</div>
-
-												<div className="delivery-form__field">
-													<label htmlFor="nb-head-circ">
-														{t(
-															'maternity.delivery_form.fields.head_circumference',
-														)}
-													</label>
-													<div className="delivery-form__input-unit">
-														<input
-															id="nb-head-circ"
-															data-cy="newborn-head-circumference"
-															type="number"
-															min={0}
-															step="0.1"
-															value={activeNewborn.headCircumference}
-															onChange={(e) =>
-																updateNewbornField(
-																	activeNewbornIdx,
-																	'headCircumference',
-																	e.target.value,
-																)
-															}
-														/>
-														<span>cm</span>
-													</div>
-												</div>
-
-												<div className="delivery-form__field">
-													<label htmlFor="nb-birth-order">
-														{t('maternity.delivery_form.fields.birth_order')}
-													</label>
-													<input
-														id="nb-birth-order"
-														data-cy="newborn-birth-order"
-														type="text"
-														value={activeNewborn.birthOrder}
-														onChange={(e) =>
-															updateNewbornField(
-																activeNewbornIdx,
-																'birthOrder',
-																e.target.value,
-															)
-														}
-													/>
-												</div>
+													value={activeNewborn.birthOrder}
+													onChange={(e) =>
+														updateNewbornField(
+															activeNewbornIdx,
+															'birthOrder',
+															e.target.value,
+														)
+													}
+													slotProps={{
+														htmlInput: { 'data-cy': 'newborn-birth-order' },
+													}}
+												/>
 											</div>
 
 											<div className="delivery-form__apgar-layout">
@@ -1244,54 +1238,54 @@ export const PregnancyDeliveryFormActivity: FC = () => {
 														{t('maternity.delivery_form.fields.apgar_score')}
 													</span>
 													<div className="delivery-form__apgar-inputs">
-														<div
-															className={`delivery-form__field ${
-																activeNbErrors.apgarScore1Min
-																	? 'delivery-form__field--error'
-																	: ''
-															}`}
-														>
-															<label htmlFor="nb-apgar-1">1 min</label>
-															<input
-																id="nb-apgar-1"
-																data-cy="newborn-apgar-1"
-																type="number"
-																min={0}
-																max={10}
-																value={activeNewborn.apgarScore1Min}
-																onChange={(e) =>
-																	updateNewbornField(
-																		activeNewbornIdx,
-																		'apgarScore1Min',
-																		e.target.value,
-																	)
-																}
-															/>
-														</div>
-														<div
-															className={`delivery-form__field ${
-																activeNbErrors.apgarScore5Min
-																	? 'delivery-form__field--error'
-																	: ''
-															}`}
-														>
-															<label htmlFor="nb-apgar-5">5 min</label>
-															<input
-																id="nb-apgar-5"
-																data-cy="newborn-apgar-5"
-																type="number"
-																min={0}
-																max={10}
-																value={activeNewborn.apgarScore5Min}
-																onChange={(e) =>
-																	updateNewbornField(
-																		activeNewbornIdx,
-																		'apgarScore5Min',
-																		e.target.value,
-																	)
-																}
-															/>
-														</div>
+														<TextField
+															id="nb-apgar-1"
+															type="number"
+															fullWidth
+															size="small"
+															variant="outlined"
+															label="1 min"
+															value={activeNewborn.apgarScore1Min}
+															onChange={(e) =>
+																updateNewbornField(
+																	activeNewbornIdx,
+																	'apgarScore1Min',
+																	e.target.value,
+																)
+															}
+															error={Boolean(activeNbErrors.apgarScore1Min)}
+															slotProps={{
+																htmlInput: {
+																	min: 0,
+																	max: 10,
+																	'data-cy': 'newborn-apgar-1',
+																},
+															}}
+														/>
+														<TextField
+															id="nb-apgar-5"
+															type="number"
+															fullWidth
+															size="small"
+															variant="outlined"
+															label="5 min"
+															value={activeNewborn.apgarScore5Min}
+															onChange={(e) =>
+																updateNewbornField(
+																	activeNewbornIdx,
+																	'apgarScore5Min',
+																	e.target.value,
+																)
+															}
+															error={Boolean(activeNbErrors.apgarScore5Min)}
+															slotProps={{
+																htmlInput: {
+																	min: 0,
+																	max: 10,
+																	'data-cy': 'newborn-apgar-5',
+																},
+															}}
+														/>
 													</div>
 													{(activeNbErrors.apgarScore1Min ||
 														activeNbErrors.apgarScore5Min) && (
@@ -1309,150 +1303,169 @@ export const PregnancyDeliveryFormActivity: FC = () => {
 												</div>
 
 												<div className="delivery-form__grid delivery-form__grid--2">
-													<div className="delivery-form__field">
-														<label htmlFor="nb-cry-time">
-															{t('maternity.delivery_form.fields.cry_time')}
-														</label>
-														<select
-															id="nb-cry-time"
-															data-cy="newborn-cry-time"
-															value={activeNewborn.cryTime}
-															onChange={(e) =>
-																updateNewbornField(
-																	activeNewbornIdx,
-																	'cryTime',
-																	e.target.value as NewbornDTOCryTimeEnum,
-																)
-															}
-														>
-															{CRY_TIME_OPTIONS.map((opt) => (
-																<option key={opt.value} value={opt.value}>
-																	{t(opt.labelKey)}
-																</option>
-															))}
-														</select>
-													</div>
+													<TextField
+														id="nb-cry-time"
+														select
+														fullWidth
+														size="small"
+														variant="outlined"
+														label={t('maternity.delivery_form.fields.cry_time')}
+														value={activeNewborn.cryTime}
+														onChange={(e) =>
+															updateNewbornField(
+																activeNewbornIdx,
+																'cryTime',
+																e.target.value as NewbornDTOCryTimeEnum,
+															)
+														}
+														slotProps={{
+															select: { native: true },
+															htmlInput: { 'data-cy': 'newborn-cry-time' },
+															inputLabel: { shrink: true },
+														}}
+													>
+														{CRY_TIME_OPTIONS.map((opt) => (
+															<option key={opt.value} value={opt.value}>
+																{t(opt.labelKey)}
+															</option>
+														))}
+													</TextField>
 
-													<div className="delivery-form__field">
-														<label htmlFor="nb-neonatal-status">
-															{t(
-																'maternity.delivery_form.fields.neonatal_status',
-															)}
-														</label>
-														<select
-															id="nb-neonatal-status"
-															data-cy="newborn-neonatal-status"
-															value={activeNewborn.neonatalStatus}
-															onChange={(e) =>
-																updateNewbornField(
-																	activeNewbornIdx,
-																	'neonatalStatus',
-																	e.target
-																		.value as NewbornDTONeonatalStatusEnum,
-																)
-															}
-														>
-															{NEONATAL_STATUS_OPTIONS.map((opt) => (
-																<option key={opt.value} value={opt.value}>
-																	{t(opt.labelKey)}
-																</option>
-															))}
-														</select>
-													</div>
+													<TextField
+														id="nb-neonatal-status"
+														select
+														fullWidth
+														size="small"
+														variant="outlined"
+														label={t(
+															'maternity.delivery_form.fields.neonatal_status',
+														)}
+														value={activeNewborn.neonatalStatus}
+														onChange={(e) =>
+															updateNewbornField(
+																activeNewbornIdx,
+																'neonatalStatus',
+																e.target.value as NewbornDTONeonatalStatusEnum,
+															)
+														}
+														slotProps={{
+															select: { native: true },
+															htmlInput: {
+																'data-cy': 'newborn-neonatal-status',
+															},
+															inputLabel: { shrink: true },
+														}}
+													>
+														{NEONATAL_STATUS_OPTIONS.map((opt) => (
+															<option key={opt.value} value={opt.value}>
+																{t(opt.labelKey)}
+															</option>
+														))}
+													</TextField>
 
-													<div className="delivery-form__field">
-														<label htmlFor="nb-resuscitation">
-															{t(
-																'maternity.delivery_form.fields.resuscitation',
-															)}
-														</label>
-														<select
-															id="nb-resuscitation"
-															data-cy="newborn-resuscitation"
-															value={
-																activeNewborn.resuscitationRequired
-																	? 'YES'
-																	: 'NO'
-															}
-															onChange={(e) =>
-																updateNewbornField(
-																	activeNewbornIdx,
-																	'resuscitationRequired',
-																	e.target.value === 'YES',
-																)
-															}
-														>
-															<option value="NO">{t('common.no')}</option>
-															<option value="YES">{t('common.yes')}</option>
-														</select>
-													</div>
+													<TextField
+														id="nb-resuscitation"
+														select
+														fullWidth
+														size="small"
+														variant="outlined"
+														label={t(
+															'maternity.delivery_form.fields.resuscitation',
+														)}
+														value={
+															activeNewborn.resuscitationRequired ? 'YES' : 'NO'
+														}
+														onChange={(e) =>
+															updateNewbornField(
+																activeNewbornIdx,
+																'resuscitationRequired',
+																e.target.value === 'YES',
+															)
+														}
+														slotProps={{
+															select: { native: true },
+															htmlInput: { 'data-cy': 'newborn-resuscitation' },
+															inputLabel: { shrink: true },
+														}}
+													>
+														<option value="NO">{t('common.no')}</option>
+														<option value="YES">{t('common.yes')}</option>
+													</TextField>
 
-													<div className="delivery-form__field">
-														<label htmlFor="nb-hiv-status">
-															{t('maternity.delivery_form.fields.hiv_status')}
-														</label>
-														<select
-															id="nb-hiv-status"
-															data-cy="newborn-hiv-status"
-															value={activeNewborn.hivStatus}
-															onChange={(e) =>
-																updateNewbornField(
-																	activeNewbornIdx,
-																	'hivStatus',
-																	e.target.value as NewbornDTOHivStatusEnum,
-																)
-															}
-														>
-															{HIV_STATUS_OPTIONS.map((opt) => (
-																<option key={opt.value} value={opt.value}>
-																	{t(opt.labelKey)}
-																</option>
-															))}
-														</select>
-													</div>
+													<TextField
+														id="nb-hiv-status"
+														select
+														fullWidth
+														size="small"
+														variant="outlined"
+														label={t(
+															'maternity.delivery_form.fields.hiv_status',
+														)}
+														value={activeNewborn.hivStatus}
+														onChange={(e) =>
+															updateNewbornField(
+																activeNewbornIdx,
+																'hivStatus',
+																e.target.value as NewbornDTOHivStatusEnum,
+															)
+														}
+														slotProps={{
+															select: { native: true },
+															htmlInput: { 'data-cy': 'newborn-hiv-status' },
+															inputLabel: { shrink: true },
+														}}
+													>
+														{HIV_STATUS_OPTIONS.map((opt) => (
+															<option key={opt.value} value={opt.value}>
+																{t(opt.labelKey)}
+															</option>
+														))}
+													</TextField>
 												</div>
 											</div>
 
 											<div className="delivery-form__grid delivery-form__grid--2">
-												<div className="delivery-form__field">
-													<label htmlFor="nb-complication">
-														{t('maternity.delivery_form.fields.complication')}
-													</label>
-													<input
-														id="nb-complication"
-														data-cy="newborn-complication"
-														type="text"
-														value={activeNewborn.complication}
-														onChange={(e) =>
-															updateNewbornField(
-																activeNewbornIdx,
-																'complication',
-																e.target.value,
-															)
-														}
-													/>
-												</div>
+												<TextField
+													id="nb-complication"
+													fullWidth
+													size="small"
+													variant="outlined"
+													label={t(
+														'maternity.delivery_form.fields.complication',
+													)}
+													value={activeNewborn.complication}
+													onChange={(e) =>
+														updateNewbornField(
+															activeNewbornIdx,
+															'complication',
+															e.target.value,
+														)
+													}
+													slotProps={{
+														htmlInput: { 'data-cy': 'newborn-complication' },
+													}}
+												/>
 
-												<div className="delivery-form__field">
-													<label htmlFor="nb-anomalies">
-														{t(
-															'maternity.delivery_form.fields.congenital_anomalies',
-														)}
-													</label>
-													<input
-														id="nb-anomalies"
-														data-cy="newborn-anomalies"
-														type="text"
-														value={activeNewborn.congenitalAnomalies}
-														onChange={(e) =>
-															updateNewbornField(
-																activeNewbornIdx,
-																'congenitalAnomalies',
-																e.target.value,
-															)
-														}
-													/>
-												</div>
+												<TextField
+													id="nb-anomalies"
+													fullWidth
+													size="small"
+													variant="outlined"
+													label={t(
+														'maternity.delivery_form.fields.congenital_anomalies',
+													)}
+													value={activeNewborn.congenitalAnomalies}
+													onChange={(e) =>
+														updateNewbornField(
+															activeNewbornIdx,
+															'congenitalAnomalies',
+															e.target.value,
+														)
+													}
+													slotProps={{
+														htmlInput: { 'data-cy': 'newborn-anomalies' },
+													}}
+												/>
 											</div>
 										</>
 									)}
@@ -1472,110 +1485,114 @@ export const PregnancyDeliveryFormActivity: FC = () => {
 									</h2>
 
 									<div className="delivery-form__grid delivery-form__grid--4">
-										<div className="delivery-form__field">
-											<label htmlFor="father-name">
-												{t('maternity.delivery_form.fields.father_name')}
-											</label>
-											<input
-												id="father-name"
-												data-cy="delivery-father-name"
-												type="text"
-												value={values.fatherName}
-												onChange={(e) =>
-													updateField('fatherName', e.target.value)
-												}
-											/>
-										</div>
+										<TextField
+											id="father-name"
+											fullWidth
+											size="small"
+											variant="outlined"
+											label={t('maternity.delivery_form.fields.father_name')}
+											value={values.fatherName}
+											onChange={(e) =>
+												updateField('fatherName', e.target.value)
+											}
+											slotProps={{
+												htmlInput: { 'data-cy': 'delivery-father-name' },
+											}}
+										/>
 
-										<div
-											className={`delivery-form__field ${
-												errors.fatherAge ? 'delivery-form__field--error' : ''
-											}`}
+										<TextField
+											id="father-age"
+											type="number"
+											fullWidth
+											size="small"
+											variant="outlined"
+											label={t('maternity.delivery_form.fields.father_age')}
+											value={values.fatherAge}
+											onChange={(e) => updateField('fatherAge', e.target.value)}
+											error={Boolean(errors.fatherAge)}
+											helperText={
+												errors.fatherAge ? t(errors.fatherAge) : undefined
+											}
+											slotProps={{
+												htmlInput: {
+													min: 0,
+													max: 120,
+													'data-cy': 'delivery-father-age',
+												},
+											}}
+										/>
+
+										<TextField
+											id="father-alive"
+											select
+											fullWidth
+											size="small"
+											variant="outlined"
+											label={t('maternity.delivery_form.fields.father_alive')}
+											value={values.fatherAlive ? 'YES' : 'NO'}
+											onChange={(e) =>
+												updateField('fatherAlive', e.target.value === 'YES')
+											}
+											slotProps={{
+												select: { native: true },
+												htmlInput: { 'data-cy': 'delivery-father-alive' },
+												inputLabel: { shrink: true },
+											}}
 										>
-											<label htmlFor="father-age">
-												{t('maternity.delivery_form.fields.father_age')}
-											</label>
-											<input
-												id="father-age"
-												data-cy="delivery-father-age"
-												type="number"
-												min={0}
-												max={120}
-												value={values.fatherAge}
-												onChange={(e) =>
-													updateField('fatherAge', e.target.value)
-												}
-											/>
-											{errors.fatherAge && (
-												<span className="delivery-form__error">
-													{t(errors.fatherAge)}
-												</span>
+											<option value="YES">{t('common.yes')}</option>
+											<option value="NO">{t('common.no')}</option>
+										</TextField>
+
+										<TextField
+											id="father-birthplace"
+											fullWidth
+											size="small"
+											variant="outlined"
+											label={t(
+												'maternity.delivery_form.fields.father_birthplace',
 											)}
-										</div>
-
-										<div className="delivery-form__field">
-											<label htmlFor="father-alive">
-												{t('maternity.delivery_form.fields.father_alive')}
-											</label>
-											<select
-												id="father-alive"
-												data-cy="delivery-father-alive"
-												value={values.fatherAlive ? 'YES' : 'NO'}
-												onChange={(e) =>
-													updateField('fatherAlive', e.target.value === 'YES')
-												}
-											>
-												<option value="YES">{t('common.yes')}</option>
-												<option value="NO">{t('common.no')}</option>
-											</select>
-										</div>
-
-										<div className="delivery-form__field">
-											<label htmlFor="father-birthplace">
-												{t('maternity.delivery_form.fields.father_birthplace')}
-											</label>
-											<input
-												id="father-birthplace"
-												data-cy="delivery-father-birthplace"
-												type="text"
-												value={values.fatherBirthplace}
-												onChange={(e) =>
-													updateField('fatherBirthplace', e.target.value)
-												}
-											/>
-										</div>
+											value={values.fatherBirthplace}
+											onChange={(e) =>
+												updateField('fatherBirthplace', e.target.value)
+											}
+											slotProps={{
+												htmlInput: { 'data-cy': 'delivery-father-birthplace' },
+											}}
+										/>
 									</div>
 
 									<div className="delivery-form__grid delivery-form__grid--2">
-										<div className="delivery-form__field">
-											<label htmlFor="father-profession">
-												{t('maternity.delivery_form.fields.father_profession')}
-											</label>
-											<input
-												id="father-profession"
-												data-cy="delivery-father-profession"
-												type="text"
-												value={values.fatherProfession}
-												onChange={(e) =>
-													updateField('fatherProfession', e.target.value)
-												}
-											/>
-										</div>
+										<TextField
+											id="father-profession"
+											fullWidth
+											size="small"
+											variant="outlined"
+											label={t(
+												'maternity.delivery_form.fields.father_profession',
+											)}
+											value={values.fatherProfession}
+											onChange={(e) =>
+												updateField('fatherProfession', e.target.value)
+											}
+											slotProps={{
+												htmlInput: { 'data-cy': 'delivery-father-profession' },
+											}}
+										/>
 
-										<div className="delivery-form__field">
-											<label htmlFor="father-address">
-												{t('maternity.delivery_form.fields.father_address')}
-											</label>
-											<input
-												id="father-address"
-												data-cy="delivery-father-address"
-												type="text"
-												value={values.fatherAddress}
-												onChange={(e) =>
-													updateField('fatherAddress', e.target.value)
-												}
-											/>
-										</div>
+										<TextField
+											id="father-address"
+											fullWidth
+											size="small"
+											variant="outlined"
+											label={t('maternity.delivery_form.fields.father_address')}
+											value={values.fatherAddress}
+											onChange={(e) =>
+												updateField('fatherAddress', e.target.value)
+											}
+											slotProps={{
+												htmlInput: { 'data-cy': 'delivery-father-address' },
+											}}
+										/>
 									</div>
 								</section>
 
@@ -1590,62 +1607,73 @@ export const PregnancyDeliveryFormActivity: FC = () => {
 									</h2>
 
 									<div className="delivery-form__grid delivery-form__grid--2">
-										<div className="delivery-form__field">
-											<label htmlFor="delivery-feeding-mode">
-												{t('maternity.delivery_form.fields.feeding_mode')}
-											</label>
-											<select
-												id="delivery-feeding-mode"
-												data-cy="delivery-feeding-mode"
-												value={values.feedingMode}
-												onChange={(e) =>
-													updateField('feedingMode', e.target.value)
-												}
-											>
-												<option value="">
-													{t('maternity.delivery_form.select_placeholder')}
+										<TextField
+											id="delivery-feeding-mode"
+											select
+											fullWidth
+											size="small"
+											variant="outlined"
+											label={t('maternity.delivery_form.fields.feeding_mode')}
+											value={values.feedingMode}
+											onChange={(e) =>
+												updateField('feedingMode', e.target.value)
+											}
+											slotProps={{
+												select: { native: true },
+												htmlInput: { 'data-cy': 'delivery-feeding-mode' },
+												inputLabel: { shrink: true },
+											}}
+										>
+											<option value="">
+												{t('maternity.delivery_form.select_placeholder')}
+											</option>
+											{FEEDING_MODE_OPTIONS.map((opt) => (
+												<option key={opt.value} value={opt.value}>
+													{t(opt.labelKey)}
 												</option>
-												{FEEDING_MODE_OPTIONS.map((opt) => (
-													<option key={opt.value} value={opt.value}>
-														{t(opt.labelKey)}
-													</option>
-												))}
-											</select>
-										</div>
+											))}
+										</TextField>
 
-										<div className="delivery-form__field">
-											<label htmlFor="delivery-lochia">
-												{t('maternity.delivery_form.fields.lochia')}
-											</label>
-											<select
-												id="delivery-lochia"
-												data-cy="delivery-lochia"
-												value={values.lochia}
-												onChange={(e) => updateField('lochia', e.target.value)}
-											>
-												<option value="">
-													{t('maternity.delivery_form.select_placeholder')}
+										<TextField
+											id="delivery-lochia"
+											select
+											fullWidth
+											size="small"
+											variant="outlined"
+											label={t('maternity.delivery_form.fields.lochia')}
+											value={values.lochia}
+											onChange={(e) => updateField('lochia', e.target.value)}
+											slotProps={{
+												select: { native: true },
+												htmlInput: { 'data-cy': 'delivery-lochia' },
+												inputLabel: { shrink: true },
+											}}
+										>
+											<option value="">
+												{t('maternity.delivery_form.select_placeholder')}
+											</option>
+											{LOCHIA_OPTIONS.map((opt) => (
+												<option key={opt.value} value={opt.value}>
+													{t(opt.labelKey)}
 												</option>
-												{LOCHIA_OPTIONS.map((opt) => (
-													<option key={opt.value} value={opt.value}>
-														{t(opt.labelKey)}
-													</option>
-												))}
-											</select>
-										</div>
+											))}
+										</TextField>
 									</div>
 
-									<div className="delivery-form__field">
-										<label htmlFor="delivery-note">
-											{t('maternity.delivery_form.fields.note')}
-										</label>
-										<textarea
-											id="delivery-note"
-											data-cy="delivery-note"
-											value={values.note}
-											onChange={(e) => updateField('note', e.target.value)}
-										/>
-									</div>
+									<TextField
+										id="delivery-note"
+										multiline
+										rows={3}
+										fullWidth
+										size="small"
+										variant="outlined"
+										label={t('maternity.delivery_form.fields.note')}
+										value={values.note}
+										onChange={(e) => updateField('note', e.target.value)}
+										slotProps={{
+											htmlInput: { 'data-cy': 'delivery-note' },
+										}}
+									/>
 								</section>
 
 								<div className="delivery-form__footer">

@@ -232,8 +232,7 @@ describe('Maternity Activity specs', () => {
 	it('should delete a pregnancy from the listing after confirmation', () => {
 		cy.authenticate('/maternity/pregnancies');
 		cy.dataCy('pregnancy-row-3012').should('be.visible');
-		cy.dataCy('row-more-actions-3012').click();
-		cy.dataCy('row-action-delete').click();
+		cy.dataCy('pregnancy-delete-3012').click();
 		cy.dataCy('approve-dialog').click();
 		cy.dataCy('pregnancy-row-3012').should('not.exist');
 	});

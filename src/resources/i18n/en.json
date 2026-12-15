@@ -1944,7 +1944,9 @@
 		},
 		"delete": {
 			"title": "Delete pregnancy",
-			"confirm": "Are you sure you want to delete this pregnancy? This action cannot be undone."
+			"confirm": "Are you sure you want to delete this pregnancy? This action cannot be undone.",
+			"error_has_visits": "Cannot delete a pregnancy that has recorded visits.",
+			"error_has_delivery": "Cannot delete a pregnancy that has a recorded delivery."
 		}
 	},
 	"reductionPlan": {

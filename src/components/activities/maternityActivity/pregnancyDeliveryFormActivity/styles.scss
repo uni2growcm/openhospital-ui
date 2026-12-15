@@ -150,6 +150,18 @@
     display: flex;
     flex-direction: column;
     gap: 18px;
+
+    .MuiFormLabel-asterisk {
+      color: $c-color-primary;
+    }
+
+    .MuiOutlinedInput-root.Mui-focused .MuiOutlinedInput-notchedOutline {
+      border-color: $c-color-primary;
+    }
+
+    .MuiInputLabel-root.Mui-focused {
+      color: $c-color-primary;
+    }
   }
 
   &__card {

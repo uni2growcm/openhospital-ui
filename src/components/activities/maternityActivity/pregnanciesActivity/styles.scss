@@ -498,6 +498,15 @@
       background-color: #f0f2f5;
       color: $c-black;
     }
+
+    &--danger {
+      color: $c-color-primary;
+
+      &:hover {
+        background-color: #fef2f2;
+        color: $c-color-primary;
+      }
+    }
   }
 
   /* Pagination Footer */

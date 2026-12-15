@@ -1939,7 +1939,9 @@
 		},
 		"delete": {
 			"title": "Supprimer la grossesse",
-			"confirm": "Voulez-vous vraiment supprimer cette grossesse ? Cette action est irréversible."
+			"confirm": "Voulez-vous vraiment supprimer cette grossesse ? Cette action est irréversible.",
+			"error_has_visits": "Impossible de supprimer une grossesse qui possède des visites enregistrées.",
+			"error_has_delivery": "Impossible de supprimer une grossesse qui possède un accouchement enregistré."
 		}
 	},
 	"reductionPlan": {

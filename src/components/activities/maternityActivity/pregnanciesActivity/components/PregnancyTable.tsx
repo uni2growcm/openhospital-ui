@@ -1,9 +1,9 @@
-import DeleteOutlineIcon from '@mui/icons-material/DeleteOutline';
-import EditOutlinedIcon from '@mui/icons-material/EditOutlined';
+import DeleteIcon from '@mui/icons-material/Delete';
+import EditIcon from '@mui/icons-material/Edit';
 import EventNoteOutlinedIcon from '@mui/icons-material/EventNoteOutlined';
+import InfoOutlinedIcon from '@mui/icons-material/InfoOutlined';
 import MoreVertIcon from '@mui/icons-material/MoreVert';
 import PersonOutlineIcon from '@mui/icons-material/PersonOutline';
-import VisibilityOutlinedIcon from '@mui/icons-material/VisibilityOutlined';
 import {
 	CircularProgress,
 	ListItemIcon,
@@ -37,6 +37,8 @@ interface IPregnancyTableProps {
 	onPageChange: (page: number) => void;
 	onPageSizeChange: (size: number) => void;
 	onView?: (id: number) => void;
+	onAddVisit?: (id: number) => void;
+	onDelivery?: (id: number, status: PregnancyRecord['status']) => void;
 	onEdit: (pregnancyId: number) => void;
 	onDelete: (pregnancyId: number) => void;
 }
@@ -61,6 +63,8 @@ export const PregnancyTable: FC<IPregnancyTableProps> = ({
 	onPageChange,
 	onPageSizeChange,
 	onView,
+	onAddVisit,
+	onDelivery,
 	onEdit,
 	onDelete,
 }) => {
@@ -68,32 +72,34 @@ export const PregnancyTable: FC<IPregnancyTableProps> = ({
 	const [menuState, setMenuState] = useState<{
 		anchorEl: HTMLElement;
 		pregnancyId: number;
+		status: PregnancyRecord['status'];
 	} | null>(null);
 
 	const handleOpenMenu = (
 		event: MouseEvent<HTMLButtonElement>,
 		pregnancyId: number,
+		status: PregnancyRecord['status'],
 	) => {
-		setMenuState({ anchorEl: event.currentTarget, pregnancyId });
+		setMenuState({ anchorEl: event.currentTarget, pregnancyId, status });
 	};
 
 	const handleCloseMenu = () => {
 		setMenuState(null);
 	};
 
-	const handleEditClick = () => {
+	const handleAddVisitClick = () => {
 		if (menuState) {
 			const id = menuState.pregnancyId;
 			handleCloseMenu();
-			onEdit(id);
+			onAddVisit?.(id);
 		}
 	};
 
-	const handleDeleteClick = () => {
+	const handleDeliveryClick = () => {
 		if (menuState) {
-			const id = menuState.pregnancyId;
+			const { pregnancyId, status } = menuState;
 			handleCloseMenu();
-			onDelete(id);
+			onDelivery?.(pregnancyId, status);
 		}
 	};
 
@@ -267,29 +273,33 @@ export const PregnancyTable: FC<IPregnancyTableProps> = ({
 									<td className="pregnancies__cell-actions">
 										<button
 											type="button"
-											className="pregnancies__icon-btn"
+											className="pregnancies__icon-btn pregnancies__icon-btn--danger"
 											title={t('maternity.actions.view')}
 											aria-label={t('maternity.actions.view')}
 											data-cy={`pregnancy-view-${record.id}`}
 											onClick={() => onView?.(record.id)}
 										>
-											<VisibilityOutlinedIcon fontSize="small" />
+											<InfoOutlinedIcon fontSize="small" />
 										</button>
 										<button
 											type="button"
 											className="pregnancies__icon-btn"
-											title={t('maternity.actions.visits')}
-											aria-label={t('maternity.actions.visits')}
+											title={t('common.edit')}
+											aria-label={t('common.edit')}
+											data-cy={`pregnancy-edit-${record.id}`}
+											onClick={() => onEdit(record.id)}
 										>
-											<EventNoteOutlinedIcon fontSize="small" />
+											<EditIcon fontSize="small" />
 										</button>
 										<button
 											type="button"
-											className="pregnancies__icon-btn"
-											title={t('maternity.actions.patient')}
-											aria-label={t('maternity.actions.patient')}
+											className="pregnancies__icon-btn pregnancies__icon-btn--danger"
+											title={t('common.delete')}
+											aria-label={t('common.delete')}
+											data-cy={`pregnancy-delete-${record.id}`}
+											onClick={() => onDelete(record.id)}
 										>
-											<PersonOutlineIcon fontSize="small" />
+											<DeleteIcon fontSize="small" />
 										</button>
 										<button
 											type="button"
@@ -297,7 +307,9 @@ export const PregnancyTable: FC<IPregnancyTableProps> = ({
 											className="pregnancies__icon-btn"
 											title={t('maternity.actions.more')}
 											aria-label={t('maternity.actions.more')}
-											onClick={(e) => handleOpenMenu(e, record.id)}
+											onClick={(e) =>
+												handleOpenMenu(e, record.id, record.status)
+											}
 										>
 											<MoreVertIcon fontSize="small" />
 										</button>
@@ -316,21 +328,29 @@ export const PregnancyTable: FC<IPregnancyTableProps> = ({
 				anchorOrigin={{ vertical: 'bottom', horizontal: 'right' }}
 				transformOrigin={{ vertical: 'top', horizontal: 'right' }}
 			>
-				<MenuItem data-cy="row-action-edit" onClick={handleEditClick}>
-					<ListItemIcon>
-						<EditOutlinedIcon fontSize="small" />
-					</ListItemIcon>
-					<ListItemText>{t('common.edit')}</ListItemText>
-				</MenuItem>
 				<MenuItem
-					data-cy="row-action-delete"
-					onClick={handleDeleteClick}
+					data-cy="row-action-add-visit"
+					onClick={handleAddVisitClick}
 					sx={{ color: 'error.main' }}
 				>
 					<ListItemIcon sx={{ color: 'error.main' }}>
-						<DeleteOutlineIcon fontSize="small" />
+						<EventNoteOutlinedIcon fontSize="small" />
 					</ListItemIcon>
-					<ListItemText>{t('common.delete')}</ListItemText>
+					<ListItemText>{t('maternity.details.new_visit')}</ListItemText>
+				</MenuItem>
+				<MenuItem
+					data-cy="row-action-delivery"
+					onClick={handleDeliveryClick}
+					sx={{ color: 'error.main' }}
+				>
+					<ListItemIcon sx={{ color: 'error.main' }}>
+						<PersonOutlineIcon fontSize="small" />
+					</ListItemIcon>
+					<ListItemText>
+						{menuState?.status === 'COMPLETED'
+							? t('maternity.delivery_form.edit_title')
+							: t('maternity.details.record_delivery')}
+					</ListItemText>
 				</MenuItem>
 			</Menu>
 

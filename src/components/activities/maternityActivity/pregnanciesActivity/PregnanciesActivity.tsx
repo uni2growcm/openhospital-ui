@@ -257,7 +257,16 @@ export const PregnanciesActivity: FC = () => {
 						{deleteState.status === 'FAIL' && (
 							<InfoBox
 								type="error"
-								message={resolveApiErrorMessage(deleteState.error, t)}
+								message={(() => {
+									const raw = resolveApiErrorMessage(deleteState.error, t);
+									if (raw.includes('recorded visits')) {
+										return t('maternity.delete.error_has_visits');
+									}
+									if (raw.includes('recorded delivery')) {
+										return t('maternity.delete.error_has_delivery');
+									}
+									return raw;
+								})()}
 							/>
 						)}
 
@@ -274,6 +283,14 @@ export const PregnanciesActivity: FC = () => {
 							onPageChange={setPage}
 							onPageSizeChange={setPageSize}
 							onView={(id) => navigate(`${PATHS.maternity_pregnancies}/${id}`)}
+							onAddVisit={(id) =>
+								navigate(`${PATHS.maternity_pregnancies}/${id}/visits/new`)
+							}
+							onDelivery={(id, status) =>
+								navigate(
+									`${PATHS.maternity_pregnancies}/${id}/delivery/${status === 'COMPLETED' ? 'edit' : 'new'}`,
+								)
+							}
 							onEdit={(pregnancyId) =>
 								navigate(
 									PATHS.maternity_pregnancies_edit.replace(
