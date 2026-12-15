@@ -192,17 +192,17 @@ export interface PregnancyDTO {
  * @enum {string}
  */
 export enum PregnancyDTORiskLevelEnum {
-    AngalMaternityRisklevelLow = 'angal.maternity.risklevel.low',
-    AngalMaternityRisklevelMedium = 'angal.maternity.risklevel.medium',
-    AngalMaternityRisklevelHigh = 'angal.maternity.risklevel.high'
+    Low = 'LOW',
+    Medium = 'MEDIUM',
+    High = 'HIGH'
 }
 /**
  * @export
  * @enum {string}
  */
 export enum PregnancyDTOStatusEnum {
-    AngalMaternityPregnancystatusOngoing = 'angal.maternity.pregnancystatus.ongoing',
-    AngalMaternityPregnancystatusCompleted = 'angal.maternity.pregnancystatus.completed',
-    AngalMaternityPregnancystatusTerminated = 'angal.maternity.pregnancystatus.terminated'
+    Ongoing = 'ONGOING',
+    Completed = 'COMPLETED',
+    Terminated = 'TERMINATED'
 }
 

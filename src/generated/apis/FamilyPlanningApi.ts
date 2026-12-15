@@ -16,6 +16,7 @@ import type { AjaxResponse } from 'rxjs/ajax';
 import { BaseAPI, throwIfNullOrUndefined, encodeURI } from '../runtime';
 import type { OperationOpts, HttpHeaders, HttpQuery } from '../runtime';
 import type {
+    FPStatus,
     FamilyPlanningDTO,
     FamilyPlanningMethodChangeDTO,
     FamilyPlanningRequestDTO,
@@ -55,7 +56,7 @@ export interface GetFamilyPlanningRequest {
 export interface SearchRequest {
     patient?: string;
     methodCode?: string;
-    status?: SearchStatusEnum;
+    status?: FPStatus;
     registrationFrom?: string;
     registrationTo?: string;
     visitFrom?: string;
@@ -211,10 +212,10 @@ export class FamilyPlanningApi extends BaseAPI {
         if (patient != null) { query['patient'] = patient; }
         if (methodCode != null) { query['methodCode'] = methodCode; }
         if (status != null) { query['status'] = status; }
-        if (registrationFrom != null) { query['registrationFrom'] = (registrationFrom as any).toISOString().split('T')[0]; }
-        if (registrationTo != null) { query['registrationTo'] = (registrationTo as any).toISOString().split('T')[0]; }
-        if (visitFrom != null) { query['visitFrom'] = (visitFrom as any).toISOString().split('T')[0]; }
-        if (visitTo != null) { query['visitTo'] = (visitTo as any).toISOString().split('T')[0]; }
+        if (registrationFrom != null) { query['registrationFrom'] = registrationFrom; }
+        if (registrationTo != null) { query['registrationTo'] = registrationTo; }
+        if (visitFrom != null) { query['visitFrom'] = visitFrom; }
+        if (visitTo != null) { query['visitTo'] = visitTo; }
         if (visitTypeCode != null) { query['visitTypeCode'] = visitTypeCode; }
         if (page != null) { query['page'] = page; }
         if (size != null) { query['size'] = size; }
@@ -288,15 +289,4 @@ export class FamilyPlanningApi extends BaseAPI {
         }, opts?.responseOpts);
     };
 
-}
-
-/**
- * @export
- * @enum {string}
- */
-export enum SearchStatusEnum {
-    Active = 'ACTIVE',
-    Stopped = 'STOPPED',
-    Changed = 'CHANGED',
-    LostToFollowup = 'LOST_TO_FOLLOWUP'
 }
