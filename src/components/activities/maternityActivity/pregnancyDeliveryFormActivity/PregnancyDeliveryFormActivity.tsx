@@ -986,29 +986,22 @@ export const PregnancyDeliveryFormActivity: FC = () => {
 													className={`delivery-form__newborn-tab ${
 														isActive ? 'delivery-form__newborn-tab--active' : ''
 													} ${hasErr ? 'delivery-form__newborn-tab--error' : ''}`}
-													onClick={() => setActiveNewbornIdx(idx)}
-													role="button"
-													tabIndex={0}
-													onKeyDown={(e) => {
-														if (e.key === 'Enter' || e.key === ' ') {
-															setActiveNewbornIdx(idx);
-														}
-													}}
 												>
-													<span>
+													<button
+														type="button"
+														className="delivery-form__newborn-tab-btn"
+														onClick={() => setActiveNewbornIdx(idx)}
+													>
 														{t('maternity.details.delivery.newborn')} {idx + 1}{' '}
 														· {sexLabel}
 														{weightLabel}
-													</span>
+													</button>
 													{values.newborns.length > 1 && (
 														<button
 															type="button"
 															className="delivery-form__newborn-remove"
 															aria-label={t('common.delete')}
-															onClick={(e) => {
-																e.stopPropagation();
-																handleRemoveNewborn(idx);
-															}}
+															onClick={() => handleRemoveNewborn(idx)}
 														>
 															<CloseIcon fontSize="small" />
 														</button>

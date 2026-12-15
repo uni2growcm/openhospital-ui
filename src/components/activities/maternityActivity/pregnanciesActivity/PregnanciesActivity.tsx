@@ -1,7 +1,7 @@
 import AddIcon from '@mui/icons-material/Add';
 import DescriptionOutlinedIcon from '@mui/icons-material/DescriptionOutlined';
 import DownloadOutlinedIcon from '@mui/icons-material/DownloadOutlined';
-import { type FC, useEffect, useMemo, useState } from 'react';
+import { type FC, useCallback, useEffect, useMemo, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { useNavigate } from 'react-router';
 import warningIcon from '~/assets/warning-icon.png';
@@ -96,22 +96,8 @@ export const PregnanciesActivity: FC = () => {
 	const [pregnancyIdToDelete, setPregnancyIdToDelete] = useState<number | null>(
 		null,
 	);
-	const [refreshKey, setRefreshKey] = useState(0);
 
-	useEffect(() => {
-		return () => {
-			dispatch(deletePregnancyReset());
-		};
-	}, [dispatch]);
-
-	useEffect(() => {
-		if (deleteState.status === 'SUCCESS') {
-			dispatch(deletePregnancyReset());
-			setRefreshKey((k) => k + 1);
-		}
-	}, [deleteState.status, dispatch]);
-
-	useEffect(() => {
+	const fetchPregnancies = useCallback(() => {
 		const baseParams = buildBaseQueryParams(appliedFilters);
 		const searchParams: SearchPregnanciesRequest = {
 			...baseParams,
@@ -126,12 +112,34 @@ export const PregnanciesActivity: FC = () => {
 			size: pageSize,
 		};
 		dispatch(searchPregnancies(searchParams));
-	}, [dispatch, appliedFilters, page, pageSize, refreshKey]);
+	}, [dispatch, appliedFilters, page, pageSize]);
 
-	useEffect(() => {
+	const fetchStats = useCallback(() => {
 		const statsParams = buildBaseQueryParams(appliedFilters);
 		dispatch(getPregnancyStats(statsParams));
-	}, [dispatch, appliedFilters, refreshKey]);
+	}, [dispatch, appliedFilters]);
+
+	useEffect(() => {
+		return () => {
+			dispatch(deletePregnancyReset());
+		};
+	}, [dispatch]);
+
+	useEffect(() => {
+		if (deleteState.status === 'SUCCESS') {
+			dispatch(deletePregnancyReset());
+			fetchPregnancies();
+			fetchStats();
+		}
+	}, [deleteState.status, dispatch, fetchPregnancies, fetchStats]);
+
+	useEffect(() => {
+		fetchPregnancies();
+	}, [fetchPregnancies]);
+
+	useEffect(() => {
+		fetchStats();
+	}, [fetchStats]);
 
 	const { stats, statusCounts } = useMemo(
 		() => mapPregnancyStatsDto(statsState.data),
