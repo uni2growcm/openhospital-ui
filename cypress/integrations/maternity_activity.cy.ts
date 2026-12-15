@@ -74,7 +74,7 @@ describe('Maternity Activity specs', () => {
 		cy.dataCy('pregnancy-form-obstetric-section').should('be.visible');
 
 		cy.dataCy('input-lmp').type('2026-03-02');
-		cy.dataCy('display-edd-lmp').should('contain.text', '07/12/2026');
+		cy.dataCy('display-edd-lmp').should('have.value', '07/12/2026');
 		cy.dataCy('gestational-age-banner').should('be.visible');
 
 		cy.dataCy('select-risk-level').select('MEDIUM');
@@ -99,7 +99,7 @@ describe('Maternity Activity specs', () => {
 			'contain.text',
 			'Mbida Christelle',
 		);
-		cy.dataCy('display-edd-lmp').should('contain.text', '07/12/2026');
+		cy.dataCy('display-edd-lmp').should('have.value', '07/12/2026');
 		cy.dataCy('obstetric-gp-badge').should('contain.text', 'G3 P2');
 
 		cy.dataCy('select-risk-level').select('HIGH');
