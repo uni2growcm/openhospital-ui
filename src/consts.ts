@@ -24,8 +24,10 @@ export const PATHS = {
 	maternity_pregnancies_edit: '/maternity/pregnancies/:id/edit',
 	maternity_pregnancy_details: '/maternity/pregnancies/:id',
 	maternity_pregnancy_visit_new: '/maternity/pregnancies/:id/visits/new',
-	maternity_pregnancy_visit_edit: '/maternity/pregnancies/:id/visits/:visitId/edit',
+	maternity_pregnancy_visit_edit:
+		'/maternity/pregnancies/:id/visits/:visitId/edit',
 	maternity_hiv_infants: '/maternity/hiv-infants',
+	maternity_hiv_infants_visits: '/maternity/hiv-infants/:id/visits',
 	maternity_family_planning: '/maternity/family-planning',
 	maternity_family_planning_visits: '/maternity/family-planning/:id/visits',
 	dashboard: '/dashboard',

@@ -8287,6 +8287,307 @@ paths:
             application/json:
               schema:
                 type: boolean
+  /hiv-infants/configuration:
+    get:
+      tags:
+      - HIV Infant Follow-up
+      operationId: getHivInfantConfiguration
+      responses:
+        "200":
+          description: HIV infant follow-up configuration
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/HIVInfantConfigurationDTO"
+  /hiv-infants/patient-candidates:
+    get:
+      tags:
+      - HIV Infant Follow-up
+      operationId: getHivPatientCandidates
+      parameters:
+      - name: search
+        in: query
+        required: true
+        schema:
+          type: string
+      responses:
+        "200":
+          description: Eligible, not-yet-enrolled patients
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/HIVInfantCandidateDTO"
+  /hiv-infants:
+    get:
+      tags:
+      - HIV Infant Follow-up
+      operationId: searchHivInfants
+      parameters:
+      - name: patient
+        in: query
+        schema:
+          type: string
+      - name: status
+        in: query
+        schema:
+          $ref: "#/components/schemas/HIVInfantStatus"
+      - name: feedingType
+        in: query
+        schema:
+          $ref: "#/components/schemas/HIVInfantFeedingType"
+      - name: registrationFrom
+        in: query
+        schema:
+          type: string
+          format: date
+      - name: registrationTo
+        in: query
+        schema:
+          type: string
+          format: date
+      - name: followUpFrom
+        in: query
+        schema:
+          type: string
+          format: date
+      - name: followUpTo
+        in: query
+        schema:
+          type: string
+          format: date
+      - name: ageFromMonths
+        in: query
+        schema:
+          type: integer
+          format: int32
+      - name: ageToMonths
+        in: query
+        schema:
+          type: integer
+          format: int32
+      - name: page
+        in: query
+        schema:
+          type: integer
+          format: int32
+          default: 0
+      - name: size
+        in: query
+        schema:
+          type: integer
+          format: int32
+          default: 20
+      responses:
+        "200":
+          description: Filtered HIV infant records
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/HIVInfantSearchResponseDTO"
+    post:
+      tags:
+      - HIV Infant Follow-up
+      operationId: createHivInfant
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/HIVInfantRequestDTO"
+      responses:
+        "201":
+          description: HIV infant record created
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/HIVInfantDTO"
+  /hiv-infants/{id}:
+    get:
+      tags:
+      - HIV Infant Follow-up
+      operationId: getHivInfant
+      parameters:
+      - name: id
+        in: path
+        required: true
+        schema:
+          type: integer
+          format: int32
+      responses:
+        "200":
+          description: HIV infant details and visits
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/HIVInfantDTO"
+    put:
+      tags:
+      - HIV Infant Follow-up
+      operationId: updateHivInfant
+      parameters:
+      - name: id
+        in: path
+        required: true
+        schema:
+          type: integer
+          format: int32
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/HIVInfantRequestDTO"
+      responses:
+        "200":
+          description: HIV infant record updated
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/HIVInfantDTO"
+    delete:
+      tags:
+      - HIV Infant Follow-up
+      operationId: deleteHivInfant
+      parameters:
+      - name: id
+        in: path
+        required: true
+        schema:
+          type: integer
+          format: int32
+      responses:
+        "200":
+          description: HIV infant record deleted
+          content:
+            application/json:
+              schema:
+                type: boolean
+  /hiv-infants/{id}/visits:
+    get:
+      tags:
+      - HIV Infant Follow-up
+      operationId: searchHivVisits
+      parameters:
+      - name: id
+        in: path
+        required: true
+        schema:
+          type: integer
+          format: int32
+      - name: dateFrom
+        in: query
+        schema:
+          type: string
+          format: date
+      - name: dateTo
+        in: query
+        schema:
+          type: string
+          format: date
+      - name: pcrResult
+        in: query
+        schema:
+          $ref: "#/components/schemas/HIVPCRResult"
+      - name: page
+        in: query
+        schema:
+          type: integer
+          format: int32
+          default: 0
+      - name: size
+        in: query
+        schema:
+          type: integer
+          format: int32
+          default: 20
+      responses:
+        "200":
+          description: Filtered, paginated HIV infant visits
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/HIVVisitSearchResponseDTO"
+    post:
+      tags:
+      - HIV Infant Follow-up
+      operationId: createHivVisit
+      parameters:
+      - name: id
+        in: path
+        required: true
+        schema:
+          type: integer
+          format: int32
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/HIVVisitRequestDTO"
+      responses:
+        "201":
+          description: HIV infant visit created
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/HIVVisitDTO"
+  /hiv-infants/{id}/visits/{visitId}:
+    put:
+      tags:
+      - HIV Infant Follow-up
+      operationId: updateHivVisit
+      parameters:
+      - name: id
+        in: path
+        required: true
+        schema:
+          type: integer
+          format: int32
+      - name: visitId
+        in: path
+        required: true
+        schema:
+          type: integer
+          format: int32
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/HIVVisitRequestDTO"
+      responses:
+        "200":
+          description: HIV infant visit updated
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/HIVVisitDTO"
+    delete:
+      tags:
+      - HIV Infant Follow-up
+      operationId: deleteHivVisit
+      parameters:
+      - name: id
+        in: path
+        required: true
+        schema:
+          type: integer
+          format: int32
+      - name: visitId
+        in: path
+        required: true
+        schema:
+          type: integer
+          format: int32
+      responses:
+        "200":
+          description: HIV infant visit deleted
+          content:
+            application/json:
+              schema:
+                type: boolean
 components:
   schemas:
     FamilyPlanningTypologyDTO:
@@ -11783,6 +12084,246 @@ components:
           $ref: "#/components/schemas/PatientDTO"
         admission:
           $ref: "#/components/schemas/AdmissionDTO"
+    HIVInfantStatus:
+      type: string
+      enum:
+      - ACTIVE
+      - LOST
+      - DECEASED
+      - TRANSFERRED
+    HIVInfantFeedingType:
+      type: string
+      enum:
+      - MATERNAL
+      - MIXED
+      - ARTIFICIAL
+    HIVPCRResult:
+      type: string
+      enum:
+      - POSITIVE
+      - NEGATIVE
+      - PENDING
+    HIVInfantConfigurationDTO:
+      type: object
+      properties:
+        maxAgeMonths:
+          type: integer
+          format: int32
+    HIVInfantCandidateDTO:
+      type: object
+      properties:
+        patient:
+          $ref: "#/components/schemas/PatientDTO"
+        ageMonths:
+          type: integer
+          format: int32
+    HIVInfantDTO:
+      type: object
+      properties:
+        id:
+          type: integer
+          format: int32
+        patient:
+          $ref: "#/components/schemas/PatientDTO"
+        mother:
+          $ref: "#/components/schemas/PatientDTO"
+        status:
+          $ref: "#/components/schemas/HIVInfantStatus"
+        feedingType:
+          $ref: "#/components/schemas/HIVInfantFeedingType"
+        registrationDate:
+          type: string
+          format: date-time
+        birthWeight:
+          type: number
+          format: double
+        gestationalAge:
+          type: integer
+          format: int32
+        followUpStartDate:
+          type: string
+          format: date
+        followUpEndDate:
+          type: string
+          format: date
+        notes:
+          type: string
+        ageMonths:
+          type: integer
+          format: int32
+        lastVisitDate:
+          type: string
+          format: date-time
+        lastPCRResult:
+          $ref: "#/components/schemas/HIVPCRResult"
+        nextAppointmentDate:
+          type: string
+          format: date
+        visits:
+          type: array
+          items:
+            $ref: "#/components/schemas/HIVVisitDTO"
+        lock:
+          type: integer
+          format: int32
+    HIVInfantRequestDTO:
+      type: object
+      properties:
+        patientCode:
+          type: integer
+          format: int32
+        motherCode:
+          type: integer
+          format: int32
+        registrationDate:
+          type: string
+          format: date-time
+        birthWeight:
+          type: number
+          format: double
+        gestationalAge:
+          type: integer
+          format: int32
+        feedingType:
+          $ref: "#/components/schemas/HIVInfantFeedingType"
+        status:
+          $ref: "#/components/schemas/HIVInfantStatus"
+        followUpStartDate:
+          type: string
+          format: date
+        followUpEndDate:
+          type: string
+          format: date
+        notes:
+          type: string
+        lock:
+          type: integer
+          format: int32
+        firstVisit:
+          $ref: "#/components/schemas/HIVVisitRequestDTO"
+      required:
+      - patientCode
+      - registrationDate
+      - followUpStartDate
+    HIVVisitDTO:
+      type: object
+      properties:
+        id:
+          type: integer
+          format: int32
+        infantId:
+          type: integer
+          format: int32
+        visitDate:
+          type: string
+          format: date-time
+        ageMonths:
+          type: integer
+          format: int32
+        weight:
+          type: number
+          format: double
+        height:
+          type: number
+          format: double
+        pcrResult:
+          $ref: "#/components/schemas/HIVPCRResult"
+        viralLoad:
+          type: number
+          format: double
+        cd4Count:
+          type: integer
+          format: int32
+        cd4Percent:
+          type: integer
+          format: int32
+        hemoglobin:
+          type: number
+          format: double
+        adherence:
+          type: integer
+          format: int32
+        nextAppointmentDate:
+          type: string
+          format: date
+        notes:
+          type: string
+        lock:
+          type: integer
+          format: int32
+    HIVVisitRequestDTO:
+      type: object
+      properties:
+        visitDate:
+          type: string
+          format: date-time
+        weight:
+          type: number
+          format: double
+        height:
+          type: number
+          format: double
+        pcrResult:
+          $ref: "#/components/schemas/HIVPCRResult"
+        viralLoad:
+          type: number
+          format: double
+        cd4Count:
+          type: integer
+          format: int32
+        cd4Percent:
+          type: integer
+          format: int32
+        hemoglobin:
+          type: number
+          format: double
+        adherence:
+          type: integer
+          format: int32
+        sideEffects:
+          type: string
+        nextAppointmentDate:
+          type: string
+          format: date
+        notes:
+          type: string
+        lock:
+          type: integer
+          format: int32
+      required:
+      - visitDate
+    HIVInfantSearchResponseDTO:
+      type: object
+      properties:
+        data:
+          type: array
+          items:
+            $ref: "#/components/schemas/HIVInfantDTO"
+        totalElements:
+          type: integer
+          format: int64
+        page:
+          type: integer
+          format: int32
+        size:
+          type: integer
+          format: int32
+    HIVVisitSearchResponseDTO:
+      type: object
+      properties:
+        data:
+          type: array
+          items:
+            $ref: "#/components/schemas/HIVVisitDTO"
+        totalElements:
+          type: integer
+          format: int64
+        page:
+          type: integer
+          format: int32
+        size:
+          type: integer
+          format: int32
   securitySchemes:
     bearerAuth:
       type: http

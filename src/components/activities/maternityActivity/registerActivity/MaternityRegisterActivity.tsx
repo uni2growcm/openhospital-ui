@@ -109,12 +109,12 @@ export const HivInfantsActivity: FC = () => (
 		subtitleKey="maternity.hiv_infants_subtitle"
 		actions={[
 			{
-				labelKey: 'maternity.export_excel',
+				labelKey: 'maternity.hiv.excel',
 				Icon: DownloadOutlinedIcon,
 				dataCy: 'export-excel-button',
 			},
 			{
-				labelKey: 'maternity.enrol_infant',
+				labelKey: 'maternity.hiv.new',
 				Icon: AddIcon,
 				dataCy: 'enrol-infant-button',
 				primary: true,

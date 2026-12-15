@@ -15,6 +15,7 @@ apis/ExamTypesApi.ts
 apis/ExaminationsApi.ts
 apis/ExamsApi.ts
 apis/FamilyPlanningApi.ts
+apis/HIVInfantFollowUpApi.ts
 apis/HospitalsApi.ts
 apis/LaboratoriesApi.ts
 apis/LoginApi.ts
@@ -86,6 +87,17 @@ models/FamilyPlanningVisitDTO.ts
 models/FamilyPlanningVisitRequestDTO.ts
 models/FullBillDTO.ts
 models/GroupPermissionsDTO.ts
+models/HIVInfantCandidateDTO.ts
+models/HIVInfantConfigurationDTO.ts
+models/HIVInfantDTO.ts
+models/HIVInfantFeedingType.ts
+models/HIVInfantRequestDTO.ts
+models/HIVInfantSearchResponseDTO.ts
+models/HIVInfantStatus.ts
+models/HIVPCRResult.ts
+models/HIVVisitDTO.ts
+models/HIVVisitRequestDTO.ts
+models/HIVVisitSearchResponseDTO.ts
 models/HospitalDTO.ts
 models/Instance.ts
 models/InstancePreviewDTO.ts

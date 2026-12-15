@@ -1,4 +1,5 @@
 import type { PollyServer } from '@pollyjs/core';
+import { hivInfantCandidates } from '../fixtures/hivInfants';
 import patientDTO, { patientDTO2 } from '../fixtures/patientDTO';
 import patientDTOOut from '../fixtures/patientDTOOut';
 
@@ -29,8 +30,12 @@ export const patientRoutes = (server: PollyServer) => {
 				case '1234563':
 					res.status(200).json({ ...patientDTOOut, code });
 					break;
-				default:
-					res.status(200).json({ ...patientDTO, code });
+				default: {
+					const candidate = hivInfantCandidates().find(
+						(item) => String(item.patient?.code) === code,
+					)?.patient;
+					res.status(200).json(candidate ?? { ...patientDTO, code });
+				}
 			}
 		});
 
@@ -60,7 +65,34 @@ export const patientRoutes = (server: PollyServer) => {
 				case 'fail':
 					res.status(400);
 					break;
-				default:
+				default: {
+					const firstNameQuery = String(req.query.firstName ?? '')
+						.trim()
+						.toLowerCase();
+					const secondNameQuery = String(req.query.secondName ?? '')
+						.trim()
+						.toLowerCase();
+					const matchingCandidates =
+						firstNameQuery || secondNameQuery
+							? hivInfantCandidates()
+									.map((item) => item.patient)
+									.filter(
+										(patient): patient is NonNullable<typeof patient> =>
+											Boolean(patient) &&
+											(!firstNameQuery ||
+												(patient.firstName ?? '')
+													.toLowerCase()
+													.includes(firstNameQuery)) &&
+											(!secondNameQuery ||
+												(patient.secondName ?? '')
+													.toLowerCase()
+													.includes(secondNameQuery)),
+									)
+							: [];
+					if (matchingCandidates.length > 0) {
+						res.status(200).json(matchingCandidates);
+						break;
+					}
 					res
 						.status(200)
 						.json([
@@ -71,6 +103,7 @@ export const patientRoutes = (server: PollyServer) => {
 							patientDTO,
 							patientDTO2,
 						]);
+				}
 			}
 		});
 	});

@@ -152,10 +152,19 @@ export const useAppRouter = () => {
 								})),
 						},
 						{
+							path: 'maternity/hiv-infants/:id/visits',
+							lazy: async () =>
+								import(
+									'../components/activities/maternityActivity/hivInfantsActivity/HivInfantVisitsActivity'
+								).then((module) => ({
+									Component: module.HivInfantVisitsActivity,
+								})),
+						},
+						{
 							path: 'maternity/hiv-infants',
 							lazy: async () =>
 								import(
-									'../components/activities/maternityActivity/registerActivity/MaternityRegisterActivity'
+									'../components/activities/maternityActivity/hivInfantsActivity/HivInfantsActivity'
 								).then((module) => ({
 									Component: module.HivInfantsActivity,
 								})),
