@@ -65,8 +65,8 @@ const buildBaseQueryParams = (
 
 export const PregnanciesActivity: FC = () => {
 	const { t } = useTranslation();
-	const navigate = useNavigate();
 	const dispatch = useAppDispatch();
+	const navigate = useNavigate();
 
 	const [draftFilters, setDraftFilters] = useState<PregnancyFilters>(
 		INITIAL_PREGNANCY_FILTERS,
@@ -236,6 +236,7 @@ export const PregnanciesActivity: FC = () => {
 							onStatusChange={handleStatusChange}
 							onPageChange={setPage}
 							onPageSizeChange={setPageSize}
+							onView={(id) => navigate(`${PATHS.maternity_pregnancies}/${id}`)}
 							onEdit={(pregnancyId) =>
 								navigate(
 									PATHS.maternity_pregnancies_edit.replace(

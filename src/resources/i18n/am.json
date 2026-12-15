@@ -1513,6 +1513,197 @@
 			"save": "አስቀምጥ",
 			"saving": "በማስቀመጥ ላይ…",
 			"delete": "ሰርዝ"
+		},
+		"details": {
+			"subtitle": "እርግዝና #{{id}} · ኮድ {{code}} · {{age}} ዓመት · የተመዘገበ {{date}}",
+			"record_delivery": "ወሊድ መዝግብ",
+			"new_visit": "አዲስ ጉብኝት",
+			"gestational_age": "የእርግዝና ዕድሜ",
+			"days_to_edd": "እስከ ወሊድ {{count}} ቀናት",
+			"days_past_edd": "ከወሊድ ቀን {{count}} ቀናት አልፏል",
+			"due_today": "ዛሬ የወሊድ ቀን",
+			"edd_from_lmp": "የወሊድ ቀን (LMP)",
+			"edd_ultrasound": "የወሊድ ቀን (አልትራሳውንድ)",
+			"visits_label": "ጉብኝቶች",
+			"next_appointment": "ቀጣይ ቀጠሮ",
+			"risk_badge": {
+				"low": "ዝቅተኛ ስጋት",
+				"medium": "መካከለኛ ስጋት",
+				"high": "ከፍተኛ ስጋት"
+			},
+			"trimester": {
+				"1": "1ኛ ሩብ ዓመት",
+				"2": "2ኛ ሩብ ዓመት",
+				"3": "3ኛ ሩብ ዓመት",
+				"bar_1": "1ኛ · 0–13 ሳ",
+				"bar_2": "2ኛ · 14–27 ሳ",
+				"bar_3": "3ኛ · 28–40 ሳ"
+			},
+			"shortcuts": {
+				"admission": "መተኛት",
+				"laboratory_exams": "የላብራቶሪ ምርመራ",
+				"therapy": "ሕክምና",
+				"vaccines": "ክትባቶች",
+				"print_report": "ሪፖርት አትም"
+			},
+			"alert": {
+				"last_visit_prefix": "የመጨረሻ ጉብኝት ({{date}}):",
+				"bp_value": "የደም ግፊት {{systolic}}/{{diastolic}} mmHg",
+				"proteinuria": "ፕሮቲን ({{value}})",
+				"edema": "እብጠት ({{value}})",
+				"preeclampsia_advice": "ቅድመ-ኤክላምፕሲያን ያረጋግጡ እና ቀደም ያለ ቀጠሮ ያስቡ።"
+			},
+			"charts": {
+				"blood_pressure": "የደም ግፊት",
+				"systolic": "ሲስቶሊክ",
+				"diastolic": "ዲያስቶሊክ",
+				"bp_limit": "140/90 ገደብ",
+				"fundal_height": "የማህፀን ቁመት",
+				"measured_cm": "የተለካ (ሴሜ)",
+				"expected_range": "የሚጠበቅ (ሳምንታት ± 2 ሴሜ)",
+				"expected_min": "ዝቅተኛ የሚጠበቅ",
+				"no_data": "እስካሁን መለኪያ የለም።"
+			},
+			"obstetric": {
+				"title": "የወሊድ ታሪክ",
+				"gravidity": "እርግዝና",
+				"parity": "ወሊድ",
+				"term_deliveries": "በጊዜ ወሊድ (≥37 ሳ)",
+				"preterm_deliveries": "ከጊዜ በፊት (<37 ሳ)",
+				"miscarriages": "ውርጃ",
+				"stillbirths": "ሞቶ የተወለደ",
+				"living_children": "በሕይወት ያሉ ልጆች",
+				"deceased_children": "የሞቱ ልጆች",
+				"desired_children": "የሚፈለጉ ልጆች",
+				"last_child_age": "የመጨረሻ ልጅ ዕድሜ",
+				"breastfeeding": "ጡት ማጥባት"
+			},
+			"delivery": {
+				"title": "ወሊድ",
+				"empty": "ለዚህ እርግዝና የተመዘገበ ወሊድ የለም።",
+				"date": "የወሊድ ቀን",
+				"mode": "ዘዴ",
+				"blood_loss": "የደም መፍሰስ",
+				"newborns": "አዲስ የተወለዱ",
+				"newborn": "ሕፃን",
+				"birth_declaration": "የልደት መግለጫ",
+				"birth_certificate": "የልደት የምስክር ወረቀት",
+				"docs_hint": "ወሊድ እና ሕፃን ከተመዘገቡ በኋላ ይገኛል።"
+			},
+			"visits": {
+				"title": "ጉብኝቶች",
+				"prenatal": "ቅድመ ወሊድ",
+				"postnatal": "ድህረ ወሊድ",
+				"prenatal_short": "ቅድመ ወሊድ",
+				"postnatal_short": "ድህረ ወሊድ",
+				"col_date": "ቀን",
+				"col_type": "ዓይነት",
+				"col_ga": "ዕድሜ",
+				"col_weight": "ክብደት",
+				"col_bp": "ግፊት",
+				"col_fundal_ht": "ቁመት",
+				"col_fhr": "የልብ ምት",
+				"col_presentation": "አቀማመጥ",
+				"col_oedema": "እብጠት",
+				"col_urine": "ሽንት P / G",
+				"empty": "ምንም ጉብኝት የለም።",
+				"clinical_notes_prefix": "ክሊኒካዊ ማስታወሻዎች · {{date}}",
+				"no_notes": "ምንም ማስታወሻ የለም።",
+				"next_appointment": "ቀጣይ ቀጠሮ",
+				"edit_visit": "ጉብኝት አርትዕ"
+			},
+			"units": {
+				"years_short": "ዓ",
+				"months_short": "ወ"
+			}
+		},
+		"visit_form": {
+			"new_title": "አዲስ ጉብኝት",
+			"edit_title": "ጉብኝት አርትዕ",
+			"subtitle_meta": "Pregnancy #{{id}} · G{{g}} P{{p}} · {{risk}}",
+			"ga_from_lmp": "{{weeks}} weeks {{days}} days (from LMP)",
+			"days_count": "{{count}} days",
+			"save_visit": "ጉብኝት አስቀምጥ",
+			"hypertension_title": "Hypertension",
+			"hypertension_desc": "BP is at or above 140/90. With proteinuria, consider pre-eclampsia and raise the risk level.",
+			"postnatal_info": "Postnatal visit: fetal measurements are hidden. Record the newborn's follow-up in the HIV Infant or vaccine screens when relevant.",
+			"dipstick_negative": "Negative",
+			"sections": {
+				"visit_info": "Visit information",
+				"mother": "Mother",
+				"fetus": "Fetus",
+				"examination": "Examination and tests",
+				"plan": "Plan"
+			},
+			"fields": {
+				"visit_date": "Visit date",
+				"typology": "Typology",
+				"days_since_delivery": "Days since delivery",
+				"weight": "Weight",
+				"bp_systolic": "BP systolic",
+				"bp_diastolic": "BP diastolic",
+				"temperature": "Temperature",
+				"oedema": "Oedema",
+				"conjunctiva": "Conjunctiva",
+				"lower_limbs": "Lower limbs",
+				"breasts": "Breasts",
+				"fundal_height": "Fundal height",
+				"abdominal_circ": "Abdominal circ.",
+				"fetal_heart_rate": "Fetal heart rate",
+				"cephalic_engagement": "Cephalic engagement",
+				"fetal_presentation": "Fetal presentation",
+				"urine_protein": "Urine protein (dipstick)",
+				"urine_glucose": "Urine glucose (dipstick)",
+				"vaginal_exam": "Vaginal exam",
+				"clinical_notes": "Clinical notes"
+			},
+			"placeholders": {
+				"select_typology": "Select a typology...",
+				"vaginal_exam": "Not performed"
+			},
+			"hints": {
+				"expected_fh": "Expected {{min}}–{{max}} cm",
+				"normal_fhr": "Normal 110–160"
+			},
+			"edema": {
+				"none": "None",
+				"mild": "Mild",
+				"moderate": "Moderate",
+				"severe": "Severe"
+			},
+			"conjunctiva": {
+				"normal": "Normal",
+				"pale": "Pale",
+				"jaundiced": "Jaundiced"
+			},
+			"engagement": {
+				"not_engaged": "Not engaged",
+				"engaged": "Engaged",
+				"high": "High"
+			},
+			"presentation": {
+				"cephalic": "Cephalic",
+				"breech": "Breech",
+				"transverse": "Transverse",
+				"other": "Other"
+			},
+			"presets": {
+				"plus_1w": "+1 week",
+				"plus_2w": "+2 weeks",
+				"plus_4w": "+4 weeks"
+			},
+			"errors": {
+				"visit_date_required": "Visit date is required.",
+				"visit_date_future": "Visit date cannot be in the future.",
+				"visit_date_before_pregnancy": "Visit date cannot be before pregnancy registration date.",
+				"typology_required": "Visit typology is required."
+			},
+			"visit_created": "ጉብኝት ተመዝግቧል",
+			"visit_updated": "ጉብኝት ተዘምኗል",
+			"create_success": "ጉብኝቱ በተሳካ ሁኔታ ተቀምጧል።",
+			"update_success": "ጉብኝቱ በተሳካ ሁኔታ ተዘምኗል።",
+			"cancel_title": "ሰርዝ",
+			"cancel_confirm": "እርግጠኛ ነዎት መሰረዝ ይፈልጋሉ? ያልተቀመጡ ለውጦች ይጠፋሉ።"
 		}
 	},
 	"articleFamily": {

@@ -279,6 +279,22 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/pregnancies/{id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["getPregnancy"];
+        put: operations["updatePregnancy"];
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/patientvaccines/{code}": {
         parameters: {
             query?: never;
@@ -1065,6 +1081,22 @@ export interface paths {
         get: operations["getPregnantTreatmentTypes"];
         put?: never;
         post: operations["newPregnantTreatmentType"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/pregnancies": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["searchPregnancies"];
+        put?: never;
+        post: operations["newPregnancy"];
         delete?: never;
         options?: never;
         head?: never;
@@ -2108,6 +2140,86 @@ export interface paths {
             cookie?: never;
         };
         get: operations["copyByFactorAndStep"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/pregnancies/stats": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["getPregnancyStats"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/pregnancies/patient/{patientCode}/active": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["hasActivePregnancy"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/pregnancies/{id}/visits": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["getPregnancyVisits"];
+        put?: never;
+        post: operations["createPregnancyVisit"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/pregnancies/{id}/visits/{visitId}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["getPregnancyVisitById"];
+        put: operations["updatePregnancyVisit"];
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/pregnancies/{id}/delivery": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["getPregnancyDelivery"];
         put?: never;
         post?: never;
         delete?: never;
@@ -3176,38 +3288,6 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
-    "/pregnancies": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        get: operations["searchPregnancies"];
-        put?: never;
-        post?: never;
-        delete?: never;
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
-    };
-    "/pregnancies/stats": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        get: operations["getPregnancyStats"];
-        put?: never;
-        post?: never;
-        delete?: never;
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
-    };
     "/countries/paged": {
         parameters: {
             query?: never;
@@ -3838,6 +3918,8 @@ export interface components {
             notes?: string;
             methodHistory?: components["schemas"]["FamilyPlanningMethodHistoryDTO"][];
             visits?: components["schemas"]["FamilyPlanningVisitDTO"][];
+            /** Format: int64 */
+            visitsCount?: number;
             /** Format: int32 */
             lock?: number;
         };
@@ -3935,9 +4017,9 @@ export interface components {
              */
             lock?: number;
             opd?: boolean;
-            female?: boolean;
-            male?: boolean;
             pharmacy?: boolean;
+            male?: boolean;
+            female?: boolean;
         };
         /** @description Class representing a patient */
         PatientDTO: {
@@ -4748,6 +4830,165 @@ export interface components {
             /** Format: int32 */
             readonly hashCode?: number;
         };
+        /** @description Class representing a pregnancy */
+        PregnancyDTO: {
+            /**
+             * Format: int32
+             * @description Pregnancy identifier
+             * @example 3021
+             */
+            id?: number;
+            /**
+             * Format: int32
+             * @description Patient code
+             * @example 20455
+             */
+            patientCode: number;
+            /**
+             * @description Patient full name
+             * @example Mbida Christelle
+             */
+            patientName?: string;
+            /**
+             * Format: int32
+             * @description Patient age in years
+             * @example 27
+             */
+            patientAge?: number;
+            /**
+             * @description Patient sex
+             * @example F
+             */
+            patientSex?: string;
+            /**
+             * Format: date-time
+             * @description Pregnancy registration date and time
+             */
+            date?: string;
+            /**
+             * Format: date-time
+             * @description Last menstrual period (LMP) date
+             */
+            lmp?: string;
+            /**
+             * Format: date-time
+             * @description Estimated due date calculated from LMP
+             */
+            eddLmp?: string;
+            /**
+             * Format: date-time
+             * @description Estimated due date adjusted by ultrasound
+             */
+            eddScan?: string;
+            /**
+             * Format: int32
+             * @description Total number of pregnancies (gravidity)
+             * @example 3
+             */
+            gravidity?: number;
+            /**
+             * Format: int32
+             * @description Number of viable deliveries (parity)
+             * @example 2
+             */
+            parity?: number;
+            /**
+             * Format: int32
+             * @description Number of miscarriages/abortions
+             * @example 0
+             */
+            miscarriages?: number;
+            /**
+             * Format: int32
+             * @description Number of term deliveries (>= 37 weeks)
+             * @example 2
+             */
+            termDeliveries?: number;
+            /**
+             * Format: int32
+             * @description Number of preterm deliveries (< 37 weeks)
+             * @example 0
+             */
+            pretermDeliveries?: number;
+            /**
+             * Format: int32
+             * @description Number of stillbirths
+             * @example 0
+             */
+            stillbirths?: number;
+            /**
+             * Format: int32
+             * @description Number of living children
+             * @example 2
+             */
+            livingChildren?: number;
+            /**
+             * Format: int32
+             * @description Number of deceased children
+             * @example 0
+             */
+            deceasedChildren?: number;
+            /**
+             * Format: int32
+             * @description Desired number of children
+             * @example 4
+             */
+            desiredChildren?: number;
+            /**
+             * @description Currently breastfeeding (Y or N)
+             * @example N
+             */
+            breastfeeding?: string;
+            /**
+             * Format: int32
+             * @description Age of last child - years
+             * @example 3
+             */
+            lastChildYears?: number;
+            /**
+             * Format: int32
+             * @description Age of last child - months
+             * @example 2
+             */
+            lastChildMonths?: number;
+            /**
+             * Format: int32
+             * @description Age of last child - weeks
+             * @example 0
+             */
+            lastChildWeeks?: number;
+            /**
+             * Format: int32
+             * @description Age of last child - days
+             * @example 0
+             */
+            lastChildDays?: number;
+            /**
+             * @description Pregnancy risk level
+             * @enum {string}
+             */
+            riskLevel?: "LOW" | "MEDIUM" | "HIGH";
+            /**
+             * @description Pregnancy status
+             * @enum {string}
+             */
+            status?: "ONGOING" | "COMPLETED" | "TERMINATED";
+            /**
+             * Format: int32
+             * @description Optimistic lock version
+             */
+            lock?: number;
+            /**
+             * Format: date
+             * @description Next scheduled antenatal visit date
+             */
+            nextVisitDate?: string;
+            /**
+             * Format: date-time
+             * @description Delivery or termination outcome date
+             */
+            outcomeDate?: string;
+        };
         PatientVaccineDTO: {
             /** Format: int32 */
             code?: number;
@@ -4874,9 +5115,9 @@ export interface components {
              * @example N
              */
             deleted: string;
+            fhu?: string;
             /** Format: int32 */
             yprog?: number;
-            fhu?: string;
         };
         AdmissionTypeDTO: {
             /**
@@ -5879,10 +6120,10 @@ export interface components {
             password: string;
         };
         PageTypologyDTO: {
-            /** Format: int64 */
-            totalElements?: number;
             /** Format: int32 */
             totalPages?: number;
+            /** Format: int64 */
+            totalElements?: number;
             pageable?: components["schemas"]["PageableObject"];
             /** Format: int32 */
             size?: number;
@@ -6034,6 +6275,317 @@ export interface components {
             /** Format: int32 */
             readonly hashCode?: number;
         };
+        PagePregnancyDTO: {
+            /** Format: int32 */
+            totalPages?: number;
+            /** Format: int64 */
+            totalElements?: number;
+            pageable?: components["schemas"]["PageableObject"];
+            /** Format: int32 */
+            size?: number;
+            content?: components["schemas"]["PregnancyDTO"][];
+            /** Format: int32 */
+            number?: number;
+            sort?: components["schemas"]["SortObject"];
+            /** Format: int32 */
+            numberOfElements?: number;
+            first?: boolean;
+            last?: boolean;
+            empty?: boolean;
+        };
+        /** @description Class representing a newborn linked to a pregnancy delivery */
+        NewbornDTO: {
+            /**
+             * Format: int32
+             * @description Newborn identifier
+             * @example 12
+             */
+            id?: number;
+            /**
+             * Format: int32
+             * @description Baby patient code
+             * @example 20901
+             */
+            babyPatientCode?: number;
+            /** @description Baby full name */
+            babyName?: string;
+            /**
+             * @description Baby sex
+             * @example F
+             */
+            babySex?: string;
+            /**
+             * Format: date-time
+             * @description Birth date and time
+             */
+            birthDate?: string;
+            /**
+             * @description Neonatal status
+             * @enum {string}
+             */
+            neonatalStatus?: "ALIVE" | "STILLBORN" | "EARLY_NEONATAL_DEATH" | "TRANSFERRED" | "CRITICAL";
+            /**
+             * @description Birth order
+             * @example 1
+             */
+            birthOrder?: string;
+            /**
+             * Format: double
+             * @description Birth weight in grams
+             * @example 3200
+             */
+            birthWeight?: number;
+            /**
+             * Format: double
+             * @description Birth length in cm
+             * @example 50
+             */
+            birthLength?: number;
+            /**
+             * Format: double
+             * @description Head circumference in cm
+             * @example 34
+             */
+            headCircumference?: number;
+            /**
+             * Format: int32
+             * @description APGAR score at 1 minute
+             * @example 9
+             */
+            apgarScore1Min?: number;
+            /**
+             * Format: int32
+             * @description APGAR score at 5 minutes
+             * @example 10
+             */
+            apgarScore5Min?: number;
+            /** @description Whether resuscitation was required */
+            resuscitationRequired?: boolean;
+            /** @description Complication notes */
+            complication?: string;
+        };
+        /** @description Class representing a pregnancy delivery record */
+        PregnancyDeliveryDTO: {
+            /**
+             * Format: int32
+             * @description Delivery identifier
+             * @example 55
+             */
+            id?: number;
+            /**
+             * Format: int32
+             * @description Pregnancy identifier
+             * @example 3021
+             */
+            pregnancyId?: number;
+            /**
+             * Format: date-time
+             * @description Delivery date and time
+             */
+            deliveryDate?: string;
+            /** @description Delivery typology code */
+            deliveryTypeCode?: string;
+            /** @description Delivery typology description */
+            deliveryTypeDescription?: string;
+            /**
+             * @description Delivery mode
+             * @enum {string}
+             */
+            deliveryMode?: "SVD" | "VACUUM" | "FORCEPS" | "C_SECTION_ELECTIVE" | "C_SECTION_EMERGENCY";
+            /** @description Indication for assisted/cesarean delivery */
+            indication?: string;
+            /** @description Anesthesia used */
+            anesthesiaUsed?: string;
+            /**
+             * @description Perineal integrity
+             * @enum {string}
+             */
+            perinealIntegrity?: "INTACT" | "FIRST_DEGREE" | "SECOND_DEGREE" | "THIRD_DEGREE" | "FOURTH_DEGREE" | "EPISIOTOMY";
+            /** @description Whether the placenta was complete */
+            placentaComplete?: boolean;
+            /**
+             * Format: int32
+             * @description Placenta weight in grams
+             */
+            placentaWeight?: number;
+            /**
+             * Format: int32
+             * @description Estimated blood loss in ml
+             */
+            estimatedBloodLoss?: number;
+            /** @description Attending clinician identifier */
+            attendingClinicianId?: string;
+            /** @description Father name */
+            fatherName?: string;
+            /** @description Feeding mode */
+            feedingMode?: string;
+            /** @description Delivery clinical note */
+            note?: string;
+            /** @description Lochia status */
+            lochia?: string;
+            /** @description Newborns delivered */
+            newborns?: components["schemas"]["NewbornDTO"][];
+        };
+        /** @description Class representing a pregnancy consultation visit (prenatal or postnatal) */
+        PregnancyVisitDTO: {
+            /**
+             * Format: int32
+             * @description Visit identifier
+             * @example 101
+             */
+            id?: number;
+            /**
+             * Format: int32
+             * @description Pregnancy identifier
+             * @example 3021
+             */
+            pregnancyId?: number;
+            /**
+             * Format: date-time
+             * @description Visit date and time
+             */
+            visitDate?: string;
+            /**
+             * @description Visit typology code
+             * @example ANC4
+             */
+            visitTypeCode?: string;
+            /**
+             * @description Visit typology description
+             * @example ANC 4
+             */
+            visitTypeDescription?: string;
+            /**
+             * @description Gestational age at visit (weeks+days)
+             * @example 32+1
+             */
+            gestationalAge?: string;
+            /**
+             * Format: double
+             * @description Maternal weight in kg
+             * @example 70.5
+             */
+            maternalWeight?: number;
+            /**
+             * Format: int32
+             * @description Systolic blood pressure (mmHg)
+             * @example 142
+             */
+            systolicBP?: number;
+            /**
+             * Format: int32
+             * @description Diastolic blood pressure (mmHg)
+             * @example 92
+             */
+            diastolicBP?: number;
+            /**
+             * Format: double
+             * @description Body temperature in Celsius
+             * @example 36.8
+             */
+            temperature?: number;
+            /**
+             * Format: double
+             * @description Fundal height in cm
+             * @example 31
+             */
+            fundalHeight?: number;
+            /**
+             * Format: double
+             * @description Abdominal circumference in cm
+             * @example 95
+             */
+            abdominalCircumference?: number;
+            /**
+             * Format: int32
+             * @description Fetal heart rate in bpm
+             * @example 142
+             */
+            fetalHeartRate?: number;
+            /**
+             * @description Fetal presentation
+             * @example Cephalic
+             */
+            fetalPresentation?: string;
+            /** @description Cephalic engagement */
+            cephalicEngagement?: string;
+            /**
+             * @description Edema presence
+             * @example Mild
+             */
+            edemaPresence?: string;
+            /** @description Conjunctiva status */
+            conjunctivaStatus?: string;
+            /** @description Lower limbs examination */
+            lowerLimbs?: string;
+            /** @description Breasts examination */
+            breasts?: string;
+            /** @description Vaginal examination */
+            vaginalExam?: string;
+            /**
+             * @description Urine protein result
+             * @example +
+             */
+            urineProtein?: string;
+            /**
+             * @description Urine glucose result
+             * @example Neg
+             */
+            urineGlucose?: string;
+            /**
+             * Format: date
+             * @description Next scheduled appointment date
+             */
+            nextAppointmentDate?: string;
+            /** @description Clinical notes and observations */
+            clinicalNotes?: string;
+            /** @description Whether the visit occurred after delivery (postnatal) */
+            postnatal?: boolean;
+            /**
+             * Format: int32
+             * @description Optimistic lock version
+             */
+            lock?: number;
+        };
+        PregnancyStatsDTO: {
+            /**
+             * Format: int64
+             * @description Total number of matching pregnancies
+             */
+            totalCount?: number;
+            /**
+             * Format: int64
+             * @description Number of ongoing pregnancies
+             */
+            ongoingCount?: number;
+            /**
+             * Format: int64
+             * @description Number of completed pregnancies
+             */
+            completedCount?: number;
+            /**
+             * Format: int64
+             * @description Number of terminated pregnancies
+             */
+            terminatedCount?: number;
+            /**
+             * Format: int64
+             * @description Number of high-risk ongoing pregnancies
+             */
+            highRiskCount?: number;
+            /**
+             * Format: int64
+             * @description Number of ongoing pregnancies due within 14 days
+             */
+            dueIn14DaysCount?: number;
+            /** @description EDD dates for pregnancies due within 14 days */
+            dueIn14DaysDates?: string[];
+            /**
+             * Format: int64
+             * @description Number of ongoing pregnancies with a visit scheduled this week
+             */
+            visitsThisWeekCount?: number;
+        };
         PluginBundle: {
             label: string;
             manifest: string;
@@ -6114,69 +6666,6 @@ export interface components {
         PageAdmissionDTO: {
             data?: components["schemas"]["AdmissionDTO"][];
             pageInfo?: components["schemas"]["PageInfoDTO"];
-        };
-        PregnancyDTO: {
-            /** Format: int32 */
-            id?: number;
-            /** Format: int32 */
-            patientCode?: number;
-            patientName?: string;
-            /** Format: int32 */
-            patientAge?: number;
-            /** Format: date-time */
-            date?: string;
-            /** Format: date-time */
-            lmp?: string;
-            /** Format: date-time */
-            eddLmp?: string;
-            /** Format: date-time */
-            eddScan?: string;
-            /** Format: int32 */
-            gravidity?: number;
-            /** Format: int32 */
-            parity?: number;
-            /** Format: int32 */
-            miscarriages?: number;
-            /** @enum {string} */
-            riskLevel?: "LOW" | "MEDIUM" | "HIGH";
-            /** @enum {string} */
-            status?: "ONGOING" | "COMPLETED" | "TERMINATED";
-            /** Format: date */
-            nextVisitDate?: string;
-            outcomeDate?: string;
-        };
-        PagePregnancyDTO: {
-            content?: components["schemas"]["PregnancyDTO"][];
-            /** Format: int64 */
-            totalElements?: number;
-            /** Format: int32 */
-            totalPages?: number;
-            /** Format: int32 */
-            size?: number;
-            /** Format: int32 */
-            number?: number;
-            /** Format: int32 */
-            numberOfElements?: number;
-            first?: boolean;
-            last?: boolean;
-            empty?: boolean;
-        };
-        PregnancyStatsDTO: {
-            /** Format: int64 */
-            totalCount?: number;
-            /** Format: int64 */
-            ongoingCount?: number;
-            /** Format: int64 */
-            completedCount?: number;
-            /** Format: int64 */
-            terminatedCount?: number;
-            /** Format: int64 */
-            highRiskCount?: number;
-            /** Format: int64 */
-            dueIn14DaysCount?: number;
-            dueIn14DaysDates?: string[];
-            /** Format: int64 */
-            visitsThisWeekCount?: number;
         };
         AdmittedPatientDTO: {
             patient?: components["schemas"]["PatientDTO"];
@@ -7184,6 +7673,54 @@ export interface operations {
                 };
                 content: {
                     "application/json": boolean;
+                };
+            };
+        };
+    };
+    getPregnancy: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: number;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["PregnancyDTO"];
+                };
+            };
+        };
+    };
+    updatePregnancy: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: number;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["PregnancyDTO"];
+            };
+        };
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["PregnancyDTO"];
                 };
             };
         };
@@ -9665,6 +10202,63 @@ export interface operations {
             };
         };
     };
+    searchPregnancies: {
+        parameters: {
+            query?: {
+                patientCode?: number;
+                patientSearch?: string;
+                status?: "ONGOING" | "COMPLETED" | "TERMINATED";
+                riskLevel?: "LOW" | "MEDIUM" | "HIGH";
+                fromDate?: string;
+                toDate?: string;
+                lmpDateFrom?: string;
+                lmpDateTo?: string;
+                ageFrom?: number;
+                ageTo?: number;
+                page?: number;
+                size?: number;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["PagePregnancyDTO"];
+                };
+            };
+        };
+    };
+    newPregnancy: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["PregnancyDTO"];
+            };
+        };
+        responses: {
+            /** @description Created */
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["PregnancyDTO"];
+                };
+            };
+        };
+    };
     newPatientVaccine: {
         parameters: {
             query?: never;
@@ -11522,6 +12116,178 @@ export interface operations {
             };
         };
     };
+    getPregnancyStats: {
+        parameters: {
+            query?: {
+                patientCode?: number;
+                patientSearch?: string;
+                riskLevel?: "LOW" | "MEDIUM" | "HIGH";
+                fromDate?: string;
+                toDate?: string;
+                lmpDateFrom?: string;
+                lmpDateTo?: string;
+                ageFrom?: number;
+                ageTo?: number;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["PregnancyStatsDTO"];
+                };
+            };
+        };
+    };
+    hasActivePregnancy: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                patientCode: number;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": boolean;
+                };
+            };
+        };
+    };
+    getPregnancyVisits: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: number;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["PregnancyVisitDTO"][];
+                };
+            };
+        };
+    };
+    createPregnancyVisit: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: number;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["PregnancyVisitDTO"];
+            };
+        };
+        responses: {
+            /** @description Created */
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["PregnancyVisitDTO"];
+                };
+            };
+        };
+    };
+    getPregnancyVisitById: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: number;
+                visitId: number;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["PregnancyVisitDTO"];
+                };
+            };
+        };
+    };
+    updatePregnancyVisit: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: number;
+                visitId: number;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["PregnancyVisitDTO"];
+            };
+        };
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["PregnancyVisitDTO"];
+                };
+            };
+        };
+    };
+    getPregnancyDelivery: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: number;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["PregnancyDeliveryDTO"];
+                };
+            };
+        };
+    };
     listPlugins: {
         parameters: {
             query?: never;
@@ -13088,69 +13854,6 @@ export interface operations {
                 };
                 content: {
                     "application/json": components["schemas"]["DiseaseDTO"][];
-                };
-            };
-        };
-    };
-    searchPregnancies: {
-        parameters: {
-            query?: {
-                patientCode?: number;
-                patientSearch?: string;
-                status?: "ONGOING" | "COMPLETED" | "TERMINATED";
-                riskLevel?: "LOW" | "MEDIUM" | "HIGH";
-                fromDate?: string;
-                toDate?: string;
-                lmpDateFrom?: string;
-                lmpDateTo?: string;
-                ageFrom?: number;
-                ageTo?: number;
-                page?: number;
-                size?: number;
-            };
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        requestBody?: never;
-        responses: {
-            /** @description OK */
-            200: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["PagePregnancyDTO"];
-                };
-            };
-        };
-    };
-    getPregnancyStats: {
-        parameters: {
-            query?: {
-                patientCode?: number;
-                patientSearch?: string;
-                riskLevel?: "LOW" | "MEDIUM" | "HIGH";
-                fromDate?: string;
-                toDate?: string;
-                lmpDateFrom?: string;
-                lmpDateTo?: string;
-                ageFrom?: number;
-                ageTo?: number;
-            };
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        requestBody?: never;
-        responses: {
-            /** @description OK */
-            200: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["PregnancyStatsDTO"];
                 };
             };
         };

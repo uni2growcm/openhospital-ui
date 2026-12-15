@@ -18,10 +18,21 @@ import type { OperationOpts, HttpHeaders, HttpQuery } from '../runtime';
 import type {
     PagePregnancyDTO,
     PregnancyDTO,
+    PregnancyDeliveryDTO,
     PregnancyStatsDTO,
+    PregnancyVisitDTO,
 } from '../models';
 
+export interface CreatePregnancyVisitRequest {
+    id: number;
+    pregnancyVisitDTO: PregnancyVisitDTO;
+}
+
 export interface GetPregnancyRequest {
+    id: number;
+}
+
+export interface GetPregnancyDeliveryRequest {
     id: number;
 }
 
@@ -35,6 +46,15 @@ export interface GetPregnancyStatsRequest {
     lmpDateTo?: string;
     ageFrom?: number;
     ageTo?: number;
+}
+
+export interface GetPregnancyVisitByIdRequest {
+    id: number;
+    visitId: number;
+}
+
+export interface GetPregnancyVisitsRequest {
+    id: number;
 }
 
 export interface HasActivePregnancyRequest {
@@ -65,10 +85,36 @@ export interface UpdatePregnancyRequest {
     pregnancyDTO: PregnancyDTO;
 }
 
+export interface UpdatePregnancyVisitRequest {
+    id: number;
+    visitId: number;
+    pregnancyVisitDTO: PregnancyVisitDTO;
+}
+
 /**
  * no description
  */
 export class PregnanciesApi extends BaseAPI {
+
+    /**
+     */
+    createPregnancyVisit({ id, pregnancyVisitDTO }: CreatePregnancyVisitRequest): Observable<PregnancyVisitDTO>
+    createPregnancyVisit({ id, pregnancyVisitDTO }: CreatePregnancyVisitRequest, opts?: OperationOpts): Observable<AjaxResponse<PregnancyVisitDTO>>
+    createPregnancyVisit({ id, pregnancyVisitDTO }: CreatePregnancyVisitRequest, opts?: OperationOpts): Observable<PregnancyVisitDTO | AjaxResponse<PregnancyVisitDTO>> {
+        throwIfNullOrUndefined(id, 'id', 'createPregnancyVisit');
+        throwIfNullOrUndefined(pregnancyVisitDTO, 'pregnancyVisitDTO', 'createPregnancyVisit');
+
+        const headers: HttpHeaders = {
+            'Content-Type': 'application/json',
+        };
+
+        return this.request<PregnancyVisitDTO>({
+            url: '/pregnancies/{id}/visits'.replace('{id}', encodeURI(id)),
+            method: 'POST',
+            headers,
+            body: pregnancyVisitDTO,
+        }, opts?.responseOpts);
+    };
 
     /**
      */
@@ -82,6 +128,23 @@ export class PregnanciesApi extends BaseAPI {
 
         return this.request<PregnancyDTO>({
             url: '/pregnancies/{id}'.replace('{id}', encodeURI(id)),
+            method: 'GET',
+            headers,
+        }, opts?.responseOpts);
+    };
+
+    /**
+     */
+    getPregnancyDelivery({ id }: GetPregnancyDeliveryRequest): Observable<PregnancyDeliveryDTO>
+    getPregnancyDelivery({ id }: GetPregnancyDeliveryRequest, opts?: OperationOpts): Observable<AjaxResponse<PregnancyDeliveryDTO>>
+    getPregnancyDelivery({ id }: GetPregnancyDeliveryRequest, opts?: OperationOpts): Observable<PregnancyDeliveryDTO | AjaxResponse<PregnancyDeliveryDTO>> {
+        throwIfNullOrUndefined(id, 'id', 'getPregnancyDelivery');
+
+        const headers: HttpHeaders = {
+        };
+
+        return this.request<PregnancyDeliveryDTO>({
+            url: '/pregnancies/{id}/delivery'.replace('{id}', encodeURI(id)),
             method: 'GET',
             headers,
         }, opts?.responseOpts);
@@ -113,6 +176,41 @@ export class PregnanciesApi extends BaseAPI {
             method: 'GET',
             headers,
             query,
+        }, opts?.responseOpts);
+    };
+
+    /**
+     */
+    getPregnancyVisitById({ id, visitId }: GetPregnancyVisitByIdRequest): Observable<PregnancyVisitDTO>
+    getPregnancyVisitById({ id, visitId }: GetPregnancyVisitByIdRequest, opts?: OperationOpts): Observable<AjaxResponse<PregnancyVisitDTO>>
+    getPregnancyVisitById({ id, visitId }: GetPregnancyVisitByIdRequest, opts?: OperationOpts): Observable<PregnancyVisitDTO | AjaxResponse<PregnancyVisitDTO>> {
+        throwIfNullOrUndefined(id, 'id', 'getPregnancyVisitById');
+        throwIfNullOrUndefined(visitId, 'visitId', 'getPregnancyVisitById');
+
+        const headers: HttpHeaders = {
+        };
+
+        return this.request<PregnancyVisitDTO>({
+            url: '/pregnancies/{id}/visits/{visitId}'.replace('{id}', encodeURI(id)).replace('{visitId}', encodeURI(visitId)),
+            method: 'GET',
+            headers,
+        }, opts?.responseOpts);
+    };
+
+    /**
+     */
+    getPregnancyVisits({ id }: GetPregnancyVisitsRequest): Observable<Array<PregnancyVisitDTO>>
+    getPregnancyVisits({ id }: GetPregnancyVisitsRequest, opts?: OperationOpts): Observable<AjaxResponse<Array<PregnancyVisitDTO>>>
+    getPregnancyVisits({ id }: GetPregnancyVisitsRequest, opts?: OperationOpts): Observable<Array<PregnancyVisitDTO> | AjaxResponse<Array<PregnancyVisitDTO>>> {
+        throwIfNullOrUndefined(id, 'id', 'getPregnancyVisits');
+
+        const headers: HttpHeaders = {
+        };
+
+        return this.request<Array<PregnancyVisitDTO>>({
+            url: '/pregnancies/{id}/visits'.replace('{id}', encodeURI(id)),
+            method: 'GET',
+            headers,
         }, opts?.responseOpts);
     };
 
@@ -201,6 +299,27 @@ export class PregnanciesApi extends BaseAPI {
             method: 'PUT',
             headers,
             body: pregnancyDTO,
+        }, opts?.responseOpts);
+    };
+
+    /**
+     */
+    updatePregnancyVisit({ id, visitId, pregnancyVisitDTO }: UpdatePregnancyVisitRequest): Observable<PregnancyVisitDTO>
+    updatePregnancyVisit({ id, visitId, pregnancyVisitDTO }: UpdatePregnancyVisitRequest, opts?: OperationOpts): Observable<AjaxResponse<PregnancyVisitDTO>>
+    updatePregnancyVisit({ id, visitId, pregnancyVisitDTO }: UpdatePregnancyVisitRequest, opts?: OperationOpts): Observable<PregnancyVisitDTO | AjaxResponse<PregnancyVisitDTO>> {
+        throwIfNullOrUndefined(id, 'id', 'updatePregnancyVisit');
+        throwIfNullOrUndefined(visitId, 'visitId', 'updatePregnancyVisit');
+        throwIfNullOrUndefined(pregnancyVisitDTO, 'pregnancyVisitDTO', 'updatePregnancyVisit');
+
+        const headers: HttpHeaders = {
+            'Content-Type': 'application/json',
+        };
+
+        return this.request<PregnancyVisitDTO>({
+            url: '/pregnancies/{id}/visits/{visitId}'.replace('{id}', encodeURI(id)).replace('{visitId}', encodeURI(visitId)),
+            method: 'PUT',
+            headers,
+            body: pregnancyVisitDTO,
         }, opts?.responseOpts);
     };
 

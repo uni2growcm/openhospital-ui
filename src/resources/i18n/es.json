@@ -755,6 +755,197 @@
 			"lmp_future_error": "La fecha de última menstruación (FUM) no puede estar en el futuro.",
 			"cancel_title": "Cancelar",
 			"cancel_confirm": "¿Está seguro de que desea cancelar? Los cambios no guardados se perderán."
+		},
+		"details": {
+			"subtitle": "Embarazo #{{id}} · Código {{code}} · {{age}} años · registrado {{date}}",
+			"record_delivery": "Registrar parto",
+			"new_visit": "Nueva visita",
+			"gestational_age": "Edad gestacional",
+			"days_to_edd": "{{count}} días para FPP",
+			"days_past_edd": "{{count}} días después de FPP",
+			"due_today": "Fecha probable hoy",
+			"edd_from_lmp": "FPP (según FUM)",
+			"edd_ultrasound": "FPP (ecografía)",
+			"visits_label": "Visitas",
+			"next_appointment": "Próxima cita",
+			"risk_badge": {
+				"low": "Riesgo bajo",
+				"medium": "Riesgo medio",
+				"high": "Alto riesgo"
+			},
+			"trimester": {
+				"1": "1er trimestre",
+				"2": "2do trimestre",
+				"3": "3er trimestre",
+				"bar_1": "1er trimestre · 0–13 s",
+				"bar_2": "2do · 14–27 s",
+				"bar_3": "3er · 28–40 s"
+			},
+			"shortcuts": {
+				"admission": "Admisión",
+				"laboratory_exams": "Exámenes de laboratorio",
+				"therapy": "Terapia",
+				"vaccines": "Vacunas",
+				"print_report": "Imprimir informe"
+			},
+			"alert": {
+				"last_visit_prefix": "Última visita ({{date}}):",
+				"bp_value": "PA {{systolic}}/{{diastolic}} mmHg",
+				"proteinuria": "con proteinuria ({{value}})",
+				"edema": "y edema ({{value}})",
+				"preeclampsia_advice": "Evaluar preeclampsia y considerar una cita más temprana."
+			},
+			"charts": {
+				"blood_pressure": "Presión arterial",
+				"systolic": "Sistólica",
+				"diastolic": "Diastólica",
+				"bp_limit": "Límite 140/90",
+				"fundal_height": "Altura uterina",
+				"measured_cm": "Medida (cm)",
+				"expected_range": "Esperada (semanas ± 2 cm)",
+				"expected_min": "Mínimo esperado",
+				"no_data": "Sin mediciones registradas."
+			},
+			"obstetric": {
+				"title": "Antecedentes obstétricos",
+				"gravidity": "Gestaciones",
+				"parity": "Paridad",
+				"term_deliveries": "Partos a término (≥37 s)",
+				"preterm_deliveries": "Partos prematuros (<37 s)",
+				"miscarriages": "Abortos espontáneos",
+				"stillbirths": "Mortinatos",
+				"living_children": "Hijos vivos",
+				"deceased_children": "Hijos fallecidos",
+				"desired_children": "Hijos deseados",
+				"last_child_age": "Edad del último hijo",
+				"breastfeeding": "Lactancia"
+			},
+			"delivery": {
+				"title": "Parto",
+				"empty": "No hay parto registrado para este embarazo.",
+				"date": "Fecha de parto",
+				"mode": "Modo",
+				"blood_loss": "Pérdida de sangre",
+				"newborns": "Recién nacidos",
+				"newborn": "Recién nacido",
+				"birth_declaration": "Declaración de nacimiento",
+				"birth_certificate": "Certificado de nacimiento",
+				"docs_hint": "Disponible una vez registrado un parto con recién nacido."
+			},
+			"visits": {
+				"title": "Visitas",
+				"prenatal": "Prenatal",
+				"postnatal": "Postnatal",
+				"prenatal_short": "prenatal",
+				"postnatal_short": "postnatal",
+				"col_date": "Fecha",
+				"col_type": "Tipo",
+				"col_ga": "EG",
+				"col_weight": "Peso",
+				"col_bp": "PA",
+				"col_fundal_ht": "Altura ut.",
+				"col_fhr": "FCF",
+				"col_presentation": "Presentación",
+				"col_oedema": "Edema",
+				"col_urine": "Orina P / G",
+				"empty": "No hay visitas registradas.",
+				"clinical_notes_prefix": "Notas clínicas · {{date}}",
+				"no_notes": "Sin notas clínicas para esta visita.",
+				"next_appointment": "Próxima cita",
+				"edit_visit": "Editar visita"
+			},
+			"units": {
+				"years_short": "a",
+				"months_short": "m"
+			}
+		},
+		"visit_form": {
+			"new_title": "Nueva visita",
+			"edit_title": "Editar visita",
+			"subtitle_meta": "Pregnancy #{{id}} · G{{g}} P{{p}} · {{risk}}",
+			"ga_from_lmp": "{{weeks}} weeks {{days}} days (from LMP)",
+			"days_count": "{{count}} days",
+			"save_visit": "Guardar visita",
+			"hypertension_title": "Hypertension",
+			"hypertension_desc": "BP is at or above 140/90. With proteinuria, consider pre-eclampsia and raise the risk level.",
+			"postnatal_info": "Postnatal visit: fetal measurements are hidden. Record the newborn's follow-up in the HIV Infant or vaccine screens when relevant.",
+			"dipstick_negative": "Negative",
+			"sections": {
+				"visit_info": "Visit information",
+				"mother": "Mother",
+				"fetus": "Fetus",
+				"examination": "Examination and tests",
+				"plan": "Plan"
+			},
+			"fields": {
+				"visit_date": "Visit date",
+				"typology": "Typology",
+				"days_since_delivery": "Days since delivery",
+				"weight": "Weight",
+				"bp_systolic": "BP systolic",
+				"bp_diastolic": "BP diastolic",
+				"temperature": "Temperature",
+				"oedema": "Oedema",
+				"conjunctiva": "Conjunctiva",
+				"lower_limbs": "Lower limbs",
+				"breasts": "Breasts",
+				"fundal_height": "Fundal height",
+				"abdominal_circ": "Abdominal circ.",
+				"fetal_heart_rate": "Fetal heart rate",
+				"cephalic_engagement": "Cephalic engagement",
+				"fetal_presentation": "Fetal presentation",
+				"urine_protein": "Urine protein (dipstick)",
+				"urine_glucose": "Urine glucose (dipstick)",
+				"vaginal_exam": "Vaginal exam",
+				"clinical_notes": "Clinical notes"
+			},
+			"placeholders": {
+				"select_typology": "Select a typology...",
+				"vaginal_exam": "Not performed"
+			},
+			"hints": {
+				"expected_fh": "Expected {{min}}–{{max}} cm",
+				"normal_fhr": "Normal 110–160"
+			},
+			"edema": {
+				"none": "None",
+				"mild": "Mild",
+				"moderate": "Moderate",
+				"severe": "Severe"
+			},
+			"conjunctiva": {
+				"normal": "Normal",
+				"pale": "Pale",
+				"jaundiced": "Jaundiced"
+			},
+			"engagement": {
+				"not_engaged": "Not engaged",
+				"engaged": "Engaged",
+				"high": "High"
+			},
+			"presentation": {
+				"cephalic": "Cephalic",
+				"breech": "Breech",
+				"transverse": "Transverse",
+				"other": "Other"
+			},
+			"presets": {
+				"plus_1w": "+1 week",
+				"plus_2w": "+2 weeks",
+				"plus_4w": "+4 weeks"
+			},
+			"errors": {
+				"visit_date_required": "Visit date is required.",
+				"visit_date_future": "Visit date cannot be in the future.",
+				"visit_date_before_pregnancy": "Visit date cannot be before pregnancy registration date.",
+				"typology_required": "Visit typology is required."
+			},
+			"visit_created": "Visita registrada",
+			"visit_updated": "Visita actualizada",
+			"create_success": "La visita se ha guardado correctamente.",
+			"update_success": "La visita se ha actualizado correctamente.",
+			"cancel_title": "Cancelar",
+			"cancel_confirm": "¿Está seguro de que desea cancelar? Los cambios no guardados se perderán."
 		}
 	},
 	"errors": {

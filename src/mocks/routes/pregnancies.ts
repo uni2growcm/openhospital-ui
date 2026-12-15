@@ -4,6 +4,8 @@ import {
 	computeMockPregnancyStats,
 	filterMockPregnancies,
 	pregnanciesDTO,
+	pregnancyDeliveryByPregnancyId,
+	pregnancyVisitsByPregnancyId,
 } from '../fixtures/pregnanciesDTO';
 
 let nextPregnancyId = 4000;
@@ -71,6 +73,55 @@ export const pregnanciesRoutes = (server: PollyServer) => {
 				last: page >= totalPages - 1,
 				empty: content.length === 0,
 			});
+		});
+
+		server.get('/:id/visits/:visitId').intercept((req, res) => {
+			const id = Number(req.params.id);
+			const visitId = Number(req.params.visitId);
+			const list = pregnancyVisitsByPregnancyId[id] ?? [];
+			const found = list.find((v) => v.id === visitId);
+			if (!found) {
+				res.status(404);
+			} else {
+				res.status(200).json(found);
+			}
+		});
+
+		server.post('/:id/visits').intercept((req, res) => {
+			const id = Number(req.params.id);
+			const body = req.jsonBody();
+			const list = pregnancyVisitsByPregnancyId[id] ?? [];
+			const nextVisitId = Math.max(200, ...list.map((v) => v.id ?? 0)) + 1;
+			const created = { ...body, id: nextVisitId, pregnancyId: id };
+			pregnancyVisitsByPregnancyId[id] = [...list, created];
+			res.status(201).json(created);
+		});
+
+		server.put('/:id/visits/:visitId').intercept((req, res) => {
+			const id = Number(req.params.id);
+			const visitId = Number(req.params.visitId);
+			const body = req.jsonBody();
+			const list = pregnancyVisitsByPregnancyId[id] ?? [];
+			const updated = { ...body, id: visitId, pregnancyId: id };
+			pregnancyVisitsByPregnancyId[id] = list.map((v) =>
+				v.id === visitId ? updated : v,
+			);
+			res.status(200).json(updated);
+		});
+
+		server.get('/:id/visits').intercept((req, res) => {
+			const id = Number(req.params.id);
+			res.status(200).json(pregnancyVisitsByPregnancyId[id] ?? []);
+		});
+
+		server.get('/:id/delivery').intercept((req, res) => {
+			const id = Number(req.params.id);
+			const delivery = pregnancyDeliveryByPregnancyId[id];
+			if (!delivery) {
+				res.status(204);
+			} else {
+				res.status(200).json(delivery);
+			}
 		});
 
 		server.post('/').intercept((req, res) => {

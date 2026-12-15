@@ -35,6 +35,7 @@ interface IPregnancyTableProps {
 	onStatusChange: (status: PregnancyStatusFilter) => void;
 	onPageChange: (page: number) => void;
 	onPageSizeChange: (size: number) => void;
+	onView?: (id: number) => void;
 	onEdit: (pregnancyId: number) => void;
 }
 
@@ -57,6 +58,7 @@ export const PregnancyTable: FC<IPregnancyTableProps> = ({
 	onStatusChange,
 	onPageChange,
 	onPageSizeChange,
+	onView,
 	onEdit,
 }) => {
 	const { t } = useTranslation();
@@ -255,13 +257,17 @@ export const PregnancyTable: FC<IPregnancyTableProps> = ({
 										<button
 											type="button"
 											className="pregnancies__icon-btn"
+											title={t('maternity.actions.view')}
 											aria-label={t('maternity.actions.view')}
+											data-cy={`pregnancy-view-${record.id}`}
+											onClick={() => onView?.(record.id)}
 										>
 											<VisibilityOutlinedIcon fontSize="small" />
 										</button>
 										<button
 											type="button"
 											className="pregnancies__icon-btn"
+											title={t('maternity.actions.visits')}
 											aria-label={t('maternity.actions.visits')}
 										>
 											<EventNoteOutlinedIcon fontSize="small" />
@@ -269,6 +275,7 @@ export const PregnancyTable: FC<IPregnancyTableProps> = ({
 										<button
 											type="button"
 											className="pregnancies__icon-btn"
+											title={t('maternity.actions.patient')}
 											aria-label={t('maternity.actions.patient')}
 										>
 											<PersonOutlineIcon fontSize="small" />
@@ -277,6 +284,7 @@ export const PregnancyTable: FC<IPregnancyTableProps> = ({
 											type="button"
 											data-cy={`row-more-actions-${record.id}`}
 											className="pregnancies__icon-btn"
+											title={t('maternity.actions.more')}
 											aria-label={t('maternity.actions.more')}
 											onClick={(e) => handleOpenMenu(e, record.id)}
 										>

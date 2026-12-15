@@ -5134,6 +5134,135 @@ paths:
                 type: boolean
       security:
       - bearerAuth: []
+  /pregnancies/{id}/visits:
+    get:
+      tags:
+      - Pregnancies
+      operationId: getPregnancyVisits
+      parameters:
+      - name: id
+        in: path
+        required: true
+        schema:
+          type: integer
+          format: int32
+      responses:
+        "200":
+          description: OK
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/PregnancyVisitDTO"
+      security:
+      - bearerAuth: []
+    post:
+      tags:
+      - Pregnancies
+      operationId: createPregnancyVisit
+      parameters:
+      - name: id
+        in: path
+        required: true
+        schema:
+          type: integer
+          format: int32
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/PregnancyVisitDTO"
+        required: true
+      responses:
+        "201":
+          description: Created
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/PregnancyVisitDTO"
+      security:
+      - bearerAuth: []
+  /pregnancies/{id}/visits/{visitId}:
+    get:
+      tags:
+      - Pregnancies
+      operationId: getPregnancyVisitById
+      parameters:
+      - name: id
+        in: path
+        required: true
+        schema:
+          type: integer
+          format: int32
+      - name: visitId
+        in: path
+        required: true
+        schema:
+          type: integer
+          format: int32
+      responses:
+        "200":
+          description: OK
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/PregnancyVisitDTO"
+      security:
+      - bearerAuth: []
+    put:
+      tags:
+      - Pregnancies
+      operationId: updatePregnancyVisit
+      parameters:
+      - name: id
+        in: path
+        required: true
+        schema:
+          type: integer
+          format: int32
+      - name: visitId
+        in: path
+        required: true
+        schema:
+          type: integer
+          format: int32
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/PregnancyVisitDTO"
+        required: true
+      responses:
+        "200":
+          description: OK
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/PregnancyVisitDTO"
+      security:
+      - bearerAuth: []
+  /pregnancies/{id}/delivery:
+    get:
+      tags:
+      - Pregnancies
+      operationId: getPregnancyDelivery
+      parameters:
+      - name: id
+        in: path
+        required: true
+        schema:
+          type: integer
+          format: int32
+      responses:
+        "200":
+          description: OK
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/PregnancyDeliveryDTO"
+      security:
+      - bearerAuth: []
   /plugins:
     get:
       tags:
@@ -11203,6 +11332,266 @@ components:
           type: boolean
         empty:
           type: boolean
+    NewbornDTO:
+      type: object
+      description: Class representing a newborn linked to a pregnancy delivery
+      properties:
+        id:
+          type: integer
+          format: int32
+          description: Newborn identifier
+          example: 12
+        babyPatientCode:
+          type: integer
+          format: int32
+          description: Baby patient code
+          example: 20901
+        babyName:
+          type: string
+          description: Baby full name
+        babySex:
+          type: string
+          description: Baby sex
+          example: F
+        birthDate:
+          type: string
+          format: date-time
+          description: Birth date and time
+        neonatalStatus:
+          type: string
+          description: Neonatal status
+          enum:
+          - ALIVE
+          - STILLBORN
+          - EARLY_NEONATAL_DEATH
+          - TRANSFERRED
+          - CRITICAL
+        birthOrder:
+          type: string
+          description: Birth order
+          example: 1
+        birthWeight:
+          type: number
+          format: double
+          description: Birth weight in grams
+          example: 3200
+        birthLength:
+          type: number
+          format: double
+          description: Birth length in cm
+          example: 50.0
+        headCircumference:
+          type: number
+          format: double
+          description: Head circumference in cm
+          example: 34.0
+        apgarScore1Min:
+          type: integer
+          format: int32
+          description: APGAR score at 1 minute
+          example: 9
+        apgarScore5Min:
+          type: integer
+          format: int32
+          description: APGAR score at 5 minutes
+          example: 10
+        resuscitationRequired:
+          type: boolean
+          description: Whether resuscitation was required
+        complication:
+          type: string
+          description: Complication notes
+    PregnancyDeliveryDTO:
+      type: object
+      description: Class representing a pregnancy delivery record
+      properties:
+        id:
+          type: integer
+          format: int32
+          description: Delivery identifier
+          example: 55
+        pregnancyId:
+          type: integer
+          format: int32
+          description: Pregnancy identifier
+          example: 3021
+        deliveryDate:
+          type: string
+          format: date-time
+          description: Delivery date and time
+        deliveryTypeCode:
+          type: string
+          description: Delivery typology code
+        deliveryTypeDescription:
+          type: string
+          description: Delivery typology description
+        deliveryMode:
+          type: string
+          description: Delivery mode
+          enum:
+          - SVD
+          - VACUUM
+          - FORCEPS
+          - C_SECTION_ELECTIVE
+          - C_SECTION_EMERGENCY
+        indication:
+          type: string
+          description: Indication for assisted/cesarean delivery
+        anesthesiaUsed:
+          type: string
+          description: Anesthesia used
+        perinealIntegrity:
+          type: string
+          description: Perineal integrity
+          enum:
+          - INTACT
+          - FIRST_DEGREE
+          - SECOND_DEGREE
+          - THIRD_DEGREE
+          - FOURTH_DEGREE
+          - EPISIOTOMY
+        placentaComplete:
+          type: boolean
+          description: Whether the placenta was complete
+        placentaWeight:
+          type: integer
+          format: int32
+          description: Placenta weight in grams
+        estimatedBloodLoss:
+          type: integer
+          format: int32
+          description: Estimated blood loss in ml
+        attendingClinicianId:
+          type: string
+          description: Attending clinician identifier
+        fatherName:
+          type: string
+          description: Father name
+        feedingMode:
+          type: string
+          description: Feeding mode
+        note:
+          type: string
+          description: Delivery clinical note
+        lochia:
+          type: string
+          description: Lochia status
+        newborns:
+          type: array
+          description: Newborns delivered
+          items:
+            $ref: "#/components/schemas/NewbornDTO"
+    PregnancyVisitDTO:
+      type: object
+      description: Class representing a pregnancy consultation visit (prenatal or
+        postnatal)
+      properties:
+        id:
+          type: integer
+          format: int32
+          description: Visit identifier
+          example: 101
+        pregnancyId:
+          type: integer
+          format: int32
+          description: Pregnancy identifier
+          example: 3021
+        visitDate:
+          type: string
+          format: date-time
+          description: Visit date and time
+        visitTypeCode:
+          type: string
+          description: Visit typology code
+          example: ANC4
+        visitTypeDescription:
+          type: string
+          description: Visit typology description
+          example: ANC 4
+        gestationalAge:
+          type: string
+          description: Gestational age at visit (weeks+days)
+          example: 32+1
+        maternalWeight:
+          type: number
+          format: double
+          description: Maternal weight in kg
+          example: 70.5
+        systolicBP:
+          type: integer
+          format: int32
+          description: Systolic blood pressure (mmHg)
+          example: 142
+        diastolicBP:
+          type: integer
+          format: int32
+          description: Diastolic blood pressure (mmHg)
+          example: 92
+        temperature:
+          type: number
+          format: double
+          description: Body temperature in Celsius
+          example: 36.8
+        fundalHeight:
+          type: number
+          format: double
+          description: Fundal height in cm
+          example: 31.0
+        abdominalCircumference:
+          type: number
+          format: double
+          description: Abdominal circumference in cm
+          example: 95.0
+        fetalHeartRate:
+          type: integer
+          format: int32
+          description: Fetal heart rate in bpm
+          example: 142
+        fetalPresentation:
+          type: string
+          description: Fetal presentation
+          example: Cephalic
+        cephalicEngagement:
+          type: string
+          description: Cephalic engagement
+        edemaPresence:
+          type: string
+          description: Edema presence
+          example: Mild
+        conjunctivaStatus:
+          type: string
+          description: Conjunctiva status
+        lowerLimbs:
+          type: string
+          description: Lower limbs examination
+        breasts:
+          type: string
+          description: Breasts examination
+        vaginalExam:
+          type: string
+          description: Vaginal examination
+        urineProtein:
+          type: string
+          description: Urine protein result
+          example: "+"
+        urineGlucose:
+          type: string
+          description: Urine glucose result
+          example: Neg
+        nextAppointmentDate:
+          type: string
+          format: date
+          description: Next scheduled appointment date
+        clinicalNotes:
+          type: string
+          description: Clinical notes and observations
+        postnatal:
+          type: boolean
+          description: Whether the visit occurred after delivery (postnatal)
+        lock:
+          type: integer
+          format: int32
+          description: Optimistic lock version
     PregnancyStatsDTO:
       type: object
       properties:

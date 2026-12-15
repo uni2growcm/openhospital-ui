@@ -104,6 +104,7 @@ models/MedicalWardIdDTO.ts
 models/MovementDTO.ts
 models/MovementTypeDTO.ts
 models/MovementWardDTO.ts
+models/NewbornDTO.ts
 models/OpdDTO.ts
 models/OpdWithOperationRowDTO.ts
 models/OperationDTO.ts
@@ -133,7 +134,9 @@ models/PluginDefinition.ts
 models/PluginPermission.ts
 models/PluginRoute.ts
 models/PregnancyDTO.ts
+models/PregnancyDeliveryDTO.ts
 models/PregnancyStatsDTO.ts
+models/PregnancyVisitDTO.ts
 models/PregnantTreatmentTypeDTO.ts
 models/PriceDTO.ts
 models/PriceListDTO.ts
