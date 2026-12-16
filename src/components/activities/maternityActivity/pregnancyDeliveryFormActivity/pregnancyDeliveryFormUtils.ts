@@ -110,6 +110,7 @@ export const buildInitialDeliveryForm = (
 			fatherAlive: true,
 			fatherBirthplace: '',
 			fatherProfession: '',
+			fatherPhone: '',
 			fatherAddress: '',
 			feedingMode: '',
 			lochia: '',
@@ -150,6 +151,7 @@ export const buildInitialDeliveryForm = (
 		fatherAlive: delivery.fatherAlive ?? true,
 		fatherBirthplace: delivery.fatherBirthplace ?? '',
 		fatherProfession: delivery.fatherProfession ?? '',
+		fatherPhone: delivery.fatherPhone ?? '',
 		fatherAddress: delivery.fatherAddress ?? '',
 		feedingMode: delivery.feedingMode ?? '',
 		lochia: delivery.lochia ?? '',
@@ -227,6 +229,7 @@ export const buildDeliveryPayload = (
 	fatherAlive: values.fatherAlive,
 	fatherBirthplace: values.fatherBirthplace.trim() || undefined,
 	fatherProfession: values.fatherProfession.trim() || undefined,
+	fatherPhone: values.fatherPhone.trim() || undefined,
 	fatherAddress: values.fatherAddress.trim() || undefined,
 	feedingMode: values.feedingMode.trim() || undefined,
 	lochia: values.lochia.trim() || undefined,
@@ -341,6 +344,14 @@ export const validateDeliveryForm = (
 		const fa = Number(values.fatherAge);
 		if (Number.isNaN(fa) || fa < 0 || fa > 120) {
 			errors.fatherAge = 'maternity.delivery_form.errors.invalid_age';
+		}
+	}
+
+	if (values.fatherPhone.trim()) {
+		const phone = values.fatherPhone.trim();
+		const digits = phone.replace(/\D/g, '');
+		if (!/^[0-9+\s\-().]+$/.test(phone) || digits.length < 6) {
+			errors.fatherPhone = 'common.incorrectformat';
 		}
 	}
 

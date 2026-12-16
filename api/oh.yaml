@@ -11607,6 +11607,9 @@ components:
         fatherProfession:
           type: string
           description: Father profession
+        fatherPhone:
+          type: string
+          description: Father phone number
         fatherAddress:
           type: string
           description: Father address

@@ -1742,7 +1742,7 @@
 			"sidebar_note": "Il salvataggio crea una scheda paziente per ogni neonato, collegata alla madre, e segna la gravidanza come Completata.",
 			"labour_duration": "Durata travaglio {{hours}} h {{minutes}} min",
 			"rom_duration": "Rottura membrane al parto {{hours}} h {{minutes}} min",
-			"duration_hint": "Avvisa oltre 24 h e blocca oltre 72 h, come su desktop.",
+			"duration_hint": "Warns above 24 h and blocks above 72 h.",
 			"pph_hint": "EPP da 500 ml",
 			"apgar_hint": "0–10 · inferiore a 7 a 5 min suggerisce follow-up rianimazione",
 			"confirm_save": "Sei sicuro di voler salvare questo parto?",
@@ -1790,7 +1790,8 @@
 				"father_address": "Indirizzo",
 				"feeding_mode": "Modalità di alimentazione",
 				"lochia": "Lochiazioni / sanguinamento",
-				"note": "Nota (consigli)"
+				"note": "Nota (consigli)",
+				"father_phone": "Phone number"
 			},
 			"modes": {
 				"svd": "Vaginale spontaneo",

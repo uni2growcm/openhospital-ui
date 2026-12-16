@@ -46,6 +46,7 @@ export interface DeliveryFormValues {
 	fatherAlive: boolean;
 	fatherBirthplace: string;
 	fatherProfession: string;
+	fatherPhone: string;
 	fatherAddress: string;
 	feedingMode: string;
 	lochia: string;
@@ -72,6 +73,7 @@ export interface DeliveryFormErrors {
 	estimatedBloodLoss?: string;
 	placentaWeight?: string;
 	fatherAge?: string;
+	fatherPhone?: string;
 	newborns?: Record<number, NewbornFormErrors>;
 }
 

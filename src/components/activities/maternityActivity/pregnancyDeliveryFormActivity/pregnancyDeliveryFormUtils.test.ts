@@ -71,6 +71,7 @@ describe('pregnancyDeliveryFormUtils', () => {
 		form.placentaWeight = '520';
 		form.fatherName = 'Nyemb Jean-Pierre';
 		form.fatherAge = '24';
+		form.fatherPhone = '+237 699 00 11 22';
 		form.newborns[0].firstName = 'Baby';
 		form.newborns[0].secondName = 'Ngo Nyemb';
 		form.newborns[0].birthDate = '2026-10-18T07:40';
@@ -90,6 +91,7 @@ describe('pregnancyDeliveryFormUtils', () => {
 		expect(dto.estimatedBloodLoss).toBe(160);
 		expect(dto.placentaWeight).toBe(520);
 		expect(dto.fatherAge).toBe(24);
+		expect(dto.fatherPhone).toBe('+237 699 00 11 22');
 		expect(dto.newborns).toHaveLength(1);
 		expect(dto.newborns?.[0]?.firstName).toBe('Baby');
 		expect(dto.newborns?.[0]?.birthWeight).toBe(3150);

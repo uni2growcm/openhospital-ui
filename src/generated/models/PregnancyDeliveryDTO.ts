@@ -136,6 +136,12 @@ export interface PregnancyDeliveryDTO {
      */
     fatherProfession?: string;
     /**
+     * Father phone number
+     * @type {string}
+     * @memberof PregnancyDeliveryDTO
+     */
+    fatherPhone?: string;
+    /**
      * Father address
      * @type {string}
      * @memberof PregnancyDeliveryDTO

@@ -961,7 +961,7 @@
 			"sidebar_note": "Al guardar se crea un registro de paciente para cada recién nacido, vinculado a la madre, y marca el embarazo como Completado.",
 			"labour_duration": "Duración del trabajo de parto {{hours}} h {{minutes}} min",
 			"rom_duration": "RPM hasta el parto {{hours}} h {{minutes}} min",
-			"duration_hint": "Advierte por encima de 24 h y bloquea por encima de 72 h, como en escritorio.",
+			"duration_hint": "Warns above 24 h and blocks above 72 h.",
 			"pph_hint": "HPP a partir de 500 ml",
 			"apgar_hint": "0–10 · menos de 7 a los 5 min sugiere seguimiento de reanimación",
 			"confirm_save": "¿Está seguro de que desea guardar este parto?",
@@ -1009,7 +1009,8 @@
 				"father_address": "Dirección",
 				"feeding_mode": "Modo de alimentación",
 				"lochia": "Loquios / sangrado",
-				"note": "Nota (consejos)"
+				"note": "Nota (consejos)",
+				"father_phone": "Phone number"
 			},
 			"modes": {
 				"svd": "Vaginal espontáneo",

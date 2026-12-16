@@ -1818,7 +1818,7 @@
 			"sidebar_note": "L’enregistrement crée un dossier patient pour chaque nouveau-né, lié à la mère, et passe la grossesse au statut Terminée.",
 			"labour_duration": "Durée du travail {{hours}} h {{minutes}} min",
 			"rom_duration": "Rupture à accouchement {{hours}} h {{minutes}} min",
-			"duration_hint": "Avertit au-delà de 24 h et bloque au-delà de 72 h, comme sur desktop.",
+			"duration_hint": "Avertit au-delà de 24 h et bloque au-delà de 72 h.",
 			"pph_hint": "HPP à partir de 500 ml",
 			"apgar_hint": "0–10 · inférieur à 7 à 5 min suggère un suivi de réanimation",
 			"confirm_save": "Voulez-vous vraiment enregistrer cet accouchement ?",
@@ -1866,7 +1866,8 @@
 				"feeding_mode": "Mode d’alimentation",
 				"lochia": "Lochies / saignements",
 				"note": "Note (conseils)",
-				"indication": "Indication"
+				"indication": "Indication",
+				"father_phone": "Numéro de téléphone"
 			},
 			"modes": {
 				"svd": "Voie basse spontanée",

@@ -1571,7 +1571,7 @@ export const PregnancyDeliveryFormActivity: FC = () => {
 										/>
 									</div>
 
-									<div className="delivery-form__grid delivery-form__grid--2">
+									<div className="delivery-form__grid delivery-form__grid--3">
 										<TextField
 											id="father-profession"
 											fullWidth
@@ -1586,6 +1586,32 @@ export const PregnancyDeliveryFormActivity: FC = () => {
 											}
 											slotProps={{
 												htmlInput: { 'data-cy': 'delivery-father-profession' },
+											}}
+										/>
+
+										<TextField
+											id="father-phone"
+											type="tel"
+											fullWidth
+											size="small"
+											variant="outlined"
+											label={t('maternity.delivery_form.fields.father_phone')}
+											value={values.fatherPhone}
+											error={Boolean(errors.fatherPhone)}
+											helperText={
+												errors.fatherPhone ? t(errors.fatherPhone) : undefined
+											}
+											onChange={(e) =>
+												updateField(
+													'fatherPhone',
+													e.target.value.replace(/[^0-9+\s\-()]/g, ''),
+												)
+											}
+											slotProps={{
+												htmlInput: {
+													inputMode: 'tel',
+													'data-cy': 'delivery-father-phone',
+												},
 											}}
 										/>
 

@@ -206,6 +206,7 @@ describe('Maternity Activity specs', () => {
 
 		cy.dataCy('delivery-father-name').clear().type('Nyemb Jean-Pierre');
 		cy.dataCy('delivery-father-age').clear().type('24');
+		cy.dataCy('delivery-father-phone').clear().type('699001122');
 		cy.dataCy('delivery-feeding-mode').select('Exclusive breastfeeding');
 		cy.dataCy('delivery-lochia').select('Normal');
 

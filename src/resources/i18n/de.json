@@ -1366,7 +1366,7 @@
 			"sidebar_note": "Beim Speichern wird für jedes Neugeborene eine mit der Mutter verknüpfte Patientenakte erstellt und die Schwangerschaft als Abgeschlossen markiert.",
 			"labour_duration": "Wehendauer {{hours}} Std. {{minutes}} Min.",
 			"rom_duration": "Blasensprung bis Geburt {{hours}} Std. {{minutes}} Min.",
-			"duration_hint": "Warnt ab 24 Std. und blockiert ab 72 Std., wie am Desktop.",
+			"duration_hint": "Warns above 24 h and blocks above 72 h.",
 			"pph_hint": "PPH ab 500 ml",
 			"apgar_hint": "0–10 · unter 7 nach 5 Min. empfiehlt Reanimationskontrolle",
 			"confirm_save": "Möchten Sie diese Geburt wirklich speichern?",
@@ -1414,7 +1414,8 @@
 				"father_address": "Adresse",
 				"feeding_mode": "Ernährungsform",
 				"lochia": "Wochenfluss / Blutung",
-				"note": "Notiz (Empfehlungen)"
+				"note": "Notiz (Empfehlungen)",
+				"father_phone": "Phone number"
 			},
 			"modes": {
 				"svd": "Spontangeburt",

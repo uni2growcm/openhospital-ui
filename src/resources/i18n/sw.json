@@ -961,7 +961,7 @@
 			"sidebar_note": "Saving creates a patient record for each newborn, linked to the mother, and marks the pregnancy Completed.",
 			"labour_duration": "Labour duration {{hours}} h {{minutes}} min",
 			"rom_duration": "ROM to delivery {{hours}} h {{minutes}} min",
-			"duration_hint": "Warns above 24 h and blocks above 72 h, as on desktop.",
+			"duration_hint": "Warns above 24 h and blocks above 72 h.",
 			"pph_hint": "PPH from 500 ml",
 			"apgar_hint": "0–10 · below 7 at 5 min suggests resuscitation follow-up",
 			"confirm_save": "Are you sure you want to save this delivery?",
@@ -1009,7 +1009,8 @@
 				"feeding_mode": "Feeding mode",
 				"lochia": "Lochia / bleeding",
 				"note": "Note (advice)",
-				"indication": "Indication"
+				"indication": "Indication",
+				"father_phone": "Phone number"
 			},
 			"modes": {
 				"svd": "Spontaneous vaginal",

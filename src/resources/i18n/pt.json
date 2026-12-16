@@ -961,7 +961,7 @@
 			"sidebar_note": "Salvar cria um registro de paciente para cada recém-nascido, vinculado à mãe, e marca a gravidez como Concluída.",
 			"labour_duration": "Duração do trabalho de parto {{hours}} h {{minutes}} min",
 			"rom_duration": "Rotura de membranas ao parto {{hours}} h {{minutes}} min",
-			"duration_hint": "Avisa acima de 24 h e bloqueia acima de 72 h, como no desktop.",
+			"duration_hint": "Warns above 24 h and blocks above 72 h.",
 			"pph_hint": "HPP a partir de 500 ml",
 			"apgar_hint": "0–10 · abaixo de 7 aos 5 min sugere acompanhamento de reanimação",
 			"confirm_save": "Tem certeza de que deseja salvar este parto?",
@@ -1009,7 +1009,8 @@
 				"father_address": "Endereço",
 				"feeding_mode": "Modo de alimentação",
 				"lochia": "Lóquios / sangramento",
-				"note": "Nota (conselhos)"
+				"note": "Nota (conselhos)",
+				"father_phone": "Phone number"
 			},
 			"modes": {
 				"svd": "Vaginal espontâneo",
