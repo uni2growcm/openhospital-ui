@@ -1934,7 +1934,13 @@
 				"birth_date_required": "La date de naissance est obligatoire.",
 				"weight_required": "Le poids de naissance est obligatoire.",
 				"weight_positive": "Le poids de naissance doit être supérieur à 0.",
-				"apgar_range": "Le score APGAR doit être compris entre 0 et 10."
+				"apgar_range": "Le score APGAR doit être compris entre 0 et 10.",
+				"date_before_lmp": "La date d’accouchement ne peut pas être antérieure à la DDR",
+				"sex_invalid": "Le sexe doit être Femme ou Homme",
+				"birth_date_future": "La date de naissance ne peut pas être dans le futur",
+				"birth_date_before_delivery": "La date de naissance ne peut pas être antérieure à la date d’accouchement",
+				"birth_order_invalid": "Le rang de naissance doit être un entier positif",
+				"birth_order_duplicate": "Le rang de naissance doit être unique pour chaque nouveau-né"
 			}
 		},
 		"delete": {

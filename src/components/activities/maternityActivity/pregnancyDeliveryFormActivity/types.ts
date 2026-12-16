@@ -59,6 +59,7 @@ export interface NewbornFormErrors {
 	babySex?: string;
 	birthDate?: string;
 	birthWeight?: string;
+	birthOrder?: string;
 	apgarScore1Min?: string;
 	apgarScore5Min?: string;
 }

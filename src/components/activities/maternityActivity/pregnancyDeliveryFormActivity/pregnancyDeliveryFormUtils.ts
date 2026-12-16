@@ -257,6 +257,7 @@ export const buildDeliveryPayload = (
 export const validateDeliveryForm = (
 	values: DeliveryFormValues,
 	now: Date = new Date(),
+	pregnancyLmp?: string,
 ): DeliveryFormErrors => {
 	const errors: DeliveryFormErrors = {};
 
@@ -264,12 +265,23 @@ export const validateDeliveryForm = (
 		errors.deliveryTypeCode = 'maternity.delivery_form.errors.type_required';
 	}
 
+	let parsedDeliveryDate: Date | null = null;
 	if (!values.deliveryDate.trim()) {
 		errors.deliveryDate = 'maternity.delivery_form.errors.date_required';
 	} else {
 		const deliveryDate = new Date(values.deliveryDate);
-		if (deliveryDate.getTime() > now.getTime()) {
-			errors.deliveryDate = 'maternity.delivery_form.errors.date_future';
+		if (!Number.isNaN(deliveryDate.getTime())) {
+			parsedDeliveryDate = deliveryDate;
+			if (deliveryDate.getTime() > now.getTime()) {
+				errors.deliveryDate = 'maternity.delivery_form.errors.date_future';
+			} else if (pregnancyLmp) {
+				const lmpIso = pregnancyLmp.slice(0, 10);
+				const deliveryIso = values.deliveryDate.slice(0, 10);
+				if (lmpIso && deliveryIso && deliveryIso < lmpIso) {
+					errors.deliveryDate =
+						'maternity.delivery_form.errors.date_before_lmp';
+				}
+			}
 		}
 	}
 
@@ -333,6 +345,7 @@ export const validateDeliveryForm = (
 	}
 
 	const nbErrors: Record<number, NewbornFormErrors> = {};
+	const seenBirthOrders = new Set<number>();
 	values.newborns.forEach((nb, idx) => {
 		const e: NewbornFormErrors = {};
 		if (!nb.firstName.trim()) {
@@ -341,8 +354,24 @@ export const validateDeliveryForm = (
 		if (!nb.secondName.trim()) {
 			e.secondName = 'maternity.delivery_form.errors.last_name_required';
 		}
+		if (nb.babySex !== 'M' && nb.babySex !== 'F') {
+			e.babySex = 'maternity.delivery_form.errors.sex_invalid';
+		}
 		if (!nb.birthDate.trim()) {
 			e.birthDate = 'maternity.delivery_form.errors.birth_date_required';
+		} else {
+			const nbBirthDate = new Date(nb.birthDate);
+			if (!Number.isNaN(nbBirthDate.getTime())) {
+				if (nbBirthDate.getTime() > now.getTime()) {
+					e.birthDate = 'maternity.delivery_form.errors.birth_date_future';
+				} else if (
+					parsedDeliveryDate &&
+					nbBirthDate.getTime() < parsedDeliveryDate.getTime()
+				) {
+					e.birthDate =
+						'maternity.delivery_form.errors.birth_date_before_delivery';
+				}
+			}
 		}
 		if (!nb.birthWeight.trim()) {
 			e.birthWeight = 'maternity.delivery_form.errors.weight_required';
@@ -350,6 +379,16 @@ export const validateDeliveryForm = (
 			const w = Number(nb.birthWeight);
 			if (Number.isNaN(w) || w <= 0) {
 				e.birthWeight = 'maternity.delivery_form.errors.weight_positive';
+			}
+		}
+		if (nb.birthOrder.trim()) {
+			const order = Number(nb.birthOrder.trim());
+			if (!Number.isInteger(order) || order < 1) {
+				e.birthOrder = 'maternity.delivery_form.errors.birth_order_invalid';
+			} else if (seenBirthOrders.has(order)) {
+				e.birthOrder = 'maternity.delivery_form.errors.birth_order_duplicate';
+			} else {
+				seenBirthOrders.add(order);
 			}
 		}
 		if (nb.apgarScore1Min.trim()) {

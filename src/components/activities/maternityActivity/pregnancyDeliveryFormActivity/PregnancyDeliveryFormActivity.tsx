@@ -413,7 +413,11 @@ export const PregnancyDeliveryFormActivity: FC = () => {
 
 	const handleSubmit = (event: FormEvent<HTMLFormElement>) => {
 		event.preventDefault();
-		const validationErrors = validateDeliveryForm(values);
+		const validationErrors = validateDeliveryForm(
+			values,
+			new Date(),
+			pregnancy?.lmp,
+		);
 		setErrors(validationErrors);
 
 		if (hasDeliveryFormErrors(validationErrors)) {
@@ -1219,6 +1223,12 @@ export const PregnancyDeliveryFormActivity: FC = () => {
 														'maternity.delivery_form.fields.birth_order',
 													)}
 													value={activeNewborn.birthOrder}
+													error={Boolean(activeNbErrors.birthOrder)}
+													helperText={
+														activeNbErrors.birthOrder
+															? t(activeNbErrors.birthOrder)
+															: undefined
+													}
 													onChange={(e) =>
 														updateNewbornField(
 															activeNewbornIdx,

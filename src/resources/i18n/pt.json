@@ -1078,7 +1078,13 @@
 				"birth_date_required": "A data de nascimento é obrigatória.",
 				"weight_required": "O peso ao nascer é obrigatório.",
 				"weight_positive": "O peso ao nascer deve ser maior que 0.",
-				"apgar_range": "O índice APGAR deve estar entre 0 e 10."
+				"apgar_range": "O índice APGAR deve estar entre 0 e 10.",
+				"date_before_lmp": "Delivery date cannot be before LMP date",
+				"sex_invalid": "Sex must be Female or Male",
+				"birth_date_future": "Birth date cannot be in the future",
+				"birth_date_before_delivery": "Birth date cannot be before delivery date",
+				"birth_order_invalid": "Birth order must be a positive integer",
+				"birth_order_duplicate": "Birth order must be unique for each newborn"
 			}
 		},
 		"delete": {

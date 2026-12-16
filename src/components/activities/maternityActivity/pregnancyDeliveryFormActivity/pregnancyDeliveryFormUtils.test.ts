@@ -94,4 +94,61 @@ describe('pregnancyDeliveryFormUtils', () => {
 		expect(dto.newborns?.[0]?.firstName).toBe('Baby');
 		expect(dto.newborns?.[0]?.birthWeight).toBe(3150);
 	});
+
+	it('validates deliveryDate vs LMP, newborn birthDate, sex and birthOrder consistency', () => {
+		const form = buildInitialDeliveryForm(
+			null,
+			{ patientCode: 20430, patientName: 'Ngo Nyemb Pauline' },
+			'DT_NORMAL',
+		);
+		form.deliveryDate = '2026-02-01T07:40';
+		form.newborns[0].firstName = 'Baby';
+		form.newborns[0].secondName = 'Ngo';
+		form.newborns[0].babySex = 'X' as 'F' | 'M';
+		form.newborns[0].birthDate = '2026-02-01T07:00';
+		form.newborns[0].birthWeight = '3100';
+		form.newborns[0].birthOrder = '0';
+
+		const errors = validateDeliveryForm(
+			form,
+			new Date('2026-10-18T12:00:00'),
+			'2026-03-02T00:00:00',
+		);
+		expect(errors.deliveryDate).toBe(
+			'maternity.delivery_form.errors.date_before_lmp',
+		);
+		expect(errors.newborns?.[0]?.babySex).toBe(
+			'maternity.delivery_form.errors.sex_invalid',
+		);
+		expect(errors.newborns?.[0]?.birthDate).toBe(
+			'maternity.delivery_form.errors.birth_date_before_delivery',
+		);
+		expect(errors.newborns?.[0]?.birthOrder).toBe(
+			'maternity.delivery_form.errors.birth_order_invalid',
+		);
+
+		// Duplicate birthOrder + future newborn birthDate
+		form.deliveryDate = '2026-10-18T07:40';
+		form.newborns[0].babySex = 'F';
+		form.newborns[0].birthDate = '2026-10-19T07:40';
+		form.newborns[0].birthOrder = '1';
+		form.newborns.push({
+			...form.newborns[0],
+			firstName: 'Baby2',
+			birthDate: '2026-10-18T07:45',
+			birthOrder: '1',
+		});
+
+		const dupErrors = validateDeliveryForm(
+			form,
+			new Date('2026-10-18T12:00:00'),
+			'2026-03-02T00:00:00',
+		);
+		expect(dupErrors.newborns?.[0]?.birthDate).toBe(
+			'maternity.delivery_form.errors.birth_date_future',
+		);
+		expect(dupErrors.newborns?.[1]?.birthOrder).toBe(
+			'maternity.delivery_form.errors.birth_order_duplicate',
+		);
+	});
 });
