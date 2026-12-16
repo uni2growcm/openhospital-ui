@@ -331,7 +331,7 @@ export const PregnancyTable: FC<IPregnancyTableProps> = ({
 				<MenuItem
 					data-cy="row-action-add-visit"
 					onClick={handleAddVisitClick}
-					sx={{ color: 'error.main' }}
+					sx={{ color: 'text.primary' }}
 				>
 					<ListItemIcon sx={{ color: 'error.main' }}>
 						<EventNoteOutlinedIcon fontSize="small" />
@@ -341,7 +341,7 @@ export const PregnancyTable: FC<IPregnancyTableProps> = ({
 				<MenuItem
 					data-cy="row-action-delivery"
 					onClick={handleDeliveryClick}
-					sx={{ color: 'error.main' }}
+					sx={{ color: 'text.primary' }}
 				>
 					<ListItemIcon sx={{ color: 'error.main' }}>
 						<PersonOutlineIcon fontSize="small" />

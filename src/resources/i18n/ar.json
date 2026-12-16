@@ -947,7 +947,8 @@
 			"create_success": "تم حفظ الزيارة بنجاح.",
 			"update_success": "تم تحديث الزيارة بنجاح.",
 			"cancel_title": "إلغاء",
-			"cancel_confirm": "هل أنت متأكد أنك تريد الإلغاء؟ ستفقد التغييرات غير المحفوظة."
+			"cancel_confirm": "هل أنت متأكد أنك تريد الإلغاء؟ ستفقد التغييرات غير المحفوظة.",
+			"postnatal_only_completed": "Available only when the pregnancy is completed"
 		},
 		"delivery_form": {
 			"new_title": "Record delivery",

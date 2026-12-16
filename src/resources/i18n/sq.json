@@ -1347,7 +1347,8 @@
 			"create_success": "Vizita u ruajt me sukses.",
 			"update_success": "Vizita u përditësua me sukses.",
 			"cancel_title": "Anulo",
-			"cancel_confirm": "Jeni i sigurt që doni të anuloni? Ndryshimet e paruajtura do të humbasin."
+			"cancel_confirm": "Jeni i sigurt që doni të anuloni? Ndryshimet e paruajtura do të humbasin.",
+			"postnatal_only_completed": "Available only when the pregnancy is completed"
 		},
 		"delivery_form": {
 			"new_title": "Record delivery",

@@ -200,7 +200,7 @@ describe('Maternity Activity specs', () => {
 		cy.dataCy('newborn-first-name').clear().type('Baby');
 		cy.dataCy('newborn-last-name').clear().type('Ngo Nyemb');
 		cy.dataCy('newborn-birth-date').clear().type('2026-10-18T07:40');
-		cy.dataCy('newborn-birth-weight').clear().type('3150');
+		cy.dataCy('newborn-birth-weight').clear().type('3.15');
 		cy.dataCy('newborn-apgar-1').clear().type('8');
 		cy.dataCy('newborn-apgar-5').clear().type('9');
 
@@ -215,7 +215,7 @@ describe('Maternity Activity specs', () => {
 		cy.url().should('include', '/maternity/pregnancies/3019');
 		cy.dataCy('pregnancy-details-delivery-card')
 			.should('contain.text', 'Baby Ngo Nyemb')
-			.and('contain.text', '3150 g');
+			.and('contain.text', '3.15 kg');
 	});
 
 	it('should delete a pregnancy visit after confirmation', () => {

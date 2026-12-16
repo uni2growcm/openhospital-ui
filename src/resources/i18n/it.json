@@ -1727,7 +1727,8 @@
 			"create_success": "La visita è stata salvata con successo.",
 			"update_success": "La visita è stata aggiornata con successo.",
 			"cancel_title": "Annulla",
-			"cancel_confirm": "Sei sicuro di voler annullare? Le modifiche non salvate andranno perse."
+			"cancel_confirm": "Sei sicuro di voler annullare? Le modifiche non salvate andranno perse.",
+			"postnatal_only_completed": "Available only when the pregnancy is completed"
 		},
 		"delivery_form": {
 			"new_title": "Registra parto",

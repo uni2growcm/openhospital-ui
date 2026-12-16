@@ -947,7 +947,8 @@
 			"create_success": "Ziara imehifadhiwa kikamilifu.",
 			"update_success": "Ziara imesasishwa kikamilifu.",
 			"cancel_title": "Ghairi",
-			"cancel_confirm": "Una uhakika unataka kughairi? Mabadiliko ambayo hayajahifadhiwa yatapotea."
+			"cancel_confirm": "Una uhakika unataka kughairi? Mabadiliko ambayo hayajahifadhiwa yatapotea.",
+			"postnatal_only_completed": "Available only when the pregnancy is completed"
 		},
 		"delivery_form": {
 			"new_title": "Record delivery",

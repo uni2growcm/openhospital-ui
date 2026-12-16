@@ -1808,7 +1808,8 @@
 			"create_success": "The visit has been saved successfully.",
 			"update_success": "The visit has been updated successfully.",
 			"cancel_title": "Cancel",
-			"cancel_confirm": "Are you sure you want to cancel? Unsaved changes will be lost."
+			"cancel_confirm": "Are you sure you want to cancel? Unsaved changes will be lost.",
+			"postnatal_only_completed": "Available only when the pregnancy is completed"
 		},
 		"delivery_form": {
 			"new_title": "Record delivery",

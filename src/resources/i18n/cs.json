@@ -570,7 +570,8 @@
 			"create_success": "Návštěva byla úspěšně uložena.",
 			"update_success": "Návštěva byla úspěšně aktualizována.",
 			"cancel_title": "Zrušit",
-			"cancel_confirm": "Opravdu chcete zrušit? Neuložené změny budou ztraceny."
+			"cancel_confirm": "Opravdu chcete zrušit? Neuložené změny budou ztraceny.",
+			"postnatal_only_completed": "Available only when the pregnancy is completed"
 		},
 		"delivery_form": {
 			"new_title": "Record delivery",

@@ -947,7 +947,8 @@
 			"create_success": "La visita se ha guardado correctamente.",
 			"update_success": "La visita se ha actualizado correctamente.",
 			"cancel_title": "Cancelar",
-			"cancel_confirm": "¿Está seguro de que desea cancelar? Los cambios no guardados se perderán."
+			"cancel_confirm": "¿Está seguro de que desea cancelar? Los cambios no guardados se perderán.",
+			"postnatal_only_completed": "Available only when the pregnancy is completed"
 		},
 		"delivery_form": {
 			"new_title": "Registrar parto",

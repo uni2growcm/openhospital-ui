@@ -99,6 +99,11 @@
       background: #0f172a;
       color: $c-white;
     }
+
+    &:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
+    }
   }
 
   .pregnancy-visit-form__card {

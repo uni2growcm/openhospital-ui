@@ -1803,7 +1803,8 @@
 			"create_success": "La visite a été enregistrée avec succès.",
 			"update_success": "La visite a été modifiée avec succès.",
 			"cancel_title": "Annuler",
-			"cancel_confirm": "Êtes-vous sûr de vouloir annuler ? Les modifications non enregistrées seront perdues."
+			"cancel_confirm": "Êtes-vous sûr de vouloir annuler ? Les modifications non enregistrées seront perdues.",
+			"postnatal_only_completed": "Disponible uniquement lorsque la grossesse est terminée"
 		},
 		"delivery_form": {
 			"new_title": "Enregistrer l’accouchement",

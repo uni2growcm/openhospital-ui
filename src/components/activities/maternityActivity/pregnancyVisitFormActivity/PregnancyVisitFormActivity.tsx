@@ -96,9 +96,23 @@ export const PregnancyVisitFormActivity: FC = () => {
 	}, [dispatch, pregnancyId, isEditMode, parsedVisitId]);
 
 	const pregnancy = detailState.data;
-	const delivery = deliveryState.data ?? null;
+	const delivery =
+		deliveryState.data?.pregnancyId === pregnancyId
+			? deliveryState.data
+			: null;
 	const existingVisit = visitDetailState.data;
 	const typologies = typologiesState.data ?? [];
+
+	const isPregnancyCompleted =
+		(pregnancy?.status ?? '').toUpperCase() === 'COMPLETED';
+	const canPostnatal =
+		isPregnancyCompleted || (isEditMode && Boolean(existingVisit?.postnatal));
+
+	useEffect(() => {
+		if (!canPostnatal && mode === 'POSTNATAL') {
+			setMode('PRENATAL');
+		}
+	}, [canPostnatal, mode]);
 
 	useEffect(() => {
 		if (initialized) return;
@@ -108,16 +122,22 @@ export const PregnancyVisitFormActivity: FC = () => {
 				setMode(existingVisit.postnatal ? 'POSTNATAL' : 'PRENATAL');
 				setInitialized(true);
 			}
-		} else if (typologiesState.status !== 'LOADING') {
+		} else if (
+			typologiesState.status !== 'LOADING' &&
+			detailState.status !== 'LOADING'
+		) {
 			const defaultCode = typologies[0]?.code ?? '';
 			setValues((prev) => ({
 				...prev,
 				visitTypeCode: prev.visitTypeCode || defaultCode,
 			}));
-			if (delivery) {
+			if (isPregnancyCompleted) {
 				setMode('POSTNATAL');
 			}
-			if (typologiesState.status === 'SUCCESS' || typologiesState.status === 'FAIL') {
+			if (
+				typologiesState.status === 'SUCCESS' ||
+				typologiesState.status === 'FAIL'
+			) {
 				setInitialized(true);
 			}
 		}
@@ -127,8 +147,9 @@ export const PregnancyVisitFormActivity: FC = () => {
 		visitDetailState.status,
 		existingVisit,
 		typologiesState.status,
+		detailState.status,
 		typologies,
-		delivery,
+		isPregnancyCompleted,
 	]);
 
 	const saveState = isEditMode ? updateState : createState;
@@ -349,12 +370,22 @@ export const PregnancyVisitFormActivity: FC = () => {
 										role="tab"
 										aria-selected={mode === 'POSTNATAL'}
 										data-cy="visit-mode-postnatal"
+										disabled={!canPostnatal}
+										title={
+											!canPostnatal
+												? t('maternity.visit_form.postnatal_only_completed')
+												: undefined
+										}
 										className={`pregnancy-visit-form__mode-btn ${
 											mode === 'POSTNATAL'
 												? 'pregnancy-visit-form__mode-btn--active'
 												: ''
 										}`}
-										onClick={() => setMode('POSTNATAL')}
+										onClick={() => {
+											if (canPostnatal) {
+												setMode('POSTNATAL');
+											}
+										}}
 									>
 										{t('maternity.details.visits.postnatal')}
 									</button>

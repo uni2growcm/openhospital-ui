@@ -1705,7 +1705,8 @@
 			"create_success": "ጉብኝቱ በተሳካ ሁኔታ ተቀምጧል።",
 			"update_success": "ጉብኝቱ በተሳካ ሁኔታ ተዘምኗል።",
 			"cancel_title": "ሰርዝ",
-			"cancel_confirm": "እርግጠኛ ነዎት መሰረዝ ይፈልጋሉ? ያልተቀመጡ ለውጦች ይጠፋሉ።"
+			"cancel_confirm": "እርግጠኛ ነዎት መሰረዝ ይፈልጋሉ? ያልተቀመጡ ለውጦች ይጠፋሉ።",
+			"postnatal_only_completed": "Available only when the pregnancy is completed"
 		},
 		"delivery_form": {
 			"new_title": "Record delivery",

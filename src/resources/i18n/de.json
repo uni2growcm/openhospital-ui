@@ -1352,7 +1352,8 @@
 			"create_success": "Der Besuch wurde erfolgreich gespeichert.",
 			"update_success": "Der Besuch wurde erfolgreich aktualisiert.",
 			"cancel_title": "Abbrechen",
-			"cancel_confirm": "Möchten Sie wirklich abbrechen? Nicht gespeicherte Änderungen gehen verloren."
+			"cancel_confirm": "Möchten Sie wirklich abbrechen? Nicht gespeicherte Änderungen gehen verloren.",
+			"postnatal_only_completed": "Available only when the pregnancy is completed"
 		},
 		"delivery_form": {
 			"new_title": "Geburt erfassen",

@@ -570,7 +570,8 @@
 			"create_success": "随访已成功保存。",
 			"update_success": "随访已成功更新。",
 			"cancel_title": "取消",
-			"cancel_confirm": "确定要取消吗？未保存的更改将会丢失。"
+			"cancel_confirm": "确定要取消吗？未保存的更改将会丢失。",
+			"postnatal_only_completed": "Available only when the pregnancy is completed"
 		},
 		"delivery_form": {
 			"new_title": "Record delivery",

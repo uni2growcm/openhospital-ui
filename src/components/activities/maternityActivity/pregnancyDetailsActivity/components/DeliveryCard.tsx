@@ -85,7 +85,7 @@ export const DeliveryCard: FC<IDeliveryCardProps> = ({
 									</strong>
 									<span>
 										{nb.babySex ? `${nb.babySex} · ` : ''}
-										{nb.birthWeight ? `${nb.birthWeight} g` : '—'}
+										{nb.birthWeight ? `${nb.birthWeight} kg` : '—'}
 										{nb.apgarScore1Min !== undefined &&
 										nb.apgarScore5Min !== undefined
 											? ` · APGAR ${nb.apgarScore1Min}/${nb.apgarScore5Min}`

@@ -988,7 +988,7 @@ export const PregnancyDeliveryFormActivity: FC = () => {
 													? t('common.male')
 													: t('common.female');
 											const weightLabel = nb.birthWeight
-												? ` · ${nb.birthWeight} g`
+												? ` · ${nb.birthWeight} kg`
 												: '';
 											return (
 												<div
@@ -1142,7 +1142,7 @@ export const PregnancyDeliveryFormActivity: FC = () => {
 													fullWidth
 													size="small"
 													variant="outlined"
-													label={`${t('maternity.delivery_form.fields.birth_weight')} (g)`}
+													label={`${t('maternity.delivery_form.fields.birth_weight')} (kg)`}
 													value={activeNewborn.birthWeight}
 													onChange={(e) =>
 														updateNewbornField(
@@ -1159,8 +1159,8 @@ export const PregnancyDeliveryFormActivity: FC = () => {
 													}
 													slotProps={{
 														htmlInput: {
-															min: 1,
-															step: '1',
+															min: 0.01,
+															step: '0.01',
 															'data-cy': 'newborn-birth-weight',
 														},
 													}}
