@@ -12,14 +12,14 @@
  */
 
 import type {
-    FPStatus,
     FamilyPlanningMethodHistoryDTO,
-    FamilyPlanningTypologyDTO,
     FamilyPlanningVisitDTO,
     PatientDTO,
+    TypologyDTO,
 } from './';
 
 /**
+ * Family planning record
  * @export
  * @interface FamilyPlanningDTO
  */
@@ -35,15 +35,15 @@ export interface FamilyPlanningDTO {
      */
     patient?: PatientDTO;
     /**
-     * @type {FPStatus}
+     * @type {string}
      * @memberof FamilyPlanningDTO
      */
-    status?: FPStatus;
+    status?: FamilyPlanningDTOStatusEnum;
     /**
-     * @type {FamilyPlanningTypologyDTO}
+     * @type {TypologyDTO}
      * @memberof FamilyPlanningDTO
      */
-    currentMethod?: FamilyPlanningTypologyDTO;
+    currentMethod?: TypologyDTO;
     /**
      * @type {string}
      * @memberof FamilyPlanningDTO
@@ -81,4 +81,14 @@ export interface FamilyPlanningDTO {
     lock?: number;
 }
 
+/**
+ * @export
+ * @enum {string}
+ */
+export enum FamilyPlanningDTOStatusEnum {
+    Active = 'ACTIVE',
+    Stopped = 'STOPPED',
+    Changed = 'CHANGED',
+    LostToFollowup = 'LOST_TO_FOLLOWUP'
+}
 

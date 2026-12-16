@@ -58,11 +58,6 @@ export interface PagePregnancyDTO {
      */
     sort?: SortObject;
     /**
-     * @type {number}
-     * @memberof PagePregnancyDTO
-     */
-    numberOfElements?: number;
-    /**
      * @type {boolean}
      * @memberof PagePregnancyDTO
      */
@@ -72,6 +67,11 @@ export interface PagePregnancyDTO {
      * @memberof PagePregnancyDTO
      */
     last?: boolean;
+    /**
+     * @type {number}
+     * @memberof PagePregnancyDTO
+     */
+    numberOfElements?: number;
     /**
      * @type {boolean}
      * @memberof PagePregnancyDTO

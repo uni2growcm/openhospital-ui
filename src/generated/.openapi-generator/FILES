@@ -75,14 +75,12 @@ models/ExamReductionDTO.ts
 models/ExamRowDTO.ts
 models/ExamTypeDTO.ts
 models/ExamWithRowsDTO.ts
-models/FPStatus.ts
 models/FamilyPlanningDTO.ts
 models/FamilyPlanningMethodChangeDTO.ts
 models/FamilyPlanningMethodHistoryDTO.ts
 models/FamilyPlanningRequestDTO.ts
 models/FamilyPlanningSearchResponseDTO.ts
 models/FamilyPlanningStatusChangeDTO.ts
-models/FamilyPlanningTypologyDTO.ts
 models/FamilyPlanningVisitDTO.ts
 models/FamilyPlanningVisitRequestDTO.ts
 models/FullBillDTO.ts
@@ -90,11 +88,8 @@ models/GroupPermissionsDTO.ts
 models/HIVInfantCandidateDTO.ts
 models/HIVInfantConfigurationDTO.ts
 models/HIVInfantDTO.ts
-models/HIVInfantFeedingType.ts
 models/HIVInfantRequestDTO.ts
 models/HIVInfantSearchResponseDTO.ts
-models/HIVInfantStatus.ts
-models/HIVPCRResult.ts
 models/HIVVisitDTO.ts
 models/HIVVisitRequestDTO.ts
 models/HIVVisitSearchResponseDTO.ts

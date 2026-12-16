@@ -12,7 +12,7 @@
  */
 
 import type {
-    FamilyPlanningTypologyDTO,
+    TypologyDTO,
 } from './';
 
 /**
@@ -31,10 +31,10 @@ export interface FamilyPlanningVisitDTO {
      */
     visitDate?: string;
     /**
-     * @type {FamilyPlanningTypologyDTO}
+     * @type {TypologyDTO}
      * @memberof FamilyPlanningVisitDTO
      */
-    visitType?: FamilyPlanningTypologyDTO;
+    visitType?: TypologyDTO;
     /**
      * @type {string}
      * @memberof FamilyPlanningVisitDTO

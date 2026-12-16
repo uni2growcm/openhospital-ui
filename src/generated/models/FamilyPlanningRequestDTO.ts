@@ -11,11 +11,8 @@
  * Do not edit the class manually.
  */
 
-import type {
-    FPStatus,
-} from './';
-
 /**
+ * Family planning record input
  * @export
  * @interface FamilyPlanningRequestDTO
  */
@@ -31,10 +28,10 @@ export interface FamilyPlanningRequestDTO {
      */
     methodCode: string;
     /**
-     * @type {FPStatus}
+     * @type {string}
      * @memberof FamilyPlanningRequestDTO
      */
-    status?: FPStatus;
+    status?: FamilyPlanningRequestDTOStatusEnum;
     /**
      * @type {string}
      * @memberof FamilyPlanningRequestDTO
@@ -52,4 +49,14 @@ export interface FamilyPlanningRequestDTO {
     lock?: number;
 }
 
+/**
+ * @export
+ * @enum {string}
+ */
+export enum FamilyPlanningRequestDTOStatusEnum {
+    Active = 'ACTIVE',
+    Stopped = 'STOPPED',
+    Changed = 'CHANGED',
+    LostToFollowup = 'LOST_TO_FOLLOWUP'
+}
 

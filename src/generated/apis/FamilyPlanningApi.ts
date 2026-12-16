@@ -16,7 +16,6 @@ import type { AjaxResponse } from 'rxjs/ajax';
 import { BaseAPI, throwIfNullOrUndefined, encodeURI } from '../runtime';
 import type { OperationOpts, HttpHeaders, HttpQuery } from '../runtime';
 import type {
-    FPStatus,
     FamilyPlanningDTO,
     FamilyPlanningMethodChangeDTO,
     FamilyPlanningRequestDTO,
@@ -35,7 +34,7 @@ export interface CreateFamilyPlanningRequest {
     familyPlanningRequestDTO: FamilyPlanningRequestDTO;
 }
 
-export interface CreateVisitRequest {
+export interface CreateVisit1Request {
     id: number;
     familyPlanningVisitRequestDTO: FamilyPlanningVisitRequestDTO;
 }
@@ -44,7 +43,7 @@ export interface DeleteFamilyPlanningRequest {
     id: number;
 }
 
-export interface DeleteVisitRequest {
+export interface DeleteVisit1Request {
     id: number;
     visitId: number;
 }
@@ -53,10 +52,10 @@ export interface GetFamilyPlanningRequest {
     id: number;
 }
 
-export interface SearchRequest {
+export interface Search1Request {
     patient?: string;
     methodCode?: string;
-    status?: FPStatus;
+    status?: Search1StatusEnum;
     registrationFrom?: string;
     registrationTo?: string;
     visitFrom?: string;
@@ -128,11 +127,11 @@ export class FamilyPlanningApi extends BaseAPI {
 
     /**
      */
-    createVisit({ id, familyPlanningVisitRequestDTO }: CreateVisitRequest): Observable<FamilyPlanningVisitDTO>
-    createVisit({ id, familyPlanningVisitRequestDTO }: CreateVisitRequest, opts?: OperationOpts): Observable<AjaxResponse<FamilyPlanningVisitDTO>>
-    createVisit({ id, familyPlanningVisitRequestDTO }: CreateVisitRequest, opts?: OperationOpts): Observable<FamilyPlanningVisitDTO | AjaxResponse<FamilyPlanningVisitDTO>> {
-        throwIfNullOrUndefined(id, 'id', 'createVisit');
-        throwIfNullOrUndefined(familyPlanningVisitRequestDTO, 'familyPlanningVisitRequestDTO', 'createVisit');
+    createVisit1({ id, familyPlanningVisitRequestDTO }: CreateVisit1Request): Observable<FamilyPlanningVisitDTO>
+    createVisit1({ id, familyPlanningVisitRequestDTO }: CreateVisit1Request, opts?: OperationOpts): Observable<AjaxResponse<FamilyPlanningVisitDTO>>
+    createVisit1({ id, familyPlanningVisitRequestDTO }: CreateVisit1Request, opts?: OperationOpts): Observable<FamilyPlanningVisitDTO | AjaxResponse<FamilyPlanningVisitDTO>> {
+        throwIfNullOrUndefined(id, 'id', 'createVisit1');
+        throwIfNullOrUndefined(familyPlanningVisitRequestDTO, 'familyPlanningVisitRequestDTO', 'createVisit1');
 
         const headers: HttpHeaders = {
             'Content-Type': 'application/json',
@@ -165,11 +164,11 @@ export class FamilyPlanningApi extends BaseAPI {
 
     /**
      */
-    deleteVisit({ id, visitId }: DeleteVisitRequest): Observable<boolean>
-    deleteVisit({ id, visitId }: DeleteVisitRequest, opts?: OperationOpts): Observable<AjaxResponse<boolean>>
-    deleteVisit({ id, visitId }: DeleteVisitRequest, opts?: OperationOpts): Observable<boolean | AjaxResponse<boolean>> {
-        throwIfNullOrUndefined(id, 'id', 'deleteVisit');
-        throwIfNullOrUndefined(visitId, 'visitId', 'deleteVisit');
+    deleteVisit1({ id, visitId }: DeleteVisit1Request): Observable<boolean>
+    deleteVisit1({ id, visitId }: DeleteVisit1Request, opts?: OperationOpts): Observable<AjaxResponse<boolean>>
+    deleteVisit1({ id, visitId }: DeleteVisit1Request, opts?: OperationOpts): Observable<boolean | AjaxResponse<boolean>> {
+        throwIfNullOrUndefined(id, 'id', 'deleteVisit1');
+        throwIfNullOrUndefined(visitId, 'visitId', 'deleteVisit1');
 
         const headers: HttpHeaders = {
         };
@@ -200,9 +199,9 @@ export class FamilyPlanningApi extends BaseAPI {
 
     /**
      */
-    search({ patient, methodCode, status, registrationFrom, registrationTo, visitFrom, visitTo, visitTypeCode, page, size }: SearchRequest): Observable<FamilyPlanningSearchResponseDTO>
-    search({ patient, methodCode, status, registrationFrom, registrationTo, visitFrom, visitTo, visitTypeCode, page, size }: SearchRequest, opts?: OperationOpts): Observable<AjaxResponse<FamilyPlanningSearchResponseDTO>>
-    search({ patient, methodCode, status, registrationFrom, registrationTo, visitFrom, visitTo, visitTypeCode, page, size }: SearchRequest, opts?: OperationOpts): Observable<FamilyPlanningSearchResponseDTO | AjaxResponse<FamilyPlanningSearchResponseDTO>> {
+    search1({ patient, methodCode, status, registrationFrom, registrationTo, visitFrom, visitTo, visitTypeCode, page, size }: Search1Request): Observable<FamilyPlanningSearchResponseDTO>
+    search1({ patient, methodCode, status, registrationFrom, registrationTo, visitFrom, visitTo, visitTypeCode, page, size }: Search1Request, opts?: OperationOpts): Observable<AjaxResponse<FamilyPlanningSearchResponseDTO>>
+    search1({ patient, methodCode, status, registrationFrom, registrationTo, visitFrom, visitTo, visitTypeCode, page, size }: Search1Request, opts?: OperationOpts): Observable<FamilyPlanningSearchResponseDTO | AjaxResponse<FamilyPlanningSearchResponseDTO>> {
 
         const headers: HttpHeaders = {
         };
@@ -212,10 +211,10 @@ export class FamilyPlanningApi extends BaseAPI {
         if (patient != null) { query['patient'] = patient; }
         if (methodCode != null) { query['methodCode'] = methodCode; }
         if (status != null) { query['status'] = status; }
-        if (registrationFrom != null) { query['registrationFrom'] = registrationFrom; }
-        if (registrationTo != null) { query['registrationTo'] = registrationTo; }
-        if (visitFrom != null) { query['visitFrom'] = visitFrom; }
-        if (visitTo != null) { query['visitTo'] = visitTo; }
+        if (registrationFrom != null) { query['registrationFrom'] = (registrationFrom as any).toISOString().split('T')[0]; }
+        if (registrationTo != null) { query['registrationTo'] = (registrationTo as any).toISOString().split('T')[0]; }
+        if (visitFrom != null) { query['visitFrom'] = (visitFrom as any).toISOString().split('T')[0]; }
+        if (visitTo != null) { query['visitTo'] = (visitTo as any).toISOString().split('T')[0]; }
         if (visitTypeCode != null) { query['visitTypeCode'] = visitTypeCode; }
         if (page != null) { query['page'] = page; }
         if (size != null) { query['size'] = size; }
@@ -289,4 +288,15 @@ export class FamilyPlanningApi extends BaseAPI {
         }, opts?.responseOpts);
     };
 
+}
+
+/**
+ * @export
+ * @enum {string}
+ */
+export enum Search1StatusEnum {
+    Active = 'ACTIVE',
+    Stopped = 'STOPPED',
+    Changed = 'CHANGED',
+    LostToFollowup = 'LOST_TO_FOLLOWUP'
 }

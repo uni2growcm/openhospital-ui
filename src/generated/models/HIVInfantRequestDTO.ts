@@ -12,8 +12,6 @@
  */
 
 import type {
-    HIVInfantFeedingType,
-    HIVInfantStatus,
     HIVVisitRequestDTO,
 } from './';
 
@@ -48,15 +46,15 @@ export interface HIVInfantRequestDTO {
      */
     gestationalAge?: number;
     /**
-     * @type {HIVInfantFeedingType}
+     * @type {string}
      * @memberof HIVInfantRequestDTO
      */
-    feedingType?: HIVInfantFeedingType;
+    feedingType?: HIVInfantRequestDTOFeedingTypeEnum;
     /**
-     * @type {HIVInfantStatus}
+     * @type {string}
      * @memberof HIVInfantRequestDTO
      */
-    status?: HIVInfantStatus;
+    status?: HIVInfantRequestDTOStatusEnum;
     /**
      * @type {string}
      * @memberof HIVInfantRequestDTO
@@ -84,4 +82,23 @@ export interface HIVInfantRequestDTO {
     firstVisit?: HIVVisitRequestDTO;
 }
 
+/**
+ * @export
+ * @enum {string}
+ */
+export enum HIVInfantRequestDTOFeedingTypeEnum {
+    AngalHivFeedingMaternal = 'angal.hiv.feeding.maternal',
+    AngalHivFeedingMixed = 'angal.hiv.feeding.mixed',
+    AngalHivFeedingArtificial = 'angal.hiv.feeding.artificial'
+}
+/**
+ * @export
+ * @enum {string}
+ */
+export enum HIVInfantRequestDTOStatusEnum {
+    AngalHivStatusActive = 'angal.hiv.status.active',
+    AngalHivStatusLost = 'angal.hiv.status.lost',
+    AngalHivStatusDeceased = 'angal.hiv.status.deceased',
+    AngalHivStatusTransferred = 'angal.hiv.status.transferred'
+}
 

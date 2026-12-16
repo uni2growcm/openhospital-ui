@@ -19,46 +19,43 @@ import type {
     HIVInfantCandidateDTO,
     HIVInfantConfigurationDTO,
     HIVInfantDTO,
-    HIVInfantFeedingType,
     HIVInfantRequestDTO,
     HIVInfantSearchResponseDTO,
-    HIVInfantStatus,
-    HIVPCRResult,
     HIVVisitDTO,
     HIVVisitRequestDTO,
     HIVVisitSearchResponseDTO,
 } from '../models';
 
-export interface CreateHivInfantRequest {
+export interface CreateInfantRequest {
     hIVInfantRequestDTO: HIVInfantRequestDTO;
 }
 
-export interface CreateHivVisitRequest {
+export interface CreateVisitRequest {
     id: number;
     hIVVisitRequestDTO: HIVVisitRequestDTO;
 }
 
-export interface DeleteHivInfantRequest {
+export interface DeleteInfantRequest {
     id: number;
 }
 
-export interface DeleteHivVisitRequest {
+export interface DeleteVisitRequest {
     id: number;
     visitId: number;
 }
 
-export interface GetHivInfantRequest {
+export interface GetInfantRequest {
     id: number;
 }
 
-export interface GetHivPatientCandidatesRequest {
+export interface GetPatientCandidatesRequest {
     search: string;
 }
 
-export interface SearchHivInfantsRequest {
+export interface SearchRequest {
     patient?: string;
-    status?: HIVInfantStatus;
-    feedingType?: HIVInfantFeedingType;
+    status?: SearchStatusEnum;
+    feedingType?: SearchFeedingTypeEnum;
     registrationFrom?: string;
     registrationTo?: string;
     followUpFrom?: string;
@@ -69,21 +66,21 @@ export interface SearchHivInfantsRequest {
     size?: number;
 }
 
-export interface SearchHivVisitsRequest {
+export interface SearchVisitsRequest {
     id: number;
     dateFrom?: string;
     dateTo?: string;
-    pcrResult?: HIVPCRResult;
+    pcrResult?: SearchVisitsPcrResultEnum;
     page?: number;
     size?: number;
 }
 
-export interface UpdateHivInfantRequest {
+export interface UpdateInfantRequest {
     id: number;
     hIVInfantRequestDTO: HIVInfantRequestDTO;
 }
 
-export interface UpdateHivVisitRequest {
+export interface UpdateVisit1Request {
     id: number;
     visitId: number;
     hIVVisitRequestDTO: HIVVisitRequestDTO;
@@ -96,10 +93,10 @@ export class HIVInfantFollowUpApi extends BaseAPI {
 
     /**
      */
-    createHivInfant({ hIVInfantRequestDTO }: CreateHivInfantRequest): Observable<HIVInfantDTO>
-    createHivInfant({ hIVInfantRequestDTO }: CreateHivInfantRequest, opts?: OperationOpts): Observable<AjaxResponse<HIVInfantDTO>>
-    createHivInfant({ hIVInfantRequestDTO }: CreateHivInfantRequest, opts?: OperationOpts): Observable<HIVInfantDTO | AjaxResponse<HIVInfantDTO>> {
-        throwIfNullOrUndefined(hIVInfantRequestDTO, 'hIVInfantRequestDTO', 'createHivInfant');
+    createInfant({ hIVInfantRequestDTO }: CreateInfantRequest): Observable<HIVInfantDTO>
+    createInfant({ hIVInfantRequestDTO }: CreateInfantRequest, opts?: OperationOpts): Observable<AjaxResponse<HIVInfantDTO>>
+    createInfant({ hIVInfantRequestDTO }: CreateInfantRequest, opts?: OperationOpts): Observable<HIVInfantDTO | AjaxResponse<HIVInfantDTO>> {
+        throwIfNullOrUndefined(hIVInfantRequestDTO, 'hIVInfantRequestDTO', 'createInfant');
 
         const headers: HttpHeaders = {
             'Content-Type': 'application/json',
@@ -115,11 +112,11 @@ export class HIVInfantFollowUpApi extends BaseAPI {
 
     /**
      */
-    createHivVisit({ id, hIVVisitRequestDTO }: CreateHivVisitRequest): Observable<HIVVisitDTO>
-    createHivVisit({ id, hIVVisitRequestDTO }: CreateHivVisitRequest, opts?: OperationOpts): Observable<AjaxResponse<HIVVisitDTO>>
-    createHivVisit({ id, hIVVisitRequestDTO }: CreateHivVisitRequest, opts?: OperationOpts): Observable<HIVVisitDTO | AjaxResponse<HIVVisitDTO>> {
-        throwIfNullOrUndefined(id, 'id', 'createHivVisit');
-        throwIfNullOrUndefined(hIVVisitRequestDTO, 'hIVVisitRequestDTO', 'createHivVisit');
+    createVisit({ id, hIVVisitRequestDTO }: CreateVisitRequest): Observable<HIVVisitDTO>
+    createVisit({ id, hIVVisitRequestDTO }: CreateVisitRequest, opts?: OperationOpts): Observable<AjaxResponse<HIVVisitDTO>>
+    createVisit({ id, hIVVisitRequestDTO }: CreateVisitRequest, opts?: OperationOpts): Observable<HIVVisitDTO | AjaxResponse<HIVVisitDTO>> {
+        throwIfNullOrUndefined(id, 'id', 'createVisit');
+        throwIfNullOrUndefined(hIVVisitRequestDTO, 'hIVVisitRequestDTO', 'createVisit');
 
         const headers: HttpHeaders = {
             'Content-Type': 'application/json',
@@ -135,10 +132,10 @@ export class HIVInfantFollowUpApi extends BaseAPI {
 
     /**
      */
-    deleteHivInfant({ id }: DeleteHivInfantRequest): Observable<boolean>
-    deleteHivInfant({ id }: DeleteHivInfantRequest, opts?: OperationOpts): Observable<AjaxResponse<boolean>>
-    deleteHivInfant({ id }: DeleteHivInfantRequest, opts?: OperationOpts): Observable<boolean | AjaxResponse<boolean>> {
-        throwIfNullOrUndefined(id, 'id', 'deleteHivInfant');
+    deleteInfant({ id }: DeleteInfantRequest): Observable<boolean>
+    deleteInfant({ id }: DeleteInfantRequest, opts?: OperationOpts): Observable<AjaxResponse<boolean>>
+    deleteInfant({ id }: DeleteInfantRequest, opts?: OperationOpts): Observable<boolean | AjaxResponse<boolean>> {
+        throwIfNullOrUndefined(id, 'id', 'deleteInfant');
 
         const headers: HttpHeaders = {
         };
@@ -152,11 +149,11 @@ export class HIVInfantFollowUpApi extends BaseAPI {
 
     /**
      */
-    deleteHivVisit({ id, visitId }: DeleteHivVisitRequest): Observable<boolean>
-    deleteHivVisit({ id, visitId }: DeleteHivVisitRequest, opts?: OperationOpts): Observable<AjaxResponse<boolean>>
-    deleteHivVisit({ id, visitId }: DeleteHivVisitRequest, opts?: OperationOpts): Observable<boolean | AjaxResponse<boolean>> {
-        throwIfNullOrUndefined(id, 'id', 'deleteHivVisit');
-        throwIfNullOrUndefined(visitId, 'visitId', 'deleteHivVisit');
+    deleteVisit({ id, visitId }: DeleteVisitRequest): Observable<boolean>
+    deleteVisit({ id, visitId }: DeleteVisitRequest, opts?: OperationOpts): Observable<AjaxResponse<boolean>>
+    deleteVisit({ id, visitId }: DeleteVisitRequest, opts?: OperationOpts): Observable<boolean | AjaxResponse<boolean>> {
+        throwIfNullOrUndefined(id, 'id', 'deleteVisit');
+        throwIfNullOrUndefined(visitId, 'visitId', 'deleteVisit');
 
         const headers: HttpHeaders = {
         };
@@ -170,10 +167,25 @@ export class HIVInfantFollowUpApi extends BaseAPI {
 
     /**
      */
-    getHivInfant({ id }: GetHivInfantRequest): Observable<HIVInfantDTO>
-    getHivInfant({ id }: GetHivInfantRequest, opts?: OperationOpts): Observable<AjaxResponse<HIVInfantDTO>>
-    getHivInfant({ id }: GetHivInfantRequest, opts?: OperationOpts): Observable<HIVInfantDTO | AjaxResponse<HIVInfantDTO>> {
-        throwIfNullOrUndefined(id, 'id', 'getHivInfant');
+    getConfiguration(): Observable<HIVInfantConfigurationDTO>
+    getConfiguration(opts?: OperationOpts): Observable<AjaxResponse<HIVInfantConfigurationDTO>>
+    getConfiguration(opts?: OperationOpts): Observable<HIVInfantConfigurationDTO | AjaxResponse<HIVInfantConfigurationDTO>> {
+        const headers: HttpHeaders = {
+        };
+
+        return this.request<HIVInfantConfigurationDTO>({
+            url: '/hiv-infants/configuration',
+            method: 'GET',
+            headers,
+        }, opts?.responseOpts);
+    };
+
+    /**
+     */
+    getInfant({ id }: GetInfantRequest): Observable<HIVInfantDTO>
+    getInfant({ id }: GetInfantRequest, opts?: OperationOpts): Observable<AjaxResponse<HIVInfantDTO>>
+    getInfant({ id }: GetInfantRequest, opts?: OperationOpts): Observable<HIVInfantDTO | AjaxResponse<HIVInfantDTO>> {
+        throwIfNullOrUndefined(id, 'id', 'getInfant');
 
         const headers: HttpHeaders = {
         };
@@ -187,25 +199,10 @@ export class HIVInfantFollowUpApi extends BaseAPI {
 
     /**
      */
-    getHivInfantConfiguration(): Observable<HIVInfantConfigurationDTO>
-    getHivInfantConfiguration(opts?: OperationOpts): Observable<AjaxResponse<HIVInfantConfigurationDTO>>
-    getHivInfantConfiguration(opts?: OperationOpts): Observable<HIVInfantConfigurationDTO | AjaxResponse<HIVInfantConfigurationDTO>> {
-        const headers: HttpHeaders = {
-        };
-
-        return this.request<HIVInfantConfigurationDTO>({
-            url: '/hiv-infants/configuration',
-            method: 'GET',
-            headers,
-        }, opts?.responseOpts);
-    };
-
-    /**
-     */
-    getHivPatientCandidates({ search }: GetHivPatientCandidatesRequest): Observable<Array<HIVInfantCandidateDTO>>
-    getHivPatientCandidates({ search }: GetHivPatientCandidatesRequest, opts?: OperationOpts): Observable<AjaxResponse<Array<HIVInfantCandidateDTO>>>
-    getHivPatientCandidates({ search }: GetHivPatientCandidatesRequest, opts?: OperationOpts): Observable<Array<HIVInfantCandidateDTO> | AjaxResponse<Array<HIVInfantCandidateDTO>>> {
-        throwIfNullOrUndefined(search, 'search', 'getHivPatientCandidates');
+    getPatientCandidates({ search }: GetPatientCandidatesRequest): Observable<Array<HIVInfantCandidateDTO>>
+    getPatientCandidates({ search }: GetPatientCandidatesRequest, opts?: OperationOpts): Observable<AjaxResponse<Array<HIVInfantCandidateDTO>>>
+    getPatientCandidates({ search }: GetPatientCandidatesRequest, opts?: OperationOpts): Observable<Array<HIVInfantCandidateDTO> | AjaxResponse<Array<HIVInfantCandidateDTO>>> {
+        throwIfNullOrUndefined(search, 'search', 'getPatientCandidates');
 
         const headers: HttpHeaders = {
         };
@@ -224,9 +221,9 @@ export class HIVInfantFollowUpApi extends BaseAPI {
 
     /**
      */
-    searchHivInfants({ patient, status, feedingType, registrationFrom, registrationTo, followUpFrom, followUpTo, ageFromMonths, ageToMonths, page, size }: SearchHivInfantsRequest): Observable<HIVInfantSearchResponseDTO>
-    searchHivInfants({ patient, status, feedingType, registrationFrom, registrationTo, followUpFrom, followUpTo, ageFromMonths, ageToMonths, page, size }: SearchHivInfantsRequest, opts?: OperationOpts): Observable<AjaxResponse<HIVInfantSearchResponseDTO>>
-    searchHivInfants({ patient, status, feedingType, registrationFrom, registrationTo, followUpFrom, followUpTo, ageFromMonths, ageToMonths, page, size }: SearchHivInfantsRequest, opts?: OperationOpts): Observable<HIVInfantSearchResponseDTO | AjaxResponse<HIVInfantSearchResponseDTO>> {
+    search({ patient, status, feedingType, registrationFrom, registrationTo, followUpFrom, followUpTo, ageFromMonths, ageToMonths, page, size }: SearchRequest): Observable<HIVInfantSearchResponseDTO>
+    search({ patient, status, feedingType, registrationFrom, registrationTo, followUpFrom, followUpTo, ageFromMonths, ageToMonths, page, size }: SearchRequest, opts?: OperationOpts): Observable<AjaxResponse<HIVInfantSearchResponseDTO>>
+    search({ patient, status, feedingType, registrationFrom, registrationTo, followUpFrom, followUpTo, ageFromMonths, ageToMonths, page, size }: SearchRequest, opts?: OperationOpts): Observable<HIVInfantSearchResponseDTO | AjaxResponse<HIVInfantSearchResponseDTO>> {
 
         const headers: HttpHeaders = {
         };
@@ -236,10 +233,10 @@ export class HIVInfantFollowUpApi extends BaseAPI {
         if (patient != null) { query['patient'] = patient; }
         if (status != null) { query['status'] = status; }
         if (feedingType != null) { query['feedingType'] = feedingType; }
-        if (registrationFrom != null) { query['registrationFrom'] = registrationFrom.slice(0, 10); }
-        if (registrationTo != null) { query['registrationTo'] = registrationTo.slice(0, 10); }
-        if (followUpFrom != null) { query['followUpFrom'] = followUpFrom.slice(0, 10); }
-        if (followUpTo != null) { query['followUpTo'] = followUpTo.slice(0, 10); }
+        if (registrationFrom != null) { query['registrationFrom'] = (registrationFrom as any).toISOString().split('T')[0]; }
+        if (registrationTo != null) { query['registrationTo'] = (registrationTo as any).toISOString().split('T')[0]; }
+        if (followUpFrom != null) { query['followUpFrom'] = (followUpFrom as any).toISOString().split('T')[0]; }
+        if (followUpTo != null) { query['followUpTo'] = (followUpTo as any).toISOString().split('T')[0]; }
         if (ageFromMonths != null) { query['ageFromMonths'] = ageFromMonths; }
         if (ageToMonths != null) { query['ageToMonths'] = ageToMonths; }
         if (page != null) { query['page'] = page; }
@@ -255,18 +252,18 @@ export class HIVInfantFollowUpApi extends BaseAPI {
 
     /**
      */
-    searchHivVisits({ id, dateFrom, dateTo, pcrResult, page, size }: SearchHivVisitsRequest): Observable<HIVVisitSearchResponseDTO>
-    searchHivVisits({ id, dateFrom, dateTo, pcrResult, page, size }: SearchHivVisitsRequest, opts?: OperationOpts): Observable<AjaxResponse<HIVVisitSearchResponseDTO>>
-    searchHivVisits({ id, dateFrom, dateTo, pcrResult, page, size }: SearchHivVisitsRequest, opts?: OperationOpts): Observable<HIVVisitSearchResponseDTO | AjaxResponse<HIVVisitSearchResponseDTO>> {
-        throwIfNullOrUndefined(id, 'id', 'searchHivVisits');
+    searchVisits({ id, dateFrom, dateTo, pcrResult, page, size }: SearchVisitsRequest): Observable<HIVVisitSearchResponseDTO>
+    searchVisits({ id, dateFrom, dateTo, pcrResult, page, size }: SearchVisitsRequest, opts?: OperationOpts): Observable<AjaxResponse<HIVVisitSearchResponseDTO>>
+    searchVisits({ id, dateFrom, dateTo, pcrResult, page, size }: SearchVisitsRequest, opts?: OperationOpts): Observable<HIVVisitSearchResponseDTO | AjaxResponse<HIVVisitSearchResponseDTO>> {
+        throwIfNullOrUndefined(id, 'id', 'searchVisits');
 
         const headers: HttpHeaders = {
         };
 
         const query: HttpQuery = {};
 
-        if (dateFrom != null) { query['dateFrom'] = dateFrom.slice(0, 10); }
-        if (dateTo != null) { query['dateTo'] = dateTo.slice(0, 10); }
+        if (dateFrom != null) { query['dateFrom'] = (dateFrom as any).toISOString().split('T')[0]; }
+        if (dateTo != null) { query['dateTo'] = (dateTo as any).toISOString().split('T')[0]; }
         if (pcrResult != null) { query['pcrResult'] = pcrResult; }
         if (page != null) { query['page'] = page; }
         if (size != null) { query['size'] = size; }
@@ -281,11 +278,11 @@ export class HIVInfantFollowUpApi extends BaseAPI {
 
     /**
      */
-    updateHivInfant({ id, hIVInfantRequestDTO }: UpdateHivInfantRequest): Observable<HIVInfantDTO>
-    updateHivInfant({ id, hIVInfantRequestDTO }: UpdateHivInfantRequest, opts?: OperationOpts): Observable<AjaxResponse<HIVInfantDTO>>
-    updateHivInfant({ id, hIVInfantRequestDTO }: UpdateHivInfantRequest, opts?: OperationOpts): Observable<HIVInfantDTO | AjaxResponse<HIVInfantDTO>> {
-        throwIfNullOrUndefined(id, 'id', 'updateHivInfant');
-        throwIfNullOrUndefined(hIVInfantRequestDTO, 'hIVInfantRequestDTO', 'updateHivInfant');
+    updateInfant({ id, hIVInfantRequestDTO }: UpdateInfantRequest): Observable<HIVInfantDTO>
+    updateInfant({ id, hIVInfantRequestDTO }: UpdateInfantRequest, opts?: OperationOpts): Observable<AjaxResponse<HIVInfantDTO>>
+    updateInfant({ id, hIVInfantRequestDTO }: UpdateInfantRequest, opts?: OperationOpts): Observable<HIVInfantDTO | AjaxResponse<HIVInfantDTO>> {
+        throwIfNullOrUndefined(id, 'id', 'updateInfant');
+        throwIfNullOrUndefined(hIVInfantRequestDTO, 'hIVInfantRequestDTO', 'updateInfant');
 
         const headers: HttpHeaders = {
             'Content-Type': 'application/json',
@@ -301,12 +298,12 @@ export class HIVInfantFollowUpApi extends BaseAPI {
 
     /**
      */
-    updateHivVisit({ id, visitId, hIVVisitRequestDTO }: UpdateHivVisitRequest): Observable<HIVVisitDTO>
-    updateHivVisit({ id, visitId, hIVVisitRequestDTO }: UpdateHivVisitRequest, opts?: OperationOpts): Observable<AjaxResponse<HIVVisitDTO>>
-    updateHivVisit({ id, visitId, hIVVisitRequestDTO }: UpdateHivVisitRequest, opts?: OperationOpts): Observable<HIVVisitDTO | AjaxResponse<HIVVisitDTO>> {
-        throwIfNullOrUndefined(id, 'id', 'updateHivVisit');
-        throwIfNullOrUndefined(visitId, 'visitId', 'updateHivVisit');
-        throwIfNullOrUndefined(hIVVisitRequestDTO, 'hIVVisitRequestDTO', 'updateHivVisit');
+    updateVisit1({ id, visitId, hIVVisitRequestDTO }: UpdateVisit1Request): Observable<HIVVisitDTO>
+    updateVisit1({ id, visitId, hIVVisitRequestDTO }: UpdateVisit1Request, opts?: OperationOpts): Observable<AjaxResponse<HIVVisitDTO>>
+    updateVisit1({ id, visitId, hIVVisitRequestDTO }: UpdateVisit1Request, opts?: OperationOpts): Observable<HIVVisitDTO | AjaxResponse<HIVVisitDTO>> {
+        throwIfNullOrUndefined(id, 'id', 'updateVisit1');
+        throwIfNullOrUndefined(visitId, 'visitId', 'updateVisit1');
+        throwIfNullOrUndefined(hIVVisitRequestDTO, 'hIVVisitRequestDTO', 'updateVisit1');
 
         const headers: HttpHeaders = {
             'Content-Type': 'application/json',
@@ -320,4 +317,33 @@ export class HIVInfantFollowUpApi extends BaseAPI {
         }, opts?.responseOpts);
     };
 
+}
+
+/**
+ * @export
+ * @enum {string}
+ */
+export enum SearchStatusEnum {
+    AngalHivStatusActive = 'angal.hiv.status.active',
+    AngalHivStatusLost = 'angal.hiv.status.lost',
+    AngalHivStatusDeceased = 'angal.hiv.status.deceased',
+    AngalHivStatusTransferred = 'angal.hiv.status.transferred'
+}
+/**
+ * @export
+ * @enum {string}
+ */
+export enum SearchFeedingTypeEnum {
+    AngalHivFeedingMaternal = 'angal.hiv.feeding.maternal',
+    AngalHivFeedingMixed = 'angal.hiv.feeding.mixed',
+    AngalHivFeedingArtificial = 'angal.hiv.feeding.artificial'
+}
+/**
+ * @export
+ * @enum {string}
+ */
+export enum SearchVisitsPcrResultEnum {
+    AngalHivPcrPositive = 'angal.hiv.pcr.positive',
+    AngalHivPcrNegative = 'angal.hiv.pcr.negative',
+    AngalHivPcrPending = 'angal.hiv.pcr.pending'
 }
