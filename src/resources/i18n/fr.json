@@ -1066,7 +1066,8 @@
 		"familyPlanningVisitTypes": "Types de visite de planning familial",
 		"hivTreatmentTypes": "Types de traitement VIH",
 		"tuberculosisRegimens": "Régimes antituberculeux",
-		"tuberculosisContacts": "Types de contact tuberculose"
+		"tuberculosisContacts": "Types de contact tuberculose",
+		"maternityDeliveryTypes": "Types d’accouchement"
 	},
 	"vaccineTypes": {
 		"code": "Code",

@@ -1050,7 +1050,8 @@
 		"familyPlanningVisitTypes": "የቤተሰብ እቅድ ጉብኝት ዓይነቶች",
 		"hivTreatmentTypes": "የኤችአይቪ ሕክምና ዓይነቶች",
 		"tuberculosisRegimens": "የሳንባ ነቀርሳ ሕክምና ሥርዓቶች",
-		"tuberculosisContacts": "የሳንባ ነቀርሳ ግንኙነት ዓይነቶች"
+		"tuberculosisContacts": "የሳንባ ነቀርሳ ግንኙነት ዓይነቶች",
+		"maternityDeliveryTypes": "Delivery types (Maternity)"
 	},
 	"vaccineTypes": {
 		"code": "ኮድ",

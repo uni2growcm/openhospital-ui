@@ -1236,6 +1236,7 @@
 		"familyPlanningVisitTypes": "أنواع زيارات تنظيم الأسرة",
 		"hivTreatmentTypes": "أنواع علاج فيروس نقص المناعة البشرية",
 		"tuberculosisRegimens": "أنظمة علاج السل",
-		"tuberculosisContacts": "أنواع مخالطي السل"
+		"tuberculosisContacts": "أنواع مخالطي السل",
+		"maternityDeliveryTypes": "Delivery types (Maternity)"
 	}
 }

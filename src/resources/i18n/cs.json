@@ -862,6 +862,7 @@
 		"familyPlanningVisitTypes": "Typy návštěv plánovaného rodičovství",
 		"hivTreatmentTypes": "Typy léčby HIV",
 		"tuberculosisRegimens": "Režimy léčby tuberkulózy",
-		"tuberculosisContacts": "Typy kontaktů s tuberkulózou"
+		"tuberculosisContacts": "Typy kontaktů s tuberkulózou",
+		"maternityDeliveryTypes": "Delivery types (Maternity)"
 	}
 }

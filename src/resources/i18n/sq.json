@@ -1573,6 +1573,7 @@
 		"familyPlanningVisitTypes": "Llojet e vizitave të planifikimit familjar",
 		"hivTreatmentTypes": "Llojet e trajtimit të HIV",
 		"tuberculosisRegimens": "Regjimet e tuberkulozit",
-		"tuberculosisContacts": "Llojet e kontakteve të tuberkulozit"
+		"tuberculosisContacts": "Llojet e kontakteve të tuberkulozit",
+		"maternityDeliveryTypes": "Delivery types (Maternity)"
 	}
 }

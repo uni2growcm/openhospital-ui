@@ -862,6 +862,7 @@
 		"familyPlanningVisitTypes": "计划生育就诊类型",
 		"hivTreatmentTypes": "艾滋病治疗类型",
 		"tuberculosisRegimens": "结核病治疗方案",
-		"tuberculosisContacts": "结核病接触者类型"
+		"tuberculosisContacts": "结核病接触者类型",
+		"maternityDeliveryTypes": "Delivery types (Maternity)"
 	}
 }

@@ -1241,6 +1241,7 @@
 		"familyPlanningVisitTypes": "Tipos de visita de planeamento familiar",
 		"hivTreatmentTypes": "Tipos de tratamento de HIV",
 		"tuberculosisRegimens": "Regimes de tuberculose",
-		"tuberculosisContacts": "Tipos de contacto de tuberculose"
+		"tuberculosisContacts": "Tipos de contacto de tuberculose",
+		"maternityDeliveryTypes": "Delivery types (Maternity)"
 	}
 }
