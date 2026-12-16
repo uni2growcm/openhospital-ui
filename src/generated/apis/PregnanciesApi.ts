@@ -330,25 +330,25 @@ export class PregnanciesApi extends BaseAPI {
  * @enum {string}
  */
 export enum GetPregnancyStatsRiskLevelEnum {
-    AngalMaternityRisklevelLow = 'angal.maternity.risklevel.low',
-    AngalMaternityRisklevelMedium = 'angal.maternity.risklevel.medium',
-    AngalMaternityRisklevelHigh = 'angal.maternity.risklevel.high'
+    Low = 'LOW',
+    Medium = 'MEDIUM',
+    High = 'HIGH'
 }
 /**
  * @export
  * @enum {string}
  */
 export enum SearchPregnanciesStatusEnum {
-    AngalMaternityPregnancystatusOngoing = 'angal.maternity.pregnancystatus.ongoing',
-    AngalMaternityPregnancystatusCompleted = 'angal.maternity.pregnancystatus.completed',
-    AngalMaternityPregnancystatusTerminated = 'angal.maternity.pregnancystatus.terminated'
+    Ongoing = 'ONGOING',
+    Completed = 'COMPLETED',
+    Terminated = 'TERMINATED'
 }
 /**
  * @export
  * @enum {string}
  */
 export enum SearchPregnanciesRiskLevelEnum {
-    AngalMaternityRisklevelLow = 'angal.maternity.risklevel.low',
-    AngalMaternityRisklevelMedium = 'angal.maternity.risklevel.medium',
-    AngalMaternityRisklevelHigh = 'angal.maternity.risklevel.high'
+    Low = 'LOW',
+    Medium = 'MEDIUM',
+    High = 'HIGH'
 }

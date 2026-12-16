@@ -12,6 +12,9 @@
  */
 
 import type {
+    HIVInfantFeedingType,
+    HIVInfantStatus,
+    HIVPCRResult,
     HIVVisitDTO,
     PatientDTO,
 } from './';
@@ -37,15 +40,15 @@ export interface HIVInfantDTO {
      */
     mother?: PatientDTO;
     /**
-     * @type {string}
+     * @type {HIVInfantStatus}
      * @memberof HIVInfantDTO
      */
-    status?: HIVInfantDTOStatusEnum;
+    status?: HIVInfantStatus;
     /**
-     * @type {string}
+     * @type {HIVInfantFeedingType}
      * @memberof HIVInfantDTO
      */
-    feedingType?: HIVInfantDTOFeedingTypeEnum;
+    feedingType?: HIVInfantFeedingType;
     /**
      * @type {string}
      * @memberof HIVInfantDTO
@@ -87,10 +90,10 @@ export interface HIVInfantDTO {
      */
     lastVisitDate?: string;
     /**
-     * @type {string}
+     * @type {HIVPCRResult}
      * @memberof HIVInfantDTO
      */
-    lastPCRResult?: HIVInfantDTOLastPCRResultEnum;
+    lastPCRResult?: HIVPCRResult;
     /**
      * @type {string}
      * @memberof HIVInfantDTO
@@ -108,32 +111,4 @@ export interface HIVInfantDTO {
     lock?: number;
 }
 
-/**
- * @export
- * @enum {string}
- */
-export enum HIVInfantDTOStatusEnum {
-    AngalHivStatusActive = 'angal.hiv.status.active',
-    AngalHivStatusLost = 'angal.hiv.status.lost',
-    AngalHivStatusDeceased = 'angal.hiv.status.deceased',
-    AngalHivStatusTransferred = 'angal.hiv.status.transferred'
-}
-/**
- * @export
- * @enum {string}
- */
-export enum HIVInfantDTOFeedingTypeEnum {
-    AngalHivFeedingMaternal = 'angal.hiv.feeding.maternal',
-    AngalHivFeedingMixed = 'angal.hiv.feeding.mixed',
-    AngalHivFeedingArtificial = 'angal.hiv.feeding.artificial'
-}
-/**
- * @export
- * @enum {string}
- */
-export enum HIVInfantDTOLastPCRResultEnum {
-    AngalHivPcrPositive = 'angal.hiv.pcr.positive',
-    AngalHivPcrNegative = 'angal.hiv.pcr.negative',
-    AngalHivPcrPending = 'angal.hiv.pcr.pending'
-}
 

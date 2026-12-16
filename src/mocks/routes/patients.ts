@@ -78,7 +78,7 @@ export const patientRoutes = (server: PollyServer) => {
 									.map((item) => item.patient)
 									.filter(
 										(patient): patient is NonNullable<typeof patient> =>
-											Boolean(patient) &&
+											patient != null &&
 											(!firstNameQuery ||
 												(patient.firstName ?? '')
 													.toLowerCase()

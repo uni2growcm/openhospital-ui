@@ -58,6 +58,11 @@ export interface PageTypologyDTO {
      */
     sort?: SortObject;
     /**
+     * @type {number}
+     * @memberof PageTypologyDTO
+     */
+    numberOfElements?: number;
+    /**
      * @type {boolean}
      * @memberof PageTypologyDTO
      */
@@ -67,11 +72,6 @@ export interface PageTypologyDTO {
      * @memberof PageTypologyDTO
      */
     last?: boolean;
-    /**
-     * @type {number}
-     * @memberof PageTypologyDTO
-     */
-    numberOfElements?: number;
     /**
      * @type {boolean}
      * @memberof PageTypologyDTO

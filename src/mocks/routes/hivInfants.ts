@@ -5,6 +5,7 @@ import {
 	HIVInfantStatus,
 	type HIVVisitDTO,
 	type HIVVisitRequestDTO,
+	type PatientDTO,
 } from '~/generated';
 import { hivInfantCandidates, seedHivInfants } from '../fixtures/hivInfants';
 import patientDTO, { patientDTO2 } from '../fixtures/patientDTO';
@@ -47,7 +48,7 @@ export const hivInfantsRoutes = (server: PollyServer) => {
 	let nextInfantId = 9200;
 	let nextVisitId = 92000;
 
-	const resolvePatient = (code?: number) => {
+	const resolvePatient = (code?: number): PatientDTO | undefined => {
 		if (code === undefined) {
 			return undefined;
 		}
@@ -69,7 +70,7 @@ export const hivInfantsRoutes = (server: PollyServer) => {
 		if (patientDTO2.code === code) {
 			return patientDTO2;
 		}
-		return { code, name: `#${code}` };
+		return { code, name: `#${code}` } as unknown as PatientDTO;
 	};
 
 	server.namespace('/hiv-infants', () => {
@@ -160,7 +161,7 @@ export const hivInfantsRoutes = (server: PollyServer) => {
 			const created: HIVInfantDTO = {
 				id: nextInfantId++,
 				patient: candidate.patient,
-				mother: resolvePatient(body.motherCode),
+								mother: resolvePatient(body.motherCode),
 				status: body.status ?? HIVInfantStatus.Active,
 				feedingType: body.feedingType,
 				registrationDate: body.registrationDate,

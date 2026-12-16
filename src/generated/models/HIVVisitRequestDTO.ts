@@ -11,6 +11,10 @@
  * Do not edit the class manually.
  */
 
+import type {
+    HIVPCRResult,
+} from './';
+
 /**
  * @export
  * @interface HIVVisitRequestDTO
@@ -32,10 +36,10 @@ export interface HIVVisitRequestDTO {
      */
     height?: number;
     /**
-     * @type {string}
+     * @type {HIVPCRResult}
      * @memberof HIVVisitRequestDTO
      */
-    pcrResult?: HIVVisitRequestDTOPcrResultEnum;
+    pcrResult?: HIVPCRResult;
     /**
      * @type {number}
      * @memberof HIVVisitRequestDTO
@@ -83,13 +87,4 @@ export interface HIVVisitRequestDTO {
     lock?: number;
 }
 
-/**
- * @export
- * @enum {string}
- */
-export enum HIVVisitRequestDTOPcrResultEnum {
-    AngalHivPcrPositive = 'angal.hiv.pcr.positive',
-    AngalHivPcrNegative = 'angal.hiv.pcr.negative',
-    AngalHivPcrPending = 'angal.hiv.pcr.pending'
-}
 
