@@ -18,9 +18,12 @@ describe('HIV Infant Follow-up Activity', () => {
 		);
 		cy.dataCy('hiv-infants-table').find('tbody tr').should('have.length', 3);
 		cy.dataCy('hiv-infants-table').should('contain.text', 'Ayo Mensah');
-		cy.dataCy('hiv-new-visit-action').first().should('be.visible');
-		cy.dataCy('hiv-therapy-action').first().should('be.visible');
-		cy.dataCy('hiv-lab-action').first().should('be.visible');
+		cy.dataCy('hiv-actions-menu').first().click();
+		cy.dataCy('hiv-schedule-visit-action').should('be.visible');
+		cy.dataCy('hiv-therapy-action').should('be.visible');
+		cy.dataCy('hiv-lab-action').should('be.visible');
+		cy.dataCy('hiv-report-action').should('be.visible');
+		cy.get('body').click(10, 10);
 		cy.dataCy('table-view-action').first().should('be.visible');
 		cy.dataCy('table-edit-action').first().should('be.visible');
 		cy.dataCy('table-print-action').first().should('be.visible');
@@ -76,6 +79,7 @@ describe('HIV Infant Follow-up Activity', () => {
 			.find('textarea')
 			.type('E2E follow-up note');
 		cy.dataCy('hiv-visit-modal').contains('button', 'Save').click();
+		cy.dataCy('approve-dialog').click();
 
 		cy.dataCy('hiv-visit-modal').should('not.exist');
 		cy.dataCy('hiv-visits-table').find('tbody tr').should('have.length', 4);
@@ -87,7 +91,8 @@ describe('HIV Infant Follow-up Activity', () => {
 
 	it('schedules a new visit from the table action icon with the 4 required fields', () => {
 		cy.authenticate('/maternity/hiv-infants');
-		cy.dataCy('hiv-new-visit-action').first().click();
+		cy.dataCy('hiv-actions-menu').first().click();
+		cy.dataCy('hiv-schedule-visit-action').click();
 
 		cy.dataCy('hiv-infant-modal').should('be.visible');
 		cy.dataCy('hiv-infant-modal')
@@ -106,6 +111,7 @@ describe('HIV Infant Follow-up Activity', () => {
 			.find('textarea')
 			.type('Scheduled from table icon');
 		cy.dataCy('hiv-infant-modal').contains('button', 'Save').click();
+		cy.dataCy('approve-dialog').click();
 
 		cy.dataCy('hiv-infant-modal').should('not.exist');
 	});
@@ -151,6 +157,7 @@ describe('HIV Infant Follow-up Activity', () => {
 			.find('select')
 			.select('NEGATIVE');
 		cy.dataCy('hiv-infant-modal').contains('button', 'Save').click();
+		cy.dataCy('approve-dialog').click();
 
 		cy.dataCy('hiv-infant-modal').should('not.exist');
 		cy.dataCy('hiv-infants-table').find('tbody tr').should('have.length', 4);

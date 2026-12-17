@@ -772,10 +772,11 @@ export const HivInfantsActivity = () => {
 										</IconButton>
 										<Menu
 											anchorEl={actionMenu?.anchor}
-											open={actionMenu?.row === row}
+							open={actionMenu?.row?.infantId === row.infantId}
 											onClose={() => setActionMenu(null)}
 										>
 											<MenuItem
+								data-cy="hiv-schedule-visit-action"
 												onClick={() => {
 													openModal({ kind: 'new-visit', infant: row.infant });
 													setActionMenu(null);
@@ -785,6 +786,7 @@ export const HivInfantsActivity = () => {
 												{t('maternity.hiv.schedule_visit')}
 											</MenuItem>
 											<MenuItem
+								data-cy="hiv-therapy-action"
 												disabled={!row.patientCode}
 												onClick={() => {
 													if (row.patientCode)
@@ -796,6 +798,7 @@ export const HivInfantsActivity = () => {
 												{t('maternity.hiv.therapy')}
 											</MenuItem>
 											<MenuItem
+								data-cy="hiv-lab-action"
 												onClick={() => {
 													navigate(PATHS.laboratory);
 													setActionMenu(null);
@@ -805,6 +808,7 @@ export const HivInfantsActivity = () => {
 												{t('maternity.hiv.laboratory')}
 											</MenuItem>
 											<MenuItem
+								data-cy="hiv-report-action"
 												onClick={() => {
 													window.print();
 													setActionMenu(null);
