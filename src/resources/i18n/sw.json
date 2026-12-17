@@ -629,7 +629,7 @@
 			"patient": "Wasifu wa mgonjwa",
 			"more": "Vitendo zaidi"
 		},
-		"hiv_infants_subtitle": "Watoto wachanga walioathiriwa na VVU, miezi 0–24",
+		"hiv_infants_subtitle": "Watoto wachanga walioathiriwa na VVU",
 		"family_planning_subtitle": "Rejesta ya uzazi wa mpango: njia, ziara na ufuatiliaji",
 		"enrol_infant": "Sajili mtoto mchanga",
 		"hiv": {
@@ -656,7 +656,7 @@
 			"last_pcr": "PCR ya mwisho",
 			"last_visit": "Ziara ya mwisho",
 			"next_appointment": "Miadi inayofuata",
-			"status_active": "Anafuatiliwa",
+			"status_active": "In follow-up",
 			"status_lost": "Amepotea kwenye ufuatiliaji",
 			"status_deceased": "Amefariki",
 			"status_transferred": "Amehamishwa",
@@ -708,6 +708,8 @@
 			"new": "Mpya",
 			"patient": "Mgonjwa",
 			"parent": "Parent",
+			"parent": "Parent",
+			"action": "Action",
 			"code": "Code",
 			"open_visits": "View visits",
 			"schedule_visit": "Schedule a new visit",
@@ -721,7 +723,20 @@
 			"edit_visit": "Edit visit",
 			"delete_visit": "Delete visit",
 			"confirm_delete_visit": "Delete this visit?",
-			"record_not_found": "HIV infant record not found."
+			"record_not_found": "HIV infant record not found.",
+			"confirm_save_title": "Confirm save",
+			"confirm_save": "Are you sure you want to save this record?",
+			"parent_required": "Select a parent before saving.",
+			"parent_same_as_patient": "The patient cannot be their own parent.",
+			"registration_future_error": "The registration date cannot be in the future.",
+			"gestational_age_error": "Gestational age must be a whole number between 0 and 42 weeks.",
+			"next_visit_after_visit_error": "The next visit date must be after the visit date.",
+			"status_required": "Status is required.",
+			"follow_up_dates_error": "The follow-up end date cannot be before the start date.",
+			"visit_date_required": "Visit date is required.",
+			"patient_age_exceeded": "The patient is older than the configured HIV infant age limit.",
+			"patient_birth_future_error": "The patient birth date cannot be in the future.",
+			"request_error": "The request could not be completed. Please try again."
 		},
 		"register_report": "Ripoti ya rejesta",
 		"fp": {

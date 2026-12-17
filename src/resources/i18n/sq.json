@@ -1029,7 +1029,7 @@
 			"patient": "Profili i pacientes",
 			"more": "Më shumë veprime"
 		},
-		"hiv_infants_subtitle": "Foshnjat e ekspozuara ndaj HIV-it, 0–24 muaj",
+		"hiv_infants_subtitle": "Foshnjat e ekspozuara ndaj HIV-it",
 		"family_planning_subtitle": "Regjistri i planifikimit familjar: metodat, vizitat dhe ndjekja",
 		"enrol_infant": "Regjistro foshnjën",
 		"hiv": {
@@ -1056,7 +1056,7 @@
 			"last_pcr": "PCR-ja e fundit",
 			"last_visit": "Vizita e fundit",
 			"next_appointment": "Takimi i ardhshëm",
-			"status_active": "Aktive",
+			"status_active": "Në ndjekje",
 			"status_lost": "Humbur nga ndjekja",
 			"status_deceased": "E ndjerë",
 			"status_transferred": "Transferuar",
@@ -1108,6 +1108,8 @@
 			"new": "E re",
 			"patient": "Pacienti",
 			"parent": "Parent",
+			"parent": "Parent",
+			"action": "Action",
 			"code": "Code",
 			"open_visits": "View visits",
 			"schedule_visit": "Schedule a new visit",
@@ -1121,7 +1123,20 @@
 			"edit_visit": "Edit visit",
 			"delete_visit": "Delete visit",
 			"confirm_delete_visit": "Delete this visit?",
-			"record_not_found": "HIV infant record not found."
+			"record_not_found": "HIV infant record not found.",
+			"confirm_save_title": "Confirm save",
+			"confirm_save": "Are you sure you want to save this record?",
+			"parent_required": "Select a parent before saving.",
+			"parent_same_as_patient": "The patient cannot be their own parent.",
+			"registration_future_error": "The registration date cannot be in the future.",
+			"gestational_age_error": "Gestational age must be a whole number between 0 and 42 weeks.",
+			"next_visit_after_visit_error": "The next visit date must be after the visit date.",
+			"status_required": "Status is required.",
+			"follow_up_dates_error": "The follow-up end date cannot be before the start date.",
+			"visit_date_required": "Visit date is required.",
+			"patient_age_exceeded": "The patient is older than the configured HIV infant age limit.",
+			"patient_birth_future_error": "The patient birth date cannot be in the future.",
+			"request_error": "The request could not be completed. Please try again."
 		},
 		"register_report": "Raporti i regjistrit",
 		"fp": {

@@ -79,6 +79,7 @@ const Table: FunctionComponent<IProps> = ({
 	rawData,
 	rowKey = 'code',
 	headerActions,
+	actionLabel,
 	labels,
 	renderCustomActions,
 	hideHeader = false,
@@ -459,7 +460,7 @@ const Table: FunctionComponent<IProps> = ({
 										</TableCell>
 									);
 								})}
-								<TableCell>&nbsp;</TableCell>
+								<TableCell>{actionLabel ?? ''}</TableCell>
 							</TableRow>
 						</TableHead>
 					)}

@@ -629,7 +629,7 @@
 			"patient": "Perfil paciente",
 			"more": "Más acciones"
 		},
-		"hiv_infants_subtitle": "Lactantes expuestos al VIH, 0–24 meses",
+		"hiv_infants_subtitle": "Lactantes expuestos al VIH",
 		"family_planning_subtitle": "Registro de planificación familiar: métodos, consultas y seguimiento",
 		"enrol_infant": "Inscribir lactante",
 		"hiv": {
@@ -656,7 +656,7 @@
 			"last_pcr": "Última PCR",
 			"last_visit": "Última visita",
 			"next_appointment": "Próxima cita",
-			"status_active": "Activo",
+			"status_active": "En seguimiento",
 			"status_lost": "Sin seguimiento",
 			"status_deceased": "Fallecido",
 			"status_transferred": "Transferido",
@@ -708,6 +708,8 @@
 			"new": "Nuevo",
 			"patient": "Paciente",
 			"parent": "Padre/Madre",
+			"parent": "Padre/Madre",
+			"action": "Action",
 			"code": "Código",
 			"open_visits": "Ver visitas",
 			"schedule_visit": "Programar una nueva visita",
@@ -721,7 +723,20 @@
 			"edit_visit": "Editar visita",
 			"delete_visit": "Eliminar visita",
 			"confirm_delete_visit": "¿Eliminar esta visita?",
-			"record_not_found": "Registro de lactante con VIH no encontrado."
+			"record_not_found": "Registro de lactante con VIH no encontrado.",
+			"confirm_save_title": "Confirm save",
+			"confirm_save": "Are you sure you want to save this record?",
+			"parent_required": "Select a parent before saving.",
+			"parent_same_as_patient": "The patient cannot be their own parent.",
+			"registration_future_error": "The registration date cannot be in the future.",
+			"gestational_age_error": "Gestational age must be a whole number between 0 and 42 weeks.",
+			"next_visit_after_visit_error": "The next visit date must be after the visit date.",
+			"status_required": "Status is required.",
+			"follow_up_dates_error": "The follow-up end date cannot be before the start date.",
+			"visit_date_required": "Visit date is required.",
+			"patient_age_exceeded": "The patient is older than the configured HIV infant age limit.",
+			"patient_birth_future_error": "The patient birth date cannot be in the future.",
+			"request_error": "The request could not be completed. Please try again."
 		},
 		"register_report": "Informe del registro",
 		"fp": {

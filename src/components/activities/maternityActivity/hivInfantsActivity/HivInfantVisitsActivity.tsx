@@ -25,8 +25,10 @@ import { customConfiguration } from '~/libraries/apiUtils/configuration';
 import { wrapper } from '~/libraries/apiUtils/wrapper';
 import { useAppSelector } from '~/libraries/hooks/redux';
 import AppHeader from '../../../accessories/appHeader/AppHeader';
+import ConfirmationDialog from '../../../accessories/confirmationDialog/ConfirmationDialog';
 import Footer from '../../../accessories/footer/Footer';
 import Table from '../../../accessories/table/Table';
+import warningIcon from '../../../../assets/warning-icon.png';
 import { MaternityRegisterHeader } from '../registerActivity/MaternityRegisterActivity';
 import './styles.scss';
 
@@ -69,7 +71,7 @@ const displayDate = (value?: string) => {
 		: new Intl.DateTimeFormat('en-GB').format(parsed);
 };
 
-const errorText = (error: unknown) => {
+const errorText = (error: unknown, translate?: (key: string) => string) => {
 	const record =
 		typeof error === 'object' && error !== null
 			? (error as Record<string, unknown>)
@@ -88,10 +90,10 @@ const errorText = (error: unknown) => {
 			message.trim() &&
 			message !== 'ajax error'
 		) {
-			return message;
+			return translate?.(message) ?? message;
 		}
 	}
-	return 'The request could not be completed. Please try again.';
+	return translate?.('maternity.hiv.request_error') ?? 'The request could not be completed. Please try again.';
 };
 
 export const HivInfantVisitsActivity = () => {
@@ -121,6 +123,7 @@ export const HivInfantVisitsActivity = () => {
 	const [saving, setSaving] = useState(false);
 	const [error, setError] = useState('');
 	const [modal, setModal] = useState<VisitModal | null>(null);
+	const [confirmSave, setConfirmSave] = useState(false);
 	const [form, setForm] = useState<VisitForm>({
 		visitDate: today(),
 		pcrResult: '',
@@ -172,7 +175,7 @@ export const HivInfantVisitsActivity = () => {
 				setInfant(null);
 				setVisits([]);
 				setTotalElements(0);
-				setError(errorText(requestError));
+				setError(errorText(requestError, t));
 			} finally {
 				setLoading(false);
 			}
@@ -205,8 +208,7 @@ export const HivInfantVisitsActivity = () => {
 		setError('');
 	};
 
-	const submitModal = async (event: FormEvent<HTMLFormElement>) => {
-		event.preventDefault();
+	const saveModal = async () => {
 		if (!modal || !infant?.id) {
 			return;
 		}
@@ -245,10 +247,21 @@ export const HivInfantVisitsActivity = () => {
 				await loadVisits(appliedFilters, page);
 			}
 		} catch (requestError) {
-			setError(errorText(requestError));
+			setError(errorText(requestError, t));
 		} finally {
 			setSaving(false);
 		}
+	};
+
+	const submitModal = (event: FormEvent<HTMLFormElement>) => {
+		event.preventDefault();
+		if (!modal) return;
+		if (form.nextAppointmentDate && form.nextAppointmentDate <= form.visitDate) {
+			setError(t('maternity.hiv.next_visit_after_visit_error'));
+			return;
+		}
+		setError('');
+		setConfirmSave(true);
 	};
 
 	const deleteVisit = async (row: { visitId?: number }) => {
@@ -268,7 +281,7 @@ export const HivInfantVisitsActivity = () => {
 			);
 			await loadVisits(appliedFilters, page);
 		} catch (requestError) {
-			setError(errorText(requestError));
+			setError(errorText(requestError, t));
 		} finally {
 			setSaving(false);
 		}
@@ -393,7 +406,7 @@ export const HivInfantVisitsActivity = () => {
 								>
 									<label className="hiv-field">
 										<span>{t('maternity.hiv.visit_from')}</span>
-										<input
+										<input placeholder=" "
 											type="date"
 											data-cy="hiv-visits-filter-from"
 											value={visitFilters.dateFrom}
@@ -407,7 +420,7 @@ export const HivInfantVisitsActivity = () => {
 									</label>
 									<label className="hiv-field">
 										<span>{t('maternity.hiv.visit_to')}</span>
-										<input
+										<input placeholder=" "
 											type="date"
 											data-cy="hiv-visits-filter-to"
 											value={visitFilters.dateTo}
@@ -563,7 +576,7 @@ export const HivInfantVisitsActivity = () => {
 							<div className="hiv-modal__fields">
 								<label className="hiv-field">
 									<span>{t('maternity.hiv.visit_date')}</span>
-									<input
+									<input placeholder=" "
 										type="date"
 										value={form.visitDate}
 										onChange={(event) =>
@@ -596,7 +609,7 @@ export const HivInfantVisitsActivity = () => {
 								</label>
 								<label className="hiv-field hiv-field--full">
 									<span>{t('maternity.hiv.next_visit_date')}</span>
-									<input
+									<input placeholder=" "
 										type="date"
 										value={form.nextAppointmentDate}
 										onChange={(event) =>
@@ -609,7 +622,7 @@ export const HivInfantVisitsActivity = () => {
 								</label>
 								<label className="hiv-field hiv-field--full">
 									<span>{t('maternity.hiv.notes')}</span>
-									<textarea
+									<textarea placeholder=" "
 										value={form.notes}
 										onChange={(event) =>
 											setForm((current) => ({
@@ -644,6 +657,19 @@ export const HivInfantVisitsActivity = () => {
 					</div>
 				</div>
 			)}
+			<ConfirmationDialog
+				isOpen={confirmSave}
+				title={t('maternity.hiv.confirm_save_title')}
+				icon={warningIcon}
+				info={t('maternity.hiv.confirm_save')}
+				primaryButtonLabel={t('common.ok')}
+				secondaryButtonLabel={t('common.cancel')}
+				handlePrimaryButtonClick={() => {
+					setConfirmSave(false);
+					void saveModal();
+				}}
+				handleSecondaryButtonClick={() => setConfirmSave(false)}
+			/>
 		</div>
 	);
 };

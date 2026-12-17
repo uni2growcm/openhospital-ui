@@ -11,13 +11,19 @@
 		flex: 1;
 		flex-direction: column;
 		gap: 14px;
-		padding: 14px 24px 28px;
+		width: 100%;
+		max-width: 1280px;
+		box-sizing: border-box;
+		margin: 0 auto;
+		padding: 16px 48px 28px;
 	}
 }
 
 .hiv-followup > .maternityRegister__header {
 	box-sizing: border-box;
-	max-width: none;
+	width: 100%;
+	max-width: 1280px;
+	margin: 0 auto;
 	padding: 24px;
 }
 
@@ -71,13 +77,46 @@
 }
 
 .hiv-field {
+	position: relative;
 	display: flex;
 	min-width: 0;
 	flex-direction: column;
-	gap: 5px;
 	color: $c-black;
 	font-size: 12px;
 	font-weight: 600;
+	padding-top: 8px;
+
+	> span {
+		position: absolute;
+		z-index: 1;
+		top: 19px;
+		left: 10px;
+		max-width: calc(100% - 20px);
+		overflow: hidden;
+		background: $c-white;
+		color: $c-grey-light;
+		font-size: 13px;
+		font-weight: 400;
+		pointer-events: none;
+		transition: top 160ms ease, color 160ms ease, font-size 160ms ease;
+		white-space: nowrap;
+	}
+
+	&:focus-within > span,
+	&:has(input:not(:placeholder-shown)) > span,
+	&:has(textarea:not(:placeholder-shown)) > span,
+	> input:not(:placeholder-shown) ~ span,
+	> textarea:not(:placeholder-shown) ~ span,
+	> select ~ span {
+		top: 2px;
+		padding: 0 4px;
+		color: $c-black;
+		font-size: 11px;
+	}
+
+	> span b {
+		color: $c-color-primary;
+	}
 
 	input,
 	select,
@@ -90,7 +129,7 @@
 		background: $c-white;
 		color: $c-black;
 		font: 14px Arial, sans-serif;
-		padding: 8px 10px;
+		padding: 13px 10px 6px;
 		transition:
 			border-color 160ms ease,
 			box-shadow 160ms ease;
@@ -112,6 +151,133 @@
 
 	&--patient {
 		grid-column: span 2;
+	}
+}
+
+.hiv-modal__fields {
+	> .hiv-follow-up-start {
+		grid-column: 1;
+		order: 1;
+	}
+
+	> .hiv-follow-up-end {
+		grid-column: 2;
+		order: 2;
+	}
+
+	> .hiv-field--status {
+		grid-column: 1 / -1;
+		order: 3;
+	}
+}
+
+// Filter fields keep their labels above the control; only modal fields use
+// the floating-label interaction.
+.hiv-filters .hiv-field,
+.hiv-visits-filters .hiv-field {
+	gap: 5px;
+	padding-top: 0;
+
+	> span {
+		position: static;
+		max-width: none;
+		background: transparent;
+		color: $c-black;
+		font-size: 12px;
+		font-weight: 600;
+		pointer-events: auto;
+		white-space: normal;
+	}
+
+	&:focus-within > span,
+	&:has(input:not(:placeholder-shown)) > span,
+	&:has(textarea:not(:placeholder-shown)) > span,
+	> select ~ span {
+		top: auto;
+		padding: 0;
+		color: $c-black;
+		font-size: 12px;
+	}
+
+	input,
+	select,
+	textarea {
+		padding: 8px 10px;
+	}
+}
+
+// Floating labels for HIV form fields: the label crosses the border while
+// the field is focused or contains a value.
+.hiv-modal .hiv-field {
+	position: relative;
+	padding-top: 8px;
+
+	> span {
+		position: absolute;
+		top: 19px;
+		left: 10px;
+		z-index: 1;
+		padding: 0;
+		background: $c-white;
+		color: $c-black;
+		font-size: 13px;
+		font-weight: 400;
+		pointer-events: none;
+		transition: top 160ms ease, padding 160ms ease, font-size 160ms ease;
+		white-space: nowrap;
+	}
+
+	&:focus-within > span,
+	&:has(input:not(:placeholder-shown)) > span,
+	&:has(textarea:not(:placeholder-shown)) > span,
+	&:has(select) > span {
+		top: 2px;
+		padding: 0 4px;
+		font-size: 11px;
+	}
+
+	input,
+	select,
+	textarea {
+		padding: 13px 10px 6px;
+	}
+}
+
+.hiv-filters .hiv-field,
+.hiv-visits-filters .hiv-field {
+	position: relative;
+	padding-top: 8px;
+
+	> span {
+		position: absolute;
+		top: 19px;
+		left: 10px;
+		z-index: 1;
+		padding: 0;
+		background: $c-white;
+		color: $c-black;
+		font-size: 13px;
+		font-weight: 400;
+		pointer-events: none;
+		transition: top 160ms ease, padding 160ms ease, color 160ms ease,
+			font-size 160ms ease;
+		white-space: nowrap;
+	}
+
+	&:focus-within > span,
+	&:has(input:not(:placeholder-shown)) > span,
+	&:has(textarea:not(:placeholder-shown)) > span,
+	&:has(select) > span {
+		top: 2px;
+		padding: 0 4px;
+		color: $c-color-primary;
+		font-size: 11px;
+	}
+
+	input,
+	select,
+	textarea {
+		padding: 13px 10px 6px;
 	}
 }
 
@@ -422,6 +588,14 @@
 
 	.hiv-field--patient {
 		grid-column: 1 / -1;
+	}
+
+	.hiv-modal__fields {
+		> .hiv-follow-up-start,
+		> .hiv-follow-up-end,
+		> .hiv-field--status {
+			grid-column: 1 / -1;
+		}
 	}
 
 	.hiv-filters__actions {

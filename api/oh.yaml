@@ -10746,8 +10746,10 @@ components:
           $ref: "#/components/schemas/HIVVisitRequestDTO"
       required:
       - followUpStartDate
+	  - motherCode
       - patientCode
       - registrationDate
+	  - status
     HIVVisitRequestDTO:
       type: object
       properties:

@@ -1409,7 +1409,7 @@
 			"patient": "Profilo paziente",
 			"more": "Altre azioni"
 		},
-		"hiv_infants_subtitle": "Neonati esposti all'HIV, 0–24 mesi",
+		"hiv_infants_subtitle": "Neonati esposti all'HIV",
 		"family_planning_subtitle": "Registro di pianificazione familiare: metodi, visite e follow-up",
 		"enrol_infant": "Registra neonato",
 		"hiv": {
@@ -1436,7 +1436,7 @@
 			"last_pcr": "Ultima PCR",
 			"last_visit": "Ultima visita",
 			"next_appointment": "Prossimo appuntamento",
-			"status_active": "Attivo",
+			"status_active": "In follow-up",
 			"status_lost": "Perso al follow-up",
 			"status_deceased": "Deceduto",
 			"status_transferred": "Trasferito",
@@ -1488,6 +1488,8 @@
 			"new": "Nuovo",
 			"patient": "Paziente",
 			"parent": "Genitore",
+			"parent": "Genitore",
+			"action": "Action",
 			"code": "Codice",
 			"open_visits": "Visualizza visite",
 			"schedule_visit": "Pianifica una nuova visita",
@@ -1501,7 +1503,20 @@
 			"edit_visit": "Modifica visita",
 			"delete_visit": "Elimina visita",
 			"confirm_delete_visit": "Eliminare questa visita?",
-			"record_not_found": "Scheda neonato HIV non trovata."
+			"record_not_found": "Scheda neonato HIV non trovata.",
+			"confirm_save_title": "Confirm save",
+			"confirm_save": "Are you sure you want to save this record?",
+			"parent_required": "Select a parent before saving.",
+			"parent_same_as_patient": "The patient cannot be their own parent.",
+			"registration_future_error": "The registration date cannot be in the future.",
+			"gestational_age_error": "Gestational age must be a whole number between 0 and 42 weeks.",
+			"next_visit_after_visit_error": "The next visit date must be after the visit date.",
+			"status_required": "Status is required.",
+			"follow_up_dates_error": "The follow-up end date cannot be before the start date.",
+			"visit_date_required": "Visit date is required.",
+			"patient_age_exceeded": "The patient is older than the configured HIV infant age limit.",
+			"patient_birth_future_error": "The patient birth date cannot be in the future.",
+			"request_error": "The request could not be completed. Please try again."
 		},
 		"register_report": "Report del registro",
 		"fp": {

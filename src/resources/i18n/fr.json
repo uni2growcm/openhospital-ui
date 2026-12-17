@@ -1485,7 +1485,7 @@
 			"patient": "Dossier patiente",
 			"more": "Plus d’actions"
 		},
-		"hiv_infants_subtitle": "Nourrissons exposés au VIH, 0–24 mois",
+		"hiv_infants_subtitle": "Nourrissons exposés au VIH",
 		"family_planning_subtitle": "Registre de planification familiale : méthodes, visites et suivi",
 		"enrol_infant": "Inscrire un nourrisson",
 		"hiv": {
@@ -1512,7 +1512,7 @@
 			"last_pcr": "Dernière PCR",
 			"last_visit": "Dernière visite",
 			"next_appointment": "Prochain rendez-vous",
-			"status_active": "Actif",
+			"status_active": "En suivi",
 			"status_lost": "Perdu de vue",
 			"status_deceased": "Décédé",
 			"status_transferred": "Transféré",
@@ -1564,6 +1564,8 @@
 			"new": "Nouveau",
 			"patient": "Patient",
 			"parent": "Parent",
+			"parent": "Parent",
+			"action": "Action",
 			"code": "Code",
 			"open_visits": "Consulter les visites",
 			"schedule_visit": "Programmer une nouvelle visite",
@@ -1577,7 +1579,20 @@
 			"edit_visit": "Modifier la visite",
 			"delete_visit": "Supprimer la visite",
 			"confirm_delete_visit": "Supprimer cette visite ?",
-			"record_not_found": "Dossier VIH introuvable."
+			"record_not_found": "Dossier VIH introuvable.",
+			"confirm_save_title": "Confirmation de l'enregistrement",
+			"confirm_save": "Voulez-vous vraiment enregistrer cet enregistrement ?",
+			"parent_required": "Sélectionnez un parent avant d’enregistrer.",
+			"parent_same_as_patient": "Le patient ne peut pas être son propre parent.",
+			"registration_future_error": "La date d'inscription ne peut pas être dans le futur.",
+			"gestational_age_error": "L’âge gestationnel doit être un nombre entier compris entre 0 et 42 semaines.",
+			"next_visit_after_visit_error": "La date de la prochaine visite doit être postérieure à la date de la visite.",
+			"status_required": "Le statut est obligatoire.",
+			"follow_up_dates_error": "La date de fin du suivi ne peut pas être antérieure à la date de début.",
+			"visit_date_required": "La date de visite est obligatoire.",
+			"patient_age_exceeded": "L’âge du patient dépasse la limite configurée pour le suivi HIV des nourrissons.",
+			"patient_birth_future_error": "La date de naissance du patient ne peut pas être dans le futur.",
+			"request_error": "La demande n’a pas pu être effectuée. Veuillez réessayer."
 		},
 		"register_report": "Rapport du registre",
 		"fp": {
