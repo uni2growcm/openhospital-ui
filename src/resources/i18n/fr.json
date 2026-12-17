@@ -1066,7 +1066,8 @@
 		"familyPlanningVisitTypes": "Types de visite de planning familial",
 		"hivTreatmentTypes": "Types de traitement VIH",
 		"tuberculosisRegimens": "Régimes antituberculeux",
-		"tuberculosisContacts": "Types de contact tuberculose"
+		"tuberculosisContacts": "Types de contact tuberculose",
+		"maternityDeliveryTypes": "Types d’accouchement"
 	},
 	"vaccineTypes": {
 		"code": "Code",
@@ -1814,7 +1815,9 @@
 				"clinical_notes_prefix": "Notes cliniques · {{date}}",
 				"no_notes": "Aucune note clinique enregistrée pour cette visite.",
 				"next_appointment": "Prochain rendez-vous",
-				"edit_visit": "Modifier la visite"
+				"edit_visit": "Modifier la visite",
+				"delete_visit": "Supprimer la visite",
+				"delete_confirm": "Voulez-vous vraiment supprimer cette visite ? Cette action est irréversible."
 			},
 			"units": {
 				"years_short": "a",
@@ -1907,7 +1910,153 @@
 			"create_success": "La visite a été enregistrée avec succès.",
 			"update_success": "La visite a été modifiée avec succès.",
 			"cancel_title": "Annuler",
-			"cancel_confirm": "Êtes-vous sûr de vouloir annuler ? Les modifications non enregistrées seront perdues."
+			"cancel_confirm": "Êtes-vous sûr de vouloir annuler ? Les modifications non enregistrées seront perdues.",
+			"postnatal_only_completed": "Disponible uniquement lorsque la grossesse est terminée"
+		},
+		"delivery_form": {
+			"new_title": "Enregistrer l’accouchement",
+			"edit_title": "Modifier l’accouchement",
+			"save_delivery": "Enregistrer l’accouchement",
+			"update_delivery": "Mettre à jour l’accouchement",
+			"select_placeholder": "Sélectionner...",
+			"add_newborn": "Ajouter un nouveau-né (jumeaux)",
+			"father_subtitle": "pour la déclaration de naissance",
+			"sidebar_note": "L’enregistrement crée un dossier patient pour chaque nouveau-né, lié à la mère, et passe la grossesse au statut Terminée.",
+			"labour_duration": "Durée du travail {{hours}} h {{minutes}} min",
+			"rom_duration": "Rupture à accouchement {{hours}} h {{minutes}} min",
+			"duration_hint": "Avertit au-delà de 24 h et bloque au-delà de 72 h.",
+			"pph_hint": "HPP à partir de 500 ml",
+			"apgar_hint": "0–10 · inférieur à 7 à 5 min suggère un suivi de réanimation",
+			"confirm_save": "Voulez-vous vraiment enregistrer cet accouchement ?",
+			"confirm_cancel": "Voulez-vous vraiment annuler ? Les modifications non enregistrées seront perdues.",
+			"sections": {
+				"labour": "Travail et accouchement",
+				"newborns": "Nouveau-nés",
+				"father": "Père",
+				"other": "Autres informations"
+			},
+			"fields": {
+				"delivery_type": "Type d’accouchement",
+				"labour_onset": "Début du travail",
+				"rom": "Rupture des membranes",
+				"delivery_date": "Date d’accouchement",
+				"delivery_mode": "Mode d’accouchement",
+				"anesthesia": "Anesthésie",
+				"perineal_integrity": "Intégrité périnéale",
+				"blood_loss": "Pertes sanguines estimées",
+				"clinician": "Clinicien présent",
+				"placenta_complete": "Placenta complet",
+				"placenta_weight": "Poids du placenta",
+				"mother_alive": "Mère vivante",
+				"first_name": "Prénom",
+				"last_name": "Nom de famille",
+				"sex": "Sexe",
+				"birth_date": "Date de naissance",
+				"birth_weight": "Poids de naissance",
+				"birth_length": "Taille à la naissance",
+				"head_circumference": "Périmètre crânien",
+				"birth_order": "Rang de naissance",
+				"apgar_score": "Score APGAR",
+				"cry_time": "Temps de cri",
+				"resuscitation": "Réanimation requise",
+				"neonatal_status": "Statut néonatal",
+				"hiv_status": "Statut VIH",
+				"complication": "Complications",
+				"congenital_anomalies": "Anomalies congénitales",
+				"father_name": "Nom",
+				"father_age": "Âge",
+				"father_alive": "Père vivant",
+				"father_birthplace": "Lieu de naissance",
+				"father_profession": "Profession",
+				"father_address": "Adresse",
+				"feeding_mode": "Mode d’alimentation",
+				"lochia": "Lochies / saignements",
+				"note": "Note (conseils)",
+				"indication": "Indication",
+				"father_phone": "Numéro de téléphone"
+			},
+			"modes": {
+				"svd": "Voie basse spontanée",
+				"vacuum": "Ventouse",
+				"forceps": "Forceps",
+				"c_section_elective": "Césarienne (programmée)",
+				"c_section_emergency": "Césarienne (urgence)"
+			},
+			"perineal": {
+				"intact": "Intact",
+				"first_degree": "Déchirure 1er degré",
+				"second_degree": "Déchirure 2e degré",
+				"third_degree": "Déchirure 3e degré",
+				"fourth_degree": "Déchirure 4e degré",
+				"episiotomy": "Épisiotomie"
+			},
+			"anesthesia": {
+				"none": "Aucune",
+				"local": "Locale",
+				"epidural": "Péridurale",
+				"spinal": "Rachianesthésie",
+				"general": "Générale"
+			},
+			"cry_time": {
+				"immediate": "Immédiat",
+				"delayed": "Retardé",
+				"no_cry": "Aucun cri",
+				"unknown": "Inconnu"
+			},
+			"neonatal_status": {
+				"alive": "Vivant",
+				"stillborn": "Mort-né",
+				"early_neonatal_death": "Décès néonatal précoce",
+				"transferred": "Transféré",
+				"critical": "Critique"
+			},
+			"hiv_status": {
+				"unknown": "Inconnu",
+				"negative": "Négatif",
+				"positive": "Positif"
+			},
+			"feeding": {
+				"exclusive_breastfeeding": "Allaitement maternel exclusif",
+				"mixed": "Allaitement mixte",
+				"formula": "Lait artificiel",
+				"other": "Autre"
+			},
+			"lochia": {
+				"normal": "Normales",
+				"heavy": "Abondantes",
+				"foul_smelling": "Malodorantes",
+				"absent": "Absentes"
+			},
+			"errors": {
+				"type_required": "Le type d’accouchement est obligatoire.",
+				"date_required": "La date d’accouchement est obligatoire.",
+				"date_future": "La date d’accouchement ne peut pas être dans le futur.",
+				"labor_after_delivery": "Le début du travail doit précéder la date d’accouchement.",
+				"rom_after_delivery": "La rupture des membranes doit précéder la date d’accouchement.",
+				"rom_before_labor": "La rupture des membranes ne peut pas précéder le début du travail.",
+				"duration_exceeds_72h": "La durée ne peut pas dépasser 72 heures.",
+				"blood_loss_positive": "Les pertes sanguines doivent être positives ou nulles.",
+				"non_negative": "La valeur doit être positive ou nulle.",
+				"invalid_age": "L’âge doit être compris entre 0 et 120.",
+				"first_name_required": "Le prénom est obligatoire.",
+				"last_name_required": "Le nom de famille est obligatoire.",
+				"birth_date_required": "La date de naissance est obligatoire.",
+				"weight_required": "Le poids de naissance est obligatoire.",
+				"weight_positive": "Le poids de naissance doit être supérieur à 0.",
+				"apgar_range": "Le score APGAR doit être compris entre 0 et 10.",
+				"date_before_lmp": "La date d’accouchement ne peut pas être antérieure à la DDR",
+				"sex_invalid": "Le sexe doit être Femme ou Homme",
+				"birth_date_future": "La date de naissance ne peut pas être dans le futur",
+				"birth_date_before_delivery": "La date de naissance ne peut pas être antérieure à la date d’accouchement",
+				"birth_order_invalid": "Le rang de naissance doit être un entier positif",
+				"birth_order_duplicate": "Le rang de naissance doit être unique pour chaque nouveau-né"
+			}
+		},
+		"delete": {
+			"title": "Supprimer la grossesse",
+			"confirm": "Voulez-vous vraiment supprimer cette grossesse ? Cette action est irréversible.",
+			"error_has_visits": "Impossible de supprimer une grossesse qui possède des visites enregistrées.",
+			"error_has_delivery": "Impossible de supprimer une grossesse qui possède un accouchement enregistré."
 		}
 	},
 	"reductionPlan": {

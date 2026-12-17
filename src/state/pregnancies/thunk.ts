@@ -2,7 +2,9 @@ import { createAsyncThunk } from '@reduxjs/toolkit';
 import { firstValueFrom } from 'rxjs';
 import { wrapper } from '~/libraries/apiUtils/wrapper';
 import {
+	type CreatePregnancyDeliveryRequest,
 	type CreatePregnancyVisitRequest,
+	type DeletePregnancyVisitRequest,
 	type GetPregnancyStatsRequest,
 	type GetPregnancyVisitByIdRequest,
 	PregnanciesApi,
@@ -10,6 +12,7 @@ import {
 	type PregnancyDTO,
 	type SearchPregnanciesRequest,
 	TypologiesApi,
+	type UpdatePregnancyDeliveryRequest,
 	type UpdatePregnancyVisitRequest,
 } from '../../generated';
 import { customConfiguration } from '../../libraries/apiUtils/configuration';
@@ -129,5 +132,45 @@ export const updatePregnancy = createAsyncThunk(
 					pregnancyDTO: payload.pregnancyDTO,
 				}),
 			),
+		).catch((error) => thunkApi.rejectWithValue(error.response)),
+);
+
+export const deletePregnancy = createAsyncThunk(
+	'pregnancies/deletePregnancy',
+	async (id: number, thunkApi) =>
+		firstValueFrom(wrapper(() => api.deletePregnancy({ id }))).catch((error) =>
+			thunkApi.rejectWithValue(error.response),
+		),
+);
+
+export const deletePregnancyVisit = createAsyncThunk(
+	'pregnancies/deletePregnancyVisit',
+	async (request: DeletePregnancyVisitRequest, thunkApi) =>
+		firstValueFrom(wrapper(() => api.deletePregnancyVisit(request))).catch(
+			(error) => thunkApi.rejectWithValue(error.response),
+		),
+);
+
+export const createPregnancyDelivery = createAsyncThunk(
+	'pregnancies/createPregnancyDelivery',
+	async (request: CreatePregnancyDeliveryRequest, thunkApi) =>
+		firstValueFrom(wrapper(() => api.createPregnancyDelivery(request))).catch(
+			(error) => thunkApi.rejectWithValue(error.response),
+		),
+);
+
+export const updatePregnancyDelivery = createAsyncThunk(
+	'pregnancies/updatePregnancyDelivery',
+	async (request: UpdatePregnancyDeliveryRequest, thunkApi) =>
+		firstValueFrom(wrapper(() => api.updatePregnancyDelivery(request))).catch(
+			(error) => thunkApi.rejectWithValue(error.response),
+		),
+);
+
+export const getDeliveryTypologies = createAsyncThunk(
+	'pregnancies/getDeliveryTypologies',
+	async (_, thunkApi) =>
+		firstValueFrom(
+			wrapper(() => typologiesApi.getTypologies({ family: 'DELIVERYTYPE' })),
 		).catch((error) => thunkApi.rejectWithValue(error.response)),
 );

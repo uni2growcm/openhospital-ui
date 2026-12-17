@@ -958,7 +958,9 @@
 				"clinical_notes_prefix": "ملاحظات سريرية · {{date}}",
 				"no_notes": "لا توجد ملاحظات سريرية.",
 				"next_appointment": "الموعد القادم",
-				"edit_visit": "تعديل الزيارة"
+				"edit_visit": "تعديل الزيارة",
+				"delete_visit": "حذف الزيارة",
+				"delete_confirm": "هل أنت متأكد من رغبتك في حذف هذه الزيارة؟ لا يمكن التراجع عن هذا الإجراء."
 			},
 			"units": {
 				"years_short": "س",
@@ -1051,7 +1053,153 @@
 			"create_success": "تم حفظ الزيارة بنجاح.",
 			"update_success": "تم تحديث الزيارة بنجاح.",
 			"cancel_title": "إلغاء",
-			"cancel_confirm": "هل أنت متأكد أنك تريد الإلغاء؟ ستفقد التغييرات غير المحفوظة."
+			"cancel_confirm": "هل أنت متأكد أنك تريد الإلغاء؟ ستفقد التغييرات غير المحفوظة.",
+			"postnatal_only_completed": "Available only when the pregnancy is completed"
+		},
+		"delivery_form": {
+			"new_title": "Record delivery",
+			"edit_title": "Edit delivery",
+			"save_delivery": "Save delivery",
+			"update_delivery": "Update delivery",
+			"select_placeholder": "Select...",
+			"add_newborn": "Add newborn (twins)",
+			"father_subtitle": "for the birth declaration",
+			"sidebar_note": "Saving creates a patient record for each newborn, linked to the mother, and marks the pregnancy Completed.",
+			"labour_duration": "Labour duration {{hours}} h {{minutes}} min",
+			"rom_duration": "ROM to delivery {{hours}} h {{minutes}} min",
+			"duration_hint": "Warns above 24 h and blocks above 72 h.",
+			"pph_hint": "PPH from 500 ml",
+			"apgar_hint": "0–10 · below 7 at 5 min suggests resuscitation follow-up",
+			"confirm_save": "Are you sure you want to save this delivery?",
+			"confirm_cancel": "Are you sure you want to cancel? Unsaved changes will be lost.",
+			"sections": {
+				"labour": "Labour and delivery",
+				"newborns": "Newborns",
+				"father": "Father",
+				"other": "Other information"
+			},
+			"fields": {
+				"delivery_type": "Delivery type",
+				"labour_onset": "Labour onset",
+				"rom": "Rupture of membranes",
+				"delivery_date": "Delivery date",
+				"delivery_mode": "Delivery mode",
+				"anesthesia": "Anaesthesia",
+				"perineal_integrity": "Perineal integrity",
+				"blood_loss": "Estimated blood loss",
+				"clinician": "Attending clinician",
+				"placenta_complete": "Placenta complete",
+				"placenta_weight": "Placenta weight",
+				"mother_alive": "Mother alive",
+				"first_name": "First name",
+				"last_name": "Last name",
+				"sex": "Sex",
+				"birth_date": "Birth date",
+				"birth_weight": "Birth weight",
+				"birth_length": "Birth length",
+				"head_circumference": "Head circumference",
+				"birth_order": "Birth order",
+				"apgar_score": "APGAR score",
+				"cry_time": "Cry time",
+				"resuscitation": "Resuscitation required",
+				"neonatal_status": "Neonatal status",
+				"hiv_status": "HIV status",
+				"complication": "Complication",
+				"congenital_anomalies": "Congenital anomalies",
+				"father_name": "Name",
+				"father_age": "Age",
+				"father_alive": "Father alive",
+				"father_birthplace": "Birthplace",
+				"father_profession": "Profession",
+				"father_address": "Address",
+				"feeding_mode": "Feeding mode",
+				"lochia": "Lochia / bleeding",
+				"note": "Note (advice)",
+				"indication": "Indication",
+				"father_phone": "Phone number"
+			},
+			"modes": {
+				"svd": "Spontaneous vaginal",
+				"vacuum": "Vacuum",
+				"forceps": "Forceps",
+				"c_section_elective": "C-section (elective)",
+				"c_section_emergency": "C-section (emergency)"
+			},
+			"perineal": {
+				"intact": "Intact",
+				"first_degree": "1st degree tear",
+				"second_degree": "2nd degree tear",
+				"third_degree": "3rd degree tear",
+				"fourth_degree": "4th degree tear",
+				"episiotomy": "Episiotomy"
+			},
+			"anesthesia": {
+				"none": "None",
+				"local": "Local",
+				"epidural": "Epidural",
+				"spinal": "Spinal",
+				"general": "General"
+			},
+			"cry_time": {
+				"immediate": "Immediate",
+				"delayed": "Delayed",
+				"no_cry": "No cry",
+				"unknown": "Unknown"
+			},
+			"neonatal_status": {
+				"alive": "Alive",
+				"stillborn": "Stillborn",
+				"early_neonatal_death": "Early neonatal death",
+				"transferred": "Transferred",
+				"critical": "Critical"
+			},
+			"hiv_status": {
+				"unknown": "Unknown",
+				"negative": "Negative",
+				"positive": "Positive"
+			},
+			"feeding": {
+				"exclusive_breastfeeding": "Exclusive breastfeeding",
+				"mixed": "Mixed feeding",
+				"formula": "Formula",
+				"other": "Other"
+			},
+			"lochia": {
+				"normal": "Normal",
+				"heavy": "Heavy",
+				"foul_smelling": "Foul-smelling",
+				"absent": "Absent"
+			},
+			"errors": {
+				"type_required": "Delivery type is required.",
+				"date_required": "Delivery date is required.",
+				"date_future": "Delivery date cannot be in the future.",
+				"labor_after_delivery": "Labour onset must be before delivery date.",
+				"rom_after_delivery": "Rupture of membranes must be before delivery date.",
+				"rom_before_labor": "Rupture of membranes cannot precede labour onset.",
+				"duration_exceeds_72h": "Duration cannot exceed 72 hours.",
+				"blood_loss_positive": "Estimated blood loss must be zero or positive.",
+				"non_negative": "Value must be zero or positive.",
+				"invalid_age": "Age must be between 0 and 120.",
+				"first_name_required": "First name is required.",
+				"last_name_required": "Last name is required.",
+				"birth_date_required": "Birth date is required.",
+				"weight_required": "Birth weight is required.",
+				"weight_positive": "Birth weight must be greater than 0.",
+				"apgar_range": "APGAR score must be between 0 and 10.",
+				"date_before_lmp": "Delivery date cannot be before LMP date",
+				"sex_invalid": "Sex must be Female or Male",
+				"birth_date_future": "Birth date cannot be in the future",
+				"birth_date_before_delivery": "Birth date cannot be before delivery date",
+				"birth_order_invalid": "Birth order must be a positive integer",
+				"birth_order_duplicate": "Birth order must be unique for each newborn"
+			}
+		},
+		"delete": {
+			"title": "حذف الحمل",
+			"confirm": "هل أنت متأكد من رغبتك في حذف هذا الحمل؟ لا يمكن التراجع عن هذا الإجراء.",
+			"error_has_visits": "لا يمكن حذف حمل يحتوي على زيارات مسجلة.",
+			"error_has_delivery": "لا يمكن حذف حمل يحتوي على ولادة مسجلة."
 		}
 	},
 	"errors": {
@@ -1195,6 +1343,7 @@
 		"familyPlanningVisitTypes": "أنواع زيارات تنظيم الأسرة",
 		"hivTreatmentTypes": "أنواع علاج فيروس نقص المناعة البشرية",
 		"tuberculosisRegimens": "أنظمة علاج السل",
-		"tuberculosisContacts": "أنواع مخالطي السل"
+		"tuberculosisContacts": "أنواع مخالطي السل",
+		"maternityDeliveryTypes": "Delivery types (Maternity)"
 	}
 }

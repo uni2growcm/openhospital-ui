@@ -1,4 +1,5 @@
 import AccessTimeIcon from '@mui/icons-material/AccessTime';
+import { TextField } from '@mui/material';
 import type { FC } from 'react';
 import { useTranslation } from 'react-i18next';
 import {
@@ -76,68 +77,77 @@ export const PregnancyInfoSection: FC<IPregnancyInfoSectionProps> = ({
 			</h2>
 
 			<div className="pregnancy-form__info-grid">
-				<div className="pregnancy-form__field">
-					<label htmlFor="pregnancy-registration-date">
-						{t('maternity.form.registration_date')}
-					</label>
-					<input
-						id="pregnancy-registration-date"
-						type="datetime-local"
-						data-cy="input-registration-date"
-						max={nowDateTimeLocal}
-						value={values.registrationDate}
-						onChange={(e) => onChange('registrationDate', e.target.value)}
-					/>
-				</div>
+				<TextField
+					id="pregnancy-registration-date"
+					type="datetime-local"
+					fullWidth
+					size="small"
+					variant="outlined"
+					label={t('maternity.form.registration_date')}
+					value={values.registrationDate}
+					onChange={(e) => onChange('registrationDate', e.target.value)}
+					slotProps={{
+						htmlInput: {
+							max: nowDateTimeLocal,
+							'data-cy': 'input-registration-date',
+						},
+						inputLabel: { shrink: true },
+					}}
+				/>
 
-				<div className="pregnancy-form__field">
-					<label htmlFor="pregnancy-lmp">
-						{t('maternity.form.lmp_label')}{' '}
-						<span className="pregnancy-form__required">*</span>
-					</label>
-					<input
-						id="pregnancy-lmp"
-						type="date"
-						data-cy="input-lmp"
-						max={todayIso}
-						className={lmpError ? 'pregnancy-form__input--error' : ''}
-						value={values.lmp}
-						onChange={(e) => onChange('lmp', e.target.value)}
-					/>
-					{lmpError && (
-						<span className="pregnancy-form__field-error" data-cy="lmp-error">
-							{lmpError}
-						</span>
-					)}
-				</div>
+				<TextField
+					id="pregnancy-lmp"
+					type="date"
+					required
+					fullWidth
+					size="small"
+					variant="outlined"
+					label={t('maternity.form.lmp_label')}
+					value={values.lmp}
+					onChange={(e) => onChange('lmp', e.target.value)}
+					error={Boolean(lmpError)}
+					helperText={
+						lmpError ? <span data-cy="lmp-error">{lmpError}</span> : undefined
+					}
+					slotProps={{
+						htmlInput: {
+							max: todayIso,
+							'data-cy': 'input-lmp',
+						},
+						inputLabel: { shrink: true },
+					}}
+				/>
 
-				<div className="pregnancy-form__field">
-					<span className="pregnancy-form__label">
-						{t('maternity.form.edd_from_lmp')}
-					</span>
-					<div
-						className="pregnancy-form__readonly-box"
-						data-cy="display-edd-lmp"
-					>
-						<strong>{formatDisplayDate(eddFromLmp)}</strong>
-						<span className="pregnancy-form__readonly-note">
-							{t('maternity.form.edd_auto_note')}
-						</span>
-					</div>
-				</div>
+				<TextField
+					fullWidth
+					size="small"
+					variant="outlined"
+					label={t('maternity.form.edd_from_lmp')}
+					value={formatDisplayDate(eddFromLmp)}
+					helperText={t('maternity.form.edd_auto_note')}
+					slotProps={{
+						htmlInput: {
+							readOnly: true,
+							'data-cy': 'display-edd-lmp',
+						},
+						inputLabel: { shrink: true },
+					}}
+				/>
 
-				<div className="pregnancy-form__field">
-					<label htmlFor="pregnancy-edd-scan">
-						{t('maternity.form.edd_from_ultrasound')}
-					</label>
-					<input
-						id="pregnancy-edd-scan"
-						type="date"
-						data-cy="input-edd-scan"
-						value={values.eddScan}
-						onChange={(e) => onChange('eddScan', e.target.value)}
-					/>
-				</div>
+				<TextField
+					id="pregnancy-edd-scan"
+					type="date"
+					fullWidth
+					size="small"
+					variant="outlined"
+					label={t('maternity.form.edd_from_ultrasound')}
+					value={values.eddScan}
+					onChange={(e) => onChange('eddScan', e.target.value)}
+					slotProps={{
+						htmlInput: { 'data-cy': 'input-edd-scan' },
+						inputLabel: { shrink: true },
+					}}
+				/>
 			</div>
 
 			{gestationalAge && (
@@ -158,48 +168,53 @@ export const PregnancyInfoSection: FC<IPregnancyInfoSectionProps> = ({
 			)}
 
 			<div className="pregnancy-form__pills-row">
-				<div className="pregnancy-form__field">
-					<label htmlFor="pregnancy-risk-level">
-						{t('maternity.form.risk_level')}
-					</label>
-					<select
-						id="pregnancy-risk-level"
-						data-cy="select-risk-level"
-						value={values.riskLevel}
-						onChange={(e) =>
-							onChange(
-								'riskLevel',
-								e.target.value as PregnancyDTORiskLevelEnum,
-							)
-						}
-					>
-						{RISK_OPTIONS.map((option) => (
-							<option key={option.value} value={option.value}>
-								{t(option.labelKey)}
-							</option>
-						))}
-					</select>
-				</div>
+				<TextField
+					id="pregnancy-risk-level"
+					select
+					fullWidth
+					size="small"
+					variant="outlined"
+					label={t('maternity.form.risk_level')}
+					value={values.riskLevel}
+					onChange={(e) =>
+						onChange('riskLevel', e.target.value as PregnancyDTORiskLevelEnum)
+					}
+					slotProps={{
+						select: { native: true },
+						htmlInput: { 'data-cy': 'select-risk-level' },
+						inputLabel: { shrink: true },
+					}}
+				>
+					{RISK_OPTIONS.map((option) => (
+						<option key={option.value} value={option.value}>
+							{t(option.labelKey)}
+						</option>
+					))}
+				</TextField>
 
-				<div className="pregnancy-form__field">
-					<label htmlFor="pregnancy-status">
-						{t('maternity.form.status')}
-					</label>
-					<select
-						id="pregnancy-status"
-						data-cy="select-status"
-						value={values.status}
-						onChange={(e) =>
-							onChange('status', e.target.value as PregnancyDTOStatusEnum)
-						}
-					>
-						{STATUS_OPTIONS.map((option) => (
-							<option key={option.value} value={option.value}>
-								{t(option.labelKey)}
-							</option>
-						))}
-					</select>
-				</div>
+				<TextField
+					id="pregnancy-status"
+					select
+					fullWidth
+					size="small"
+					variant="outlined"
+					label={t('maternity.form.status')}
+					value={values.status}
+					onChange={(e) =>
+						onChange('status', e.target.value as PregnancyDTOStatusEnum)
+					}
+					slotProps={{
+						select: { native: true },
+						htmlInput: { 'data-cy': 'select-status' },
+						inputLabel: { shrink: true },
+					}}
+				>
+					{STATUS_OPTIONS.map((option) => (
+						<option key={option.value} value={option.value}>
+							{t(option.labelKey)}
+						</option>
+					))}
+				</TextField>
 			</div>
 		</section>
 	);

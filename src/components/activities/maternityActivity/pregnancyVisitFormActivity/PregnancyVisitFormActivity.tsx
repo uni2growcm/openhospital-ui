@@ -1,5 +1,5 @@
 import ArrowBackIosNewIcon from '@mui/icons-material/ArrowBackIosNew';
-import { CircularProgress } from '@mui/material';
+import { CircularProgress, TextField } from '@mui/material';
 import type { FC, FormEvent } from 'react';
 import { useEffect, useMemo, useState } from 'react';
 import { useTranslation } from 'react-i18next';
@@ -96,9 +96,23 @@ export const PregnancyVisitFormActivity: FC = () => {
 	}, [dispatch, pregnancyId, isEditMode, parsedVisitId]);
 
 	const pregnancy = detailState.data;
-	const delivery = deliveryState.data ?? null;
+	const delivery =
+		deliveryState.data?.pregnancyId === pregnancyId
+			? deliveryState.data
+			: null;
 	const existingVisit = visitDetailState.data;
 	const typologies = typologiesState.data ?? [];
+
+	const isPregnancyCompleted =
+		(pregnancy?.status ?? '').toUpperCase() === 'COMPLETED';
+	const canPostnatal =
+		isPregnancyCompleted || (isEditMode && Boolean(existingVisit?.postnatal));
+
+	useEffect(() => {
+		if (!canPostnatal && mode === 'POSTNATAL') {
+			setMode('PRENATAL');
+		}
+	}, [canPostnatal, mode]);
 
 	useEffect(() => {
 		if (initialized) return;
@@ -108,16 +122,22 @@ export const PregnancyVisitFormActivity: FC = () => {
 				setMode(existingVisit.postnatal ? 'POSTNATAL' : 'PRENATAL');
 				setInitialized(true);
 			}
-		} else if (typologiesState.status !== 'LOADING') {
+		} else if (
+			typologiesState.status !== 'LOADING' &&
+			detailState.status !== 'LOADING'
+		) {
 			const defaultCode = typologies[0]?.code ?? '';
 			setValues((prev) => ({
 				...prev,
 				visitTypeCode: prev.visitTypeCode || defaultCode,
 			}));
-			if (delivery) {
+			if (isPregnancyCompleted) {
 				setMode('POSTNATAL');
 			}
-			if (typologiesState.status === 'SUCCESS' || typologiesState.status === 'FAIL') {
+			if (
+				typologiesState.status === 'SUCCESS' ||
+				typologiesState.status === 'FAIL'
+			) {
 				setInitialized(true);
 			}
 		}
@@ -127,8 +147,9 @@ export const PregnancyVisitFormActivity: FC = () => {
 		visitDetailState.status,
 		existingVisit,
 		typologiesState.status,
+		detailState.status,
 		typologies,
-		delivery,
+		isPregnancyCompleted,
 	]);
 
 	const saveState = isEditMode ? updateState : createState;
@@ -349,12 +370,22 @@ export const PregnancyVisitFormActivity: FC = () => {
 										role="tab"
 										aria-selected={mode === 'POSTNATAL'}
 										data-cy="visit-mode-postnatal"
+										disabled={!canPostnatal}
+										title={
+											!canPostnatal
+												? t('maternity.visit_form.postnatal_only_completed')
+												: undefined
+										}
 										className={`pregnancy-visit-form__mode-btn ${
 											mode === 'POSTNATAL'
 												? 'pregnancy-visit-form__mode-btn--active'
 												: ''
 										}`}
-										onClick={() => setMode('POSTNATAL')}
+										onClick={() => {
+											if (canPostnatal) {
+												setMode('POSTNATAL');
+											}
+										}}
 									>
 										{t('maternity.details.visits.postnatal')}
 									</button>
@@ -374,58 +405,64 @@ export const PregnancyVisitFormActivity: FC = () => {
 									{t('maternity.visit_form.sections.visit_info')}
 								</h2>
 								<div className="pregnancy-visit-form__grid-3">
-									<div className="pregnancy-visit-form__field">
-										<label htmlFor="visitDate">
-											{t('maternity.visit_form.fields.visit_date')}{' '}
-											<span className="pregnancy-visit-form__required">*</span>
-										</label>
-										<input
-											id="visitDate"
-											data-cy="visit-date-input"
-											type="datetime-local"
-											max={maxDateTime}
-											value={values.visitDate}
-											onChange={(e) => updateField('visitDate', e.target.value)}
-											required
-										/>
-									</div>
+									<TextField
+										id="visitDate"
+										type="datetime-local"
+										required
+										fullWidth
+										size="small"
+										variant="outlined"
+										label={t('maternity.visit_form.fields.visit_date')}
+										value={values.visitDate}
+										onChange={(e) => updateField('visitDate', e.target.value)}
+										slotProps={{
+											htmlInput: {
+												max: maxDateTime,
+												'data-cy': 'visit-date-input',
+											},
+											inputLabel: { shrink: true },
+										}}
+									/>
 
-									<div className="pregnancy-visit-form__field">
-										<label htmlFor="visitTypeCode">
-											{t('maternity.visit_form.fields.typology')}{' '}
-											<span className="pregnancy-visit-form__required">*</span>
-										</label>
-										<select
-											id="visitTypeCode"
-											data-cy="visit-typology-select"
-											value={values.visitTypeCode}
-											onChange={(e) =>
-												updateField('visitTypeCode', e.target.value)
-											}
-											required
-										>
-											<option value="">
-												{t('maternity.visit_form.placeholders.select_typology')}
+									<TextField
+										id="visitTypeCode"
+										select
+										required
+										fullWidth
+										size="small"
+										variant="outlined"
+										label={t('maternity.visit_form.fields.typology')}
+										value={values.visitTypeCode}
+										onChange={(e) =>
+											updateField('visitTypeCode', e.target.value)
+										}
+										slotProps={{
+											select: { native: true },
+											htmlInput: { 'data-cy': 'visit-typology-select' },
+											inputLabel: { shrink: true },
+										}}
+									>
+										<option value="">
+											{t('maternity.visit_form.placeholders.select_typology')}
+										</option>
+										{typologies.map((tp) => (
+											<option key={tp.code} value={tp.code}>
+												{tp.description}
 											</option>
-											{typologies.map((tp) => (
-												<option key={tp.code} value={tp.code}>
-													{tp.description}
-												</option>
-											))}
-										</select>
-									</div>
+										))}
+									</TextField>
 
-									<div className="pregnancy-visit-form__field">
-										<span className="pregnancy-visit-form__field-label">
-											{mode === 'PRENATAL'
+									<TextField
+										fullWidth
+										size="small"
+										variant="outlined"
+										label={
+											mode === 'PRENATAL'
 												? t('maternity.details.gestational_age')
-												: t('maternity.visit_form.fields.days_since_delivery')}
-										</span>
-										<div
-											className="pregnancy-visit-form__readonly-box"
-											data-cy="visit-ga-readonly"
-										>
-											{mode === 'PRENATAL'
+												: t('maternity.visit_form.fields.days_since_delivery')
+										}
+										value={
+											mode === 'PRENATAL'
 												? ga
 													? t('maternity.visit_form.ga_from_lmp', {
 															weeks: ga.weeks,
@@ -436,9 +473,16 @@ export const PregnancyVisitFormActivity: FC = () => {
 													? t('maternity.visit_form.days_count', {
 															count: daysSinceDelivery,
 														})
-													: '—'}
-										</div>
-									</div>
+													: '—'
+										}
+										slotProps={{
+											htmlInput: {
+												readOnly: true,
+												'data-cy': 'visit-ga-readonly',
+											},
+											inputLabel: { shrink: true },
+										}}
+									/>
 								</div>
 							</section>
 
@@ -448,96 +492,80 @@ export const PregnancyVisitFormActivity: FC = () => {
 									{t('maternity.visit_form.sections.mother')}
 								</h2>
 								<div className="pregnancy-visit-form__grid-4">
-									<div className="pregnancy-visit-form__field">
-										<label htmlFor="maternalWeight">
-											{t('maternity.visit_form.fields.weight')}
-										</label>
-										<div className="pregnancy-visit-form__input-unit">
-											<input
-												id="maternalWeight"
-												data-cy="visit-weight-input"
-												type="number"
-												step="0.1"
-												min="0"
-												value={values.maternalWeight}
-												onChange={(e) =>
-													updateField('maternalWeight', e.target.value)
-												}
-											/>
-											<span>kg</span>
-										</div>
-									</div>
+									<TextField
+										id="maternalWeight"
+										type="number"
+										fullWidth
+										size="small"
+										variant="outlined"
+										label={`${t('maternity.visit_form.fields.weight')} (kg)`}
+										value={values.maternalWeight}
+										onChange={(e) =>
+											updateField('maternalWeight', e.target.value)
+										}
+										slotProps={{
+											htmlInput: {
+												step: '0.1',
+												min: '0',
+												'data-cy': 'visit-weight-input',
+											},
+										}}
+									/>
 
-									<div className="pregnancy-visit-form__field">
-										<label htmlFor="systolicBP">
-											{t('maternity.visit_form.fields.bp_systolic')}
-										</label>
-										<div
-											className={`pregnancy-visit-form__input-unit ${
-												hypertension
-													? 'pregnancy-visit-form__input-unit--danger'
-													: ''
-											}`}
-										>
-											<input
-												id="systolicBP"
-												data-cy="visit-systolic-input"
-												type="number"
-												min="0"
-												value={values.systolicBP}
-												onChange={(e) =>
-													updateField('systolicBP', e.target.value)
-												}
-											/>
-											<span>mmHg</span>
-										</div>
-									</div>
+									<TextField
+										id="systolicBP"
+										type="number"
+										fullWidth
+										size="small"
+										variant="outlined"
+										error={hypertension}
+										label={`${t('maternity.visit_form.fields.bp_systolic')} (mmHg)`}
+										value={values.systolicBP}
+										onChange={(e) => updateField('systolicBP', e.target.value)}
+										slotProps={{
+											htmlInput: {
+												min: '0',
+												'data-cy': 'visit-systolic-input',
+											},
+										}}
+									/>
 
-									<div className="pregnancy-visit-form__field">
-										<label htmlFor="diastolicBP">
-											{t('maternity.visit_form.fields.bp_diastolic')}
-										</label>
-										<div
-											className={`pregnancy-visit-form__input-unit ${
-												hypertension
-													? 'pregnancy-visit-form__input-unit--danger'
-													: ''
-											}`}
-										>
-											<input
-												id="diastolicBP"
-												data-cy="visit-diastolic-input"
-												type="number"
-												min="0"
-												value={values.diastolicBP}
-												onChange={(e) =>
-													updateField('diastolicBP', e.target.value)
-												}
-											/>
-											<span>mmHg</span>
-										</div>
-									</div>
+									<TextField
+										id="diastolicBP"
+										type="number"
+										fullWidth
+										size="small"
+										variant="outlined"
+										error={hypertension}
+										label={`${t('maternity.visit_form.fields.bp_diastolic')} (mmHg)`}
+										value={values.diastolicBP}
+										onChange={(e) => updateField('diastolicBP', e.target.value)}
+										slotProps={{
+											htmlInput: {
+												min: '0',
+												'data-cy': 'visit-diastolic-input',
+											},
+										}}
+									/>
 
-									<div className="pregnancy-visit-form__field">
-										<label htmlFor="temperature">
-											{t('maternity.visit_form.fields.temperature')}
-										</label>
-										<div className="pregnancy-visit-form__input-unit">
-											<input
-												id="temperature"
-												data-cy="visit-temperature-input"
-												type="number"
-												step="0.1"
-												min="30"
-												max="45"
-												value={values.temperature}
-												onChange={(e) =>
-													updateField('temperature', e.target.value)
-												}
-											/>
-											<span>°C</span>
-										</div>
-									</div>
+									<TextField
+										id="temperature"
+										type="number"
+										fullWidth
+										size="small"
+										variant="outlined"
+										label={`${t('maternity.visit_form.fields.temperature')} (°C)`}
+										value={values.temperature}
+										onChange={(e) => updateField('temperature', e.target.value)}
+										slotProps={{
+											htmlInput: {
+												step: '0.1',
+												min: '30',
+												max: '45',
+												'data-cy': 'visit-temperature-input',
+											},
+										}}
+									/>
 								</div>
 
 								{hypertension && (
@@ -554,78 +582,80 @@ export const PregnancyVisitFormActivity: FC = () => {
 								)}
 
 								<div className="pregnancy-visit-form__grid-4 pregnancy-visit-form__mt">
-									<div className="pregnancy-visit-form__field">
-										<label htmlFor="edemaPresence">
-											{t('maternity.visit_form.fields.oedema')}
-										</label>
-										<select
-											id="edemaPresence"
-											data-cy="visit-edema-select"
-											value={values.edemaPresence}
-											onChange={(e) =>
-												updateField('edemaPresence', e.target.value)
-											}
-										>
-											<option value="">—</option>
-											{EDEMA_OPTIONS.map((opt) => (
-												<option key={opt} value={opt}>
-													{t(`maternity.visit_form.edema.${opt.toLowerCase()}`)}
-												</option>
-											))}
-										</select>
-									</div>
+									<TextField
+										id="edemaPresence"
+										select
+										fullWidth
+										size="small"
+										variant="outlined"
+										label={t('maternity.visit_form.fields.oedema')}
+										value={values.edemaPresence}
+										onChange={(e) =>
+											updateField('edemaPresence', e.target.value)
+										}
+										slotProps={{
+											select: { native: true },
+											htmlInput: { 'data-cy': 'visit-edema-select' },
+											inputLabel: { shrink: true },
+										}}
+									>
+										<option value="">—</option>
+										{EDEMA_OPTIONS.map((opt) => (
+											<option key={opt} value={opt}>
+												{t(`maternity.visit_form.edema.${opt.toLowerCase()}`)}
+											</option>
+										))}
+									</TextField>
 
-									<div className="pregnancy-visit-form__field">
-										<label htmlFor="conjunctivaStatus">
-											{t('maternity.visit_form.fields.conjunctiva')}
-										</label>
-										<select
-											id="conjunctivaStatus"
-											value={values.conjunctivaStatus}
-											onChange={(e) =>
-												updateField('conjunctivaStatus', e.target.value)
-											}
-										>
-											<option value="">—</option>
-											{CONJUNCTIVA_OPTIONS.map((opt) => (
-												<option key={opt} value={opt}>
-													{t(
-														`maternity.visit_form.conjunctiva.${opt.toLowerCase()}`,
-													)}
-												</option>
-											))}
-										</select>
-									</div>
+									<TextField
+										id="conjunctivaStatus"
+										select
+										fullWidth
+										size="small"
+										variant="outlined"
+										label={t('maternity.visit_form.fields.conjunctiva')}
+										value={values.conjunctivaStatus}
+										onChange={(e) =>
+											updateField('conjunctivaStatus', e.target.value)
+										}
+										slotProps={{
+											select: { native: true },
+											inputLabel: { shrink: true },
+										}}
+									>
+										<option value="">—</option>
+										{CONJUNCTIVA_OPTIONS.map((opt) => (
+											<option key={opt} value={opt}>
+												{t(
+													`maternity.visit_form.conjunctiva.${opt.toLowerCase()}`,
+												)}
+											</option>
+										))}
+									</TextField>
 
-									<div className="pregnancy-visit-form__field">
-										<label htmlFor="lowerLimbs">
-											{t('maternity.visit_form.fields.lower_limbs')}
-										</label>
-										<input
-											id="lowerLimbs"
-											type="text"
-											value={values.lowerLimbs}
-											onChange={(e) =>
-												updateField('lowerLimbs', e.target.value)
-											}
-										/>
-									</div>
+									<TextField
+										id="lowerLimbs"
+										fullWidth
+										size="small"
+										variant="outlined"
+										label={t('maternity.visit_form.fields.lower_limbs')}
+										value={values.lowerLimbs}
+										onChange={(e) => updateField('lowerLimbs', e.target.value)}
+									/>
 
-									<div className="pregnancy-visit-form__field">
-										<label htmlFor="breasts">
-											{t('maternity.visit_form.fields.breasts')}
-										</label>
-										<input
-											id="breasts"
-											type="text"
-											value={values.breasts}
-											onChange={(e) => updateField('breasts', e.target.value)}
-										/>
-									</div>
+									<TextField
+										id="breasts"
+										fullWidth
+										size="small"
+										variant="outlined"
+										label={t('maternity.visit_form.fields.breasts')}
+										value={values.breasts}
+										onChange={(e) => updateField('breasts', e.target.value)}
+									/>
 								</div>
 							</section>
 
-							{/* 3. Fetus (Prenatal) OR Postnatal Info Banner */}
+							{/* 3. Fetus (Prenatal) */}
 							{mode === 'PRENATAL' ? (
 								<section
 									className="pregnancy-visit-form__card"
@@ -635,112 +665,118 @@ export const PregnancyVisitFormActivity: FC = () => {
 										{t('maternity.visit_form.sections.fetus')}
 									</h2>
 									<div className="pregnancy-visit-form__grid-4">
-										<div className="pregnancy-visit-form__field">
-											<label htmlFor="fundalHeight">
-												{t('maternity.visit_form.fields.fundal_height')}
-											</label>
-											<div className="pregnancy-visit-form__input-unit">
-												<input
-													id="fundalHeight"
-													data-cy="visit-fundal-height-input"
-													type="number"
-													step="0.5"
-													min="0"
-													value={values.fundalHeight}
-													onChange={(e) =>
-														updateField('fundalHeight', e.target.value)
-													}
-												/>
-												<span>cm</span>
-											</div>
-											{ga && ga.weeks >= 12 && (
-												<span className="pregnancy-visit-form__hint">
-													{t('maternity.visit_form.hints.expected_fh', {
-														min: Math.max(0, ga.weeks - 2),
-														max: ga.weeks + 2,
-													})}
-												</span>
+										<TextField
+											id="fundalHeight"
+											type="number"
+											fullWidth
+											size="small"
+											variant="outlined"
+											label={`${t('maternity.visit_form.fields.fundal_height')} (cm)`}
+											value={values.fundalHeight}
+											onChange={(e) =>
+												updateField('fundalHeight', e.target.value)
+											}
+											helperText={
+												ga && ga.weeks >= 12
+													? t('maternity.visit_form.hints.expected_fh', {
+															min: Math.max(0, ga.weeks - 2),
+															max: ga.weeks + 2,
+														})
+													: undefined
+											}
+											slotProps={{
+												htmlInput: {
+													step: '0.5',
+													min: '0',
+													'data-cy': 'visit-fundal-height-input',
+												},
+											}}
+										/>
+
+										<TextField
+											id="abdominalCircumference"
+											type="number"
+											fullWidth
+											size="small"
+											variant="outlined"
+											label={`${t('maternity.visit_form.fields.abdominal_circ')} (cm)`}
+											value={values.abdominalCircumference}
+											onChange={(e) =>
+												updateField('abdominalCircumference', e.target.value)
+											}
+											slotProps={{
+												htmlInput: { step: '0.5', min: '0' },
+											}}
+										/>
+
+										<TextField
+											id="fetalHeartRate"
+											type="number"
+											fullWidth
+											size="small"
+											variant="outlined"
+											label={`${t('maternity.visit_form.fields.fetal_heart_rate')} (bpm)`}
+											value={values.fetalHeartRate}
+											onChange={(e) =>
+												updateField('fetalHeartRate', e.target.value)
+											}
+											helperText={t('maternity.visit_form.hints.normal_fhr')}
+											slotProps={{
+												htmlInput: {
+													min: '0',
+													'data-cy': 'visit-fhr-input',
+												},
+											}}
+										/>
+
+										<TextField
+											id="cephalicEngagement"
+											select
+											fullWidth
+											size="small"
+											variant="outlined"
+											label={t(
+												'maternity.visit_form.fields.cephalic_engagement',
 											)}
-										</div>
-
-										<div className="pregnancy-visit-form__field">
-											<label htmlFor="abdominalCircumference">
-												{t('maternity.visit_form.fields.abdominal_circ')}
-											</label>
-											<div className="pregnancy-visit-form__input-unit">
-												<input
-													id="abdominalCircumference"
-													type="number"
-													step="0.5"
-													min="0"
-													value={values.abdominalCircumference}
-													onChange={(e) =>
-														updateField(
-															'abdominalCircumference',
-															e.target.value,
-														)
-													}
-												/>
-												<span>cm</span>
-											</div>
-										</div>
-
-										<div className="pregnancy-visit-form__field">
-											<label htmlFor="fetalHeartRate">
-												{t('maternity.visit_form.fields.fetal_heart_rate')}
-											</label>
-											<div className="pregnancy-visit-form__input-unit">
-												<input
-													id="fetalHeartRate"
-													data-cy="visit-fhr-input"
-													type="number"
-													min="0"
-													value={values.fetalHeartRate}
-													onChange={(e) =>
-														updateField('fetalHeartRate', e.target.value)
-													}
-												/>
-												<span>bpm</span>
-											</div>
-											<span className="pregnancy-visit-form__hint">
-												{t('maternity.visit_form.hints.normal_fhr')}
-											</span>
-										</div>
-
-										<div className="pregnancy-visit-form__field">
-											<label htmlFor="cephalicEngagement">
-												{t('maternity.visit_form.fields.cephalic_engagement')}
-											</label>
-											<select
-												id="cephalicEngagement"
-												value={values.cephalicEngagement}
-												onChange={(e) =>
-													updateField('cephalicEngagement', e.target.value)
-												}
-											>
-												<option value="">—</option>
-												{ENGAGEMENT_OPTIONS.map((opt) => (
-													<option key={opt} value={opt}>
-														{t(
-															`maternity.visit_form.engagement.${opt.toLowerCase().replace(/\s+/g, '_')}`,
-														)}
-													</option>
-												))}
-											</select>
-										</div>
+											value={values.cephalicEngagement}
+											onChange={(e) =>
+												updateField('cephalicEngagement', e.target.value)
+											}
+											slotProps={{
+												select: { native: true },
+												inputLabel: { shrink: true },
+											}}
+										>
+											<option value="">—</option>
+											{ENGAGEMENT_OPTIONS.map((opt) => (
+												<option key={opt} value={opt}>
+													{t(
+														`maternity.visit_form.engagement.${opt.toLowerCase().replace(/\s+/g, '_')}`,
+													)}
+												</option>
+											))}
+										</TextField>
 									</div>
 
-									<div className="pregnancy-visit-form__field pregnancy-visit-form__mt">
-										<label htmlFor="fetalPresentation">
-											{t('maternity.visit_form.fields.fetal_presentation')}
-										</label>
-										<select
+									<div className="pregnancy-visit-form__mt">
+										<TextField
 											id="fetalPresentation"
-											data-cy="visit-presentation-select"
+											select
+											fullWidth
+											size="small"
+											variant="outlined"
+											label={t(
+												'maternity.visit_form.fields.fetal_presentation',
+											)}
 											value={values.fetalPresentation}
 											onChange={(e) =>
 												updateField('fetalPresentation', e.target.value)
 											}
+											slotProps={{
+												select: { native: true },
+												htmlInput: { 'data-cy': 'visit-presentation-select' },
+												inputLabel: { shrink: true },
+											}}
 										>
 											<option value="">—</option>
 											{PRESENTATION_OPTIONS.map((opt) => (
@@ -750,17 +786,10 @@ export const PregnancyVisitFormActivity: FC = () => {
 													)}
 												</option>
 											))}
-										</select>
+										</TextField>
 									</div>
 								</section>
-							) : (
-								<div
-									className="pregnancy-visit-form__postnatal-banner"
-									data-cy="visit-postnatal-banner"
-								>
-									{t('maternity.visit_form.postnatal_info')}
-								</div>
-							)}
+							) : null}
 
 							{/* 4. Examination and tests */}
 							<section className="pregnancy-visit-form__card">
@@ -768,78 +797,74 @@ export const PregnancyVisitFormActivity: FC = () => {
 									{t('maternity.visit_form.sections.examination')}
 								</h2>
 								<div className="pregnancy-visit-form__grid-3">
-									<div className="pregnancy-visit-form__field">
-										<label htmlFor="urineProtein">
-											{t('maternity.visit_form.fields.urine_protein')}
-										</label>
-										<select
-											id="urineProtein"
-											data-cy="visit-urine-protein-select"
-											className={
-												proteinPositive
-													? 'pregnancy-visit-form__select--danger'
-													: ''
-											}
-											value={values.urineProtein}
-											onChange={(e) =>
-												updateField('urineProtein', e.target.value)
-											}
-										>
-											<option value="">—</option>
-											{DIPSTICK_OPTIONS.map((opt) => (
-												<option key={opt} value={opt}>
-													{opt === '-'
-														? t('maternity.visit_form.dipstick_negative')
-														: opt}
-												</option>
-											))}
-										</select>
-									</div>
+									<TextField
+										id="urineProtein"
+										select
+										fullWidth
+										size="small"
+										variant="outlined"
+										error={proteinPositive}
+										label={t('maternity.visit_form.fields.urine_protein')}
+										value={values.urineProtein}
+										onChange={(e) =>
+											updateField('urineProtein', e.target.value)
+										}
+										slotProps={{
+											select: { native: true },
+											htmlInput: { 'data-cy': 'visit-urine-protein-select' },
+											inputLabel: { shrink: true },
+										}}
+									>
+										<option value="">—</option>
+										{DIPSTICK_OPTIONS.map((opt) => (
+											<option key={opt} value={opt}>
+												{opt === '-'
+													? t('maternity.visit_form.dipstick_negative')
+													: opt}
+											</option>
+										))}
+									</TextField>
 
-									<div className="pregnancy-visit-form__field">
-										<label htmlFor="urineGlucose">
-											{t('maternity.visit_form.fields.urine_glucose')}
-										</label>
-										<select
-											id="urineGlucose"
-											data-cy="visit-urine-glucose-select"
-											className={
-												glucosePositive
-													? 'pregnancy-visit-form__select--danger'
-													: ''
-											}
-											value={values.urineGlucose}
-											onChange={(e) =>
-												updateField('urineGlucose', e.target.value)
-											}
-										>
-											<option value="">—</option>
-											{DIPSTICK_OPTIONS.map((opt) => (
-												<option key={opt} value={opt}>
-													{opt === '-'
-														? t('maternity.visit_form.dipstick_negative')
-														: opt}
-												</option>
-											))}
-										</select>
-									</div>
+									<TextField
+										id="urineGlucose"
+										select
+										fullWidth
+										size="small"
+										variant="outlined"
+										error={glucosePositive}
+										label={t('maternity.visit_form.fields.urine_glucose')}
+										value={values.urineGlucose}
+										onChange={(e) =>
+											updateField('urineGlucose', e.target.value)
+										}
+										slotProps={{
+											select: { native: true },
+											htmlInput: { 'data-cy': 'visit-urine-glucose-select' },
+											inputLabel: { shrink: true },
+										}}
+									>
+										<option value="">—</option>
+										{DIPSTICK_OPTIONS.map((opt) => (
+											<option key={opt} value={opt}>
+												{opt === '-'
+													? t('maternity.visit_form.dipstick_negative')
+													: opt}
+											</option>
+										))}
+									</TextField>
 
-									<div className="pregnancy-visit-form__field">
-										<label htmlFor="vaginalExam">
-											{t('maternity.visit_form.fields.vaginal_exam')}
-										</label>
-										<input
-											id="vaginalExam"
-											type="text"
-											placeholder={t(
-												'maternity.visit_form.placeholders.vaginal_exam',
-											)}
-											value={values.vaginalExam}
-											onChange={(e) =>
-												updateField('vaginalExam', e.target.value)
-											}
-										/>
-									</div>
+									<TextField
+										id="vaginalExam"
+										fullWidth
+										size="small"
+										variant="outlined"
+										label={t('maternity.visit_form.fields.vaginal_exam')}
+										placeholder={t(
+											'maternity.visit_form.placeholders.vaginal_exam',
+										)}
+										value={values.vaginalExam}
+										onChange={(e) => updateField('vaginalExam', e.target.value)}
+									/>
 								</div>
 							</section>
 
@@ -849,18 +874,24 @@ export const PregnancyVisitFormActivity: FC = () => {
 									{t('maternity.visit_form.sections.plan')}
 								</h2>
 								<div className="pregnancy-visit-form__grid-2">
-									<div className="pregnancy-visit-form__field">
-										<label htmlFor="nextAppointmentDate">
-											{t('maternity.details.next_appointment')}
-										</label>
-										<input
+									<div>
+										<TextField
 											id="nextAppointmentDate"
-											data-cy="visit-next-appointment-input"
 											type="date"
+											fullWidth
+											size="small"
+											variant="outlined"
+											label={t('maternity.details.next_appointment')}
 											value={values.nextAppointmentDate}
 											onChange={(e) =>
 												updateField('nextAppointmentDate', e.target.value)
 											}
+											slotProps={{
+												htmlInput: {
+													'data-cy': 'visit-next-appointment-input',
+												},
+												inputLabel: { shrink: true },
+											}}
 										/>
 										<div className="pregnancy-visit-form__pills pregnancy-visit-form__mt-sm">
 											{[
@@ -884,20 +915,22 @@ export const PregnancyVisitFormActivity: FC = () => {
 										</div>
 									</div>
 
-									<div className="pregnancy-visit-form__field">
-										<label htmlFor="clinicalNotes">
-											{t('maternity.visit_form.fields.clinical_notes')}
-										</label>
-										<textarea
-											id="clinicalNotes"
-											data-cy="visit-clinical-notes-input"
-											rows={4}
-											value={values.clinicalNotes}
-											onChange={(e) =>
-												updateField('clinicalNotes', e.target.value)
-											}
-										/>
-									</div>
+									<TextField
+										id="clinicalNotes"
+										multiline
+										rows={4}
+										fullWidth
+										size="small"
+										variant="outlined"
+										label={t('maternity.visit_form.fields.clinical_notes')}
+										value={values.clinicalNotes}
+										onChange={(e) =>
+											updateField('clinicalNotes', e.target.value)
+										}
+										slotProps={{
+											htmlInput: { 'data-cy': 'visit-clinical-notes-input' },
+										}}
+									/>
 								</div>
 							</section>
 

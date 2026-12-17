@@ -1363,7 +1363,9 @@
 				"clinical_notes_prefix": "Klinische Notizen · {{date}}",
 				"no_notes": "Keine klinischen Notizen für diesen Besuch.",
 				"next_appointment": "Nächster Termin",
-				"edit_visit": "Besuch bearbeiten"
+				"edit_visit": "Besuch bearbeiten",
+				"delete_visit": "Besuch löschen",
+				"delete_confirm": "Möchten Sie diesen Besuch wirklich löschen? Diese Aktion kann nicht rückgängig gemacht werden."
 			},
 			"units": {
 				"years_short": "J",
@@ -1456,7 +1458,153 @@
 			"create_success": "Der Besuch wurde erfolgreich gespeichert.",
 			"update_success": "Der Besuch wurde erfolgreich aktualisiert.",
 			"cancel_title": "Abbrechen",
-			"cancel_confirm": "Möchten Sie wirklich abbrechen? Nicht gespeicherte Änderungen gehen verloren."
+			"cancel_confirm": "Möchten Sie wirklich abbrechen? Nicht gespeicherte Änderungen gehen verloren.",
+			"postnatal_only_completed": "Available only when the pregnancy is completed"
+		},
+		"delivery_form": {
+			"new_title": "Geburt erfassen",
+			"edit_title": "Geburt bearbeiten",
+			"save_delivery": "Geburt speichern",
+			"update_delivery": "Geburt aktualisieren",
+			"select_placeholder": "Auswählen...",
+			"add_newborn": "Neugeborenes hinzufügen (Zwillinge)",
+			"father_subtitle": "für die Geburtsanzeige",
+			"sidebar_note": "Beim Speichern wird für jedes Neugeborene eine mit der Mutter verknüpfte Patientenakte erstellt und die Schwangerschaft als Abgeschlossen markiert.",
+			"labour_duration": "Wehendauer {{hours}} Std. {{minutes}} Min.",
+			"rom_duration": "Blasensprung bis Geburt {{hours}} Std. {{minutes}} Min.",
+			"duration_hint": "Warns above 24 h and blocks above 72 h.",
+			"pph_hint": "PPH ab 500 ml",
+			"apgar_hint": "0–10 · unter 7 nach 5 Min. empfiehlt Reanimationskontrolle",
+			"confirm_save": "Möchten Sie diese Geburt wirklich speichern?",
+			"confirm_cancel": "Möchten Sie wirklich abbrechen? Ungespeicherte Änderungen gehen verloren.",
+			"sections": {
+				"labour": "Wehen und Geburt",
+				"newborns": "Neugeborene",
+				"father": "Vater",
+				"other": "Weitere Informationen"
+			},
+			"fields": {
+				"delivery_type": "Geburtstyp",
+				"labour_onset": "Wehenbeginn",
+				"rom": "Blasensprung",
+				"delivery_date": "Geburtsdatum",
+				"delivery_mode": "Geburtsmodus",
+				"indication": "Indikation",
+				"anesthesia": "Anästhesie",
+				"perineal_integrity": "Dammintegrität",
+				"blood_loss": "Geschätzter Blutverlust",
+				"clinician": "Behandelnder Arzt",
+				"placenta_complete": "Plazenta vollständig",
+				"placenta_weight": "Plazentagewicht",
+				"mother_alive": "Mutter lebt",
+				"first_name": "Vorname",
+				"last_name": "Nachname",
+				"sex": "Geschlecht",
+				"birth_date": "Geburtsdatum",
+				"birth_weight": "Geburtsgewicht",
+				"birth_length": "Geburtslänge",
+				"head_circumference": "Kopfumfang",
+				"birth_order": "Geburtsreihenfolge",
+				"apgar_score": "APGAR-Wert",
+				"cry_time": "Schreizeit",
+				"resuscitation": "Reanimation erforderlich",
+				"neonatal_status": "Neonatalstatus",
+				"hiv_status": "HIV-Status",
+				"complication": "Komplikationen",
+				"congenital_anomalies": "Angeborene Anomalien",
+				"father_name": "Name",
+				"father_age": "Alter",
+				"father_alive": "Vater lebt",
+				"father_birthplace": "Geburtsort",
+				"father_profession": "Beruf",
+				"father_address": "Adresse",
+				"feeding_mode": "Ernährungsform",
+				"lochia": "Wochenfluss / Blutung",
+				"note": "Notiz (Empfehlungen)",
+				"father_phone": "Phone number"
+			},
+			"modes": {
+				"svd": "Spontangeburt",
+				"vacuum": "Saugglocke",
+				"forceps": "Zangengeburt",
+				"c_section_elective": "Kaiserschnitt (geplant)",
+				"c_section_emergency": "Kaiserschnitt (Notfall)"
+			},
+			"perineal": {
+				"intact": "Intakt",
+				"first_degree": "Dammriss 1. Grades",
+				"second_degree": "Dammriss 2. Grades",
+				"third_degree": "Dammriss 3. Grades",
+				"fourth_degree": "Dammriss 4. Grades",
+				"episiotomy": "Dammschnitt"
+			},
+			"anesthesia": {
+				"none": "Keine",
+				"local": "Lokal",
+				"epidural": "Epidural",
+				"spinal": "Spinal",
+				"general": "Vollnarkose"
+			},
+			"cry_time": {
+				"immediate": "Sofort",
+				"delayed": "Verzögert",
+				"no_cry": "Kein Schrei",
+				"unknown": "Unbekannt"
+			},
+			"neonatal_status": {
+				"alive": "Lebend",
+				"stillborn": "Totgeboren",
+				"early_neonatal_death": "Früher Neugeborenentod",
+				"transferred": "Verlegt",
+				"critical": "Kritisch"
+			},
+			"hiv_status": {
+				"unknown": "Unbekannt",
+				"negative": "Negativ",
+				"positive": "Positiv"
+			},
+			"feeding": {
+				"exclusive_breastfeeding": "Ausschließliches Stillen",
+				"mixed": "Gemischte Ernährung",
+				"formula": "Säuglingsnahrung",
+				"other": "Andere"
+			},
+			"lochia": {
+				"normal": "Normal",
+				"heavy": "Stark",
+				"foul_smelling": "Übelriechend",
+				"absent": "Fehlend"
+			},
+			"errors": {
+				"type_required": "Geburtstyp ist erforderlich.",
+				"date_required": "Geburtsdatum ist erforderlich.",
+				"date_future": "Das Geburtsdatum darf nicht in der Zukunft liegen.",
+				"labor_after_delivery": "Der Wehenbeginn muss vor der Geburt liegen.",
+				"rom_after_delivery": "Der Blasensprung muss vor der Geburt liegen.",
+				"rom_before_labor": "Der Blasensprung darf nicht vor Wehenbeginn liegen.",
+				"duration_exceeds_72h": "Die Dauer darf 72 Stunden nicht überschreiten.",
+				"blood_loss_positive": "Blutverlust muss 0 oder positiv sein.",
+				"non_negative": "Der Wert muss 0 oder positiv sein.",
+				"invalid_age": "Das Alter muss zwischen 0 und 120 liegen.",
+				"first_name_required": "Vorname ist erforderlich.",
+				"last_name_required": "Nachname ist erforderlich.",
+				"birth_date_required": "Geburtsdatum ist erforderlich.",
+				"weight_required": "Geburtsgewicht ist erforderlich.",
+				"weight_positive": "Geburtsgewicht muss größer als 0 sein.",
+				"apgar_range": "APGAR-Wert muss zwischen 0 und 10 liegen.",
+				"date_before_lmp": "Delivery date cannot be before LMP date",
+				"sex_invalid": "Sex must be Female or Male",
+				"birth_date_future": "Birth date cannot be in the future",
+				"birth_date_before_delivery": "Birth date cannot be before delivery date",
+				"birth_order_invalid": "Birth order must be a positive integer",
+				"birth_order_duplicate": "Birth order must be unique for each newborn"
+			}
+		},
+		"delete": {
+			"title": "Schwangerschaft löschen",
+			"confirm": "Möchten Sie diese Schwangerschaft wirklich löschen? Diese Aktion kann nicht rückgängig gemacht werden.",
+			"error_has_visits": "Eine Schwangerschaft mit erfassten Besuchen kann nicht gelöscht werden.",
+			"error_has_delivery": "Eine Schwangerschaft mit einer erfassten Geburt kann nicht gelöscht werden."
 		}
 	},
 	"country": {
@@ -1537,6 +1685,7 @@
 		"familyPlanningVisitTypes": "Besuchstypen für Familienplanung",
 		"hivTreatmentTypes": "HIV-Behandlungstypen",
 		"tuberculosisRegimens": "Tuberkulose-Behandlungsschemata",
-		"tuberculosisContacts": "Tuberkulose-Kontakttypen"
+		"tuberculosisContacts": "Tuberkulose-Kontakttypen",
+		"maternityDeliveryTypes": "Delivery types (Maternity)"
 	}
 }

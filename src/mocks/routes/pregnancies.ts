@@ -1,5 +1,9 @@
 import type { PollyServer } from '@pollyjs/core';
-import type { PregnancyDTO } from '../../generated';
+import {
+	type PregnancyDeliveryDTO,
+	type PregnancyDTO,
+	PregnancyDTOStatusEnum,
+} from '../../generated';
 import {
 	computeMockPregnancyStats,
 	filterMockPregnancies,
@@ -109,6 +113,18 @@ export const pregnanciesRoutes = (server: PollyServer) => {
 			res.status(200).json(updated);
 		});
 
+		server.delete('/:id/visits/:visitId').intercept((req, res) => {
+			const id = Number(req.params.id);
+			const visitId = Number(req.params.visitId);
+			const list = pregnancyVisitsByPregnancyId[id] ?? [];
+			if (!list.some((v) => v.id === visitId)) {
+				res.status(404).json({ message: 'Visit not found.' });
+				return;
+			}
+			pregnancyVisitsByPregnancyId[id] = list.filter((v) => v.id !== visitId);
+			res.status(200).json(true);
+		});
+
 		server.get('/:id/visits').intercept((req, res) => {
 			const id = Number(req.params.id);
 			res.status(200).json(pregnancyVisitsByPregnancyId[id] ?? []);
@@ -122,6 +138,79 @@ export const pregnanciesRoutes = (server: PollyServer) => {
 			} else {
 				res.status(200).json(delivery);
 			}
+		});
+
+		server.post('/:id/delivery').intercept((req, res) => {
+			const id = Number(req.params.id);
+			const body = JSON.parse(req.body ?? '{}') as PregnancyDeliveryDTO;
+			const newborns = (body.newborns ?? []).map((nb, idx) => ({
+				...nb,
+				id: nb.id ?? 500 + idx + 1,
+				babyPatientCode: nb.babyPatientCode ?? 30000 + id * 10 + idx + 1,
+				babyName:
+					nb.babyName ||
+					`${nb.firstName ?? ''} ${nb.secondName ?? ''}`.trim(),
+			}));
+			const created: PregnancyDeliveryDTO = {
+				...body,
+				id: nextPregnancyId++,
+				pregnancyId: id,
+				newborns,
+			};
+			pregnancyDeliveryByPregnancyId[id] = created;
+			const pIdx = pregnanciesDTO.findIndex((p) => p.id === id);
+			if (pIdx !== -1) {
+				pregnanciesDTO[pIdx] = {
+					...pregnanciesDTO[pIdx],
+					status: PregnancyDTOStatusEnum.Completed,
+					outcomeDate: created.deliveryDate,
+				};
+			}
+			res.status(201).json(created);
+		});
+
+		server.put('/:id/delivery').intercept((req, res) => {
+			const id = Number(req.params.id);
+			const body = JSON.parse(req.body ?? '{}') as PregnancyDeliveryDTO;
+			const existing = pregnancyDeliveryByPregnancyId[id];
+			const newborns = (body.newborns ?? []).map((nb, idx) => ({
+				...nb,
+				id: nb.id ?? 500 + idx + 1,
+				babyPatientCode: nb.babyPatientCode ?? 30000 + id * 10 + idx + 1,
+				babyName:
+					nb.babyName ||
+					`${nb.firstName ?? ''} ${nb.secondName ?? ''}`.trim(),
+			}));
+			const updated: PregnancyDeliveryDTO = {
+				...existing,
+				...body,
+				id: existing?.id ?? nextPregnancyId++,
+				pregnancyId: id,
+				newborns,
+			};
+			pregnancyDeliveryByPregnancyId[id] = updated;
+			const pIdx = pregnanciesDTO.findIndex((p) => p.id === id);
+			if (pIdx !== -1) {
+				pregnanciesDTO[pIdx] = {
+					...pregnanciesDTO[pIdx],
+					status: PregnancyDTOStatusEnum.Completed,
+					outcomeDate: updated.deliveryDate,
+				};
+			}
+			res.status(200).json(updated);
+		});
+
+		server.delete('/:id').intercept((req, res) => {
+			const id = Number(req.params.id);
+			const index = pregnanciesDTO.findIndex((p) => p.id === id);
+			if (index === -1) {
+				res.status(404).json({ message: 'Pregnancy not found.' });
+				return;
+			}
+			pregnanciesDTO.splice(index, 1);
+			delete pregnancyVisitsByPregnancyId[id];
+			delete pregnancyDeliveryByPregnancyId[id];
+			res.status(200).json(true);
 		});
 
 		server.post('/').intercept((req, res) => {

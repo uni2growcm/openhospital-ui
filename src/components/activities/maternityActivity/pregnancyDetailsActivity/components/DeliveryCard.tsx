@@ -38,6 +38,7 @@ export const DeliveryCard: FC<IDeliveryCardProps> = ({
 					<Button
 						type="button"
 						variant="contained"
+						dataCy="record-delivery-button"
 						className="pregnancy-details__btn-dark pregnancy-details__delivery-cta"
 						onClick={onRecordDelivery}
 					>
@@ -84,7 +85,7 @@ export const DeliveryCard: FC<IDeliveryCardProps> = ({
 									</strong>
 									<span>
 										{nb.babySex ? `${nb.babySex} · ` : ''}
-										{nb.birthWeight ? `${nb.birthWeight} g` : '—'}
+										{nb.birthWeight ? `${nb.birthWeight} kg` : '—'}
 										{nb.apgarScore1Min !== undefined &&
 										nb.apgarScore5Min !== undefined
 											? ` · APGAR ${nb.apgarScore1Min}/${nb.apgarScore5Min}`
@@ -94,6 +95,16 @@ export const DeliveryCard: FC<IDeliveryCardProps> = ({
 							))}
 						</div>
 					)}
+
+					<Button
+						type="button"
+						variant="outlined"
+						dataCy="edit-delivery-button"
+						className="pregnancy-details__delivery-cta"
+						onClick={onRecordDelivery}
+					>
+						<span>{t('maternity.delivery_form.edit_title')}</span>
+					</Button>
 				</div>
 			)}
 

@@ -36,6 +36,18 @@ export interface NewbornDTO {
      */
     babyName?: string;
     /**
+     * Baby first name
+     * @type {string}
+     * @memberof NewbornDTO
+     */
+    firstName?: string;
+    /**
+     * Baby last name
+     * @type {string}
+     * @memberof NewbornDTO
+     */
+    secondName?: string;
+    /**
      * Baby sex
      * @type {string}
      * @memberof NewbornDTO
@@ -101,6 +113,24 @@ export interface NewbornDTO {
      * @memberof NewbornDTO
      */
     complication?: string;
+    /**
+     * Cry time
+     * @type {string}
+     * @memberof NewbornDTO
+     */
+    cryTime?: NewbornDTOCryTimeEnum;
+    /**
+     * Congenital anomalies
+     * @type {string}
+     * @memberof NewbornDTO
+     */
+    congenitalAnomalies?: string;
+    /**
+     * HIV status
+     * @type {string}
+     * @memberof NewbornDTO
+     */
+    hivStatus?: NewbornDTOHivStatusEnum;
 }
 
 /**
@@ -113,5 +143,24 @@ export enum NewbornDTONeonatalStatusEnum {
     EarlyNeonatalDeath = 'EARLY_NEONATAL_DEATH',
     Transferred = 'TRANSFERRED',
     Critical = 'CRITICAL'
+}
+/**
+ * @export
+ * @enum {string}
+ */
+export enum NewbornDTOCryTimeEnum {
+    Immediate = 'IMMEDIATE',
+    Delayed = 'DELAYED',
+    NoCry = 'NO_CRY',
+    Unknown = 'UNKNOWN'
+}
+/**
+ * @export
+ * @enum {string}
+ */
+export enum NewbornDTOHivStatusEnum {
+    Positive = 'POSITIVE',
+    Negative = 'NEGATIVE',
+    Unknown = 'UNKNOWN'
 }
 

@@ -1,9 +1,10 @@
 import AddIcon from '@mui/icons-material/Add';
 import DescriptionOutlinedIcon from '@mui/icons-material/DescriptionOutlined';
 import DownloadOutlinedIcon from '@mui/icons-material/DownloadOutlined';
-import { type FC, useEffect, useMemo, useState } from 'react';
+import { type FC, useCallback, useEffect, useMemo, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { useNavigate } from 'react-router';
+import warningIcon from '~/assets/warning-icon.png';
 import { resolveApiErrorMessage } from '~/libraries/apiUtils/resolveApiErrorMessage';
 import { useAppDispatch, useAppSelector } from '~/libraries/hooks/redux';
 import { PATHS } from '../../../../consts';
@@ -15,11 +16,14 @@ import type {
 	SearchPregnanciesStatusEnum,
 } from '../../../../generated';
 import {
+	deletePregnancy,
+	deletePregnancyReset,
 	getPregnancyStats,
 	searchPregnancies,
 } from '../../../../state/pregnancies';
 import AppHeader from '../../../accessories/appHeader/AppHeader';
 import Button from '../../../accessories/button/Button';
+import ConfirmationDialog from '../../../accessories/confirmationDialog/ConfirmationDialog';
 import Footer from '../../../accessories/footer/Footer';
 import InfoBox from '../../../accessories/infoBox/InfoBox';
 import PregnancyFiltersBar from './components/PregnancyFiltersBar';
@@ -88,8 +92,12 @@ export const PregnanciesActivity: FC = () => {
 
 	const searchState = useAppSelector((state) => state.pregnancies.search);
 	const statsState = useAppSelector((state) => state.pregnancies.stats);
+	const deleteState = useAppSelector((state) => state.pregnancies.delete);
+	const [pregnancyIdToDelete, setPregnancyIdToDelete] = useState<number | null>(
+		null,
+	);
 
-	useEffect(() => {
+	const fetchPregnancies = useCallback(() => {
 		const baseParams = buildBaseQueryParams(appliedFilters);
 		const searchParams: SearchPregnanciesRequest = {
 			...baseParams,
@@ -106,10 +114,32 @@ export const PregnanciesActivity: FC = () => {
 		dispatch(searchPregnancies(searchParams));
 	}, [dispatch, appliedFilters, page, pageSize]);
 
-	useEffect(() => {
+	const fetchStats = useCallback(() => {
 		const statsParams = buildBaseQueryParams(appliedFilters);
 		dispatch(getPregnancyStats(statsParams));
 	}, [dispatch, appliedFilters]);
+
+	useEffect(() => {
+		return () => {
+			dispatch(deletePregnancyReset());
+		};
+	}, [dispatch]);
+
+	useEffect(() => {
+		if (deleteState.status === 'SUCCESS') {
+			dispatch(deletePregnancyReset());
+			fetchPregnancies();
+			fetchStats();
+		}
+	}, [deleteState.status, dispatch, fetchPregnancies, fetchStats]);
+
+	useEffect(() => {
+		fetchPregnancies();
+	}, [fetchPregnancies]);
+
+	useEffect(() => {
+		fetchStats();
+	}, [fetchStats]);
 
 	const { stats, statusCounts } = useMemo(
 		() => mapPregnancyStatsDto(statsState.data),
@@ -224,6 +254,22 @@ export const PregnanciesActivity: FC = () => {
 							/>
 						)}
 
+						{deleteState.status === 'FAIL' && (
+							<InfoBox
+								type="error"
+								message={(() => {
+									const raw = resolveApiErrorMessage(deleteState.error, t);
+									if (raw.includes('recorded visits')) {
+										return t('maternity.delete.error_has_visits');
+									}
+									if (raw.includes('recorded delivery')) {
+										return t('maternity.delete.error_has_delivery');
+									}
+									return raw;
+								})()}
+							/>
+						)}
+
 						<PregnancyTable
 							records={records}
 							totalElements={totalElements}
@@ -237,6 +283,14 @@ export const PregnanciesActivity: FC = () => {
 							onPageChange={setPage}
 							onPageSizeChange={setPageSize}
 							onView={(id) => navigate(`${PATHS.maternity_pregnancies}/${id}`)}
+							onAddVisit={(id) =>
+								navigate(`${PATHS.maternity_pregnancies}/${id}/visits/new`)
+							}
+							onDelivery={(id, status) =>
+								navigate(
+									`${PATHS.maternity_pregnancies}/${id}/delivery/${status === 'COMPLETED' ? 'edit' : 'new'}`,
+								)
+							}
 							onEdit={(pregnancyId) =>
 								navigate(
 									PATHS.maternity_pregnancies_edit.replace(
@@ -245,10 +299,29 @@ export const PregnanciesActivity: FC = () => {
 									),
 								)
 							}
+							onDelete={setPregnancyIdToDelete}
 						/>
 					</div>
 				</div>
 			</div>
+
+			<ConfirmationDialog
+				isOpen={pregnancyIdToDelete !== null}
+				title={t('maternity.delete.title')}
+				info={t('maternity.delete.confirm')}
+				icon={warningIcon}
+				primaryButtonLabel={t('common.delete')}
+				secondaryButtonLabel={t('common.cancel')}
+				handlePrimaryButtonClick={() => {
+					if (pregnancyIdToDelete !== null) {
+						const id = pregnancyIdToDelete;
+						setPregnancyIdToDelete(null);
+						dispatch(deletePregnancy(id));
+					}
+				}}
+				handleSecondaryButtonClick={() => setPregnancyIdToDelete(null)}
+			/>
+
 			<Footer />
 		</div>
 	);
