@@ -21,7 +21,7 @@ Cypress.Commands.add('authenticate', (url: string) => {
 			w.localStorage.setItem('i18nextLng', 'en');
 			w.sessionStorage.setItem(
 				'auth',
-				`{"username":"John Doe","token":"eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiJhZG1pbiIsImF1dGgiOiJhZG1pbiIsImV4cCI6MTczOTE5MzU1MTAwMH0.D50o5x2gcVcASSwl7EOqmRUDGqIGfhisbXlkujQolrY"}`,
+				`{"username":"John Doe","token":"eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiJhZG1pbiIsImF1dGgiOiJhZG1pbiIsImV4cCI6NDEwMjQ0NDgwMH0.test-e2e-token"}`,
 			);
 			w.sessionStorage.setItem(
 				'permission',

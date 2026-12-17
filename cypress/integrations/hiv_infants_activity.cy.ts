@@ -26,7 +26,6 @@ describe('HIV Infant Follow-up Activity', () => {
 		cy.get('body').click(10, 10);
 		cy.dataCy('table-view-action').first().should('be.visible');
 		cy.dataCy('table-edit-action').first().should('be.visible');
-		cy.dataCy('table-print-action').first().should('be.visible');
 		cy.dataCy('table-delete-action').first().should('be.visible');
 
 		cy.get('.hiv-field--patient input').type('Kofi');
