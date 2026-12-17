@@ -34,12 +34,12 @@ import {
 import { customConfiguration } from '~/libraries/apiUtils/configuration';
 import { wrapper } from '~/libraries/apiUtils/wrapper';
 import { useAppSelector } from '~/libraries/hooks/redux';
+import warningIcon from '../../../../assets/warning-icon.png';
 import AppHeader from '../../../accessories/appHeader/AppHeader';
 import ConfirmationDialog from '../../../accessories/confirmationDialog/ConfirmationDialog';
 import Footer from '../../../accessories/footer/Footer';
 import PatientPicker from '../../../accessories/patientPicker/PatientPicker';
 import Table from '../../../accessories/table/Table';
-import warningIcon from '../../../../assets/warning-icon.png';
 import { MaternityRegisterHeader } from '../registerActivity/MaternityRegisterActivity';
 import './styles.scss';
 
@@ -154,7 +154,10 @@ const errorText = (error: unknown, translate?: (key: string) => string) => {
 			return translate?.(message) ?? message;
 		}
 	}
-	return translate?.('maternity.hiv.request_error') ?? 'The request could not be completed. Please try again.';
+	return (
+		translate?.('maternity.hiv.request_error') ??
+		'The request could not be completed. Please try again.'
+	);
 };
 
 const csvCell = (value: string | number | undefined) => {
@@ -270,7 +273,7 @@ export const HivInfantsActivity = () => {
 				setLoading(false);
 			}
 		},
-		[api],
+		[api, t],
 	);
 
 	useEffect(() => {
@@ -437,13 +440,20 @@ export const HivInfantsActivity = () => {
 		}
 		if (form.gestationalAge.trim() !== '') {
 			const gestationalAge = Number(form.gestationalAge);
-			if (!Number.isInteger(gestationalAge) || gestationalAge < 0 || gestationalAge > 42) {
+			if (
+				!Number.isInteger(gestationalAge) ||
+				gestationalAge < 0 ||
+				gestationalAge > 42
+			) {
 				setError(t('maternity.hiv.gestational_age_error'));
 				return;
 			}
 		}
 		if (form.includeFirstVisit || modal.kind === 'new-visit') {
-			if (form.nextAppointmentDate && form.nextAppointmentDate <= form.visitDate) {
+			if (
+				form.nextAppointmentDate &&
+				form.nextAppointmentDate <= form.visitDate
+			) {
 				setError(t('maternity.hiv.next_visit_after_visit_error'));
 				return;
 			}
@@ -610,7 +620,8 @@ export const HivInfantsActivity = () => {
 							</label>
 							<label className="hiv-field">
 								<span>{t('maternity.hiv.age_from_months')}</span>
-								<input placeholder=" "
+								<input
+									placeholder=" "
 									type="number"
 									min="0"
 									value={filters.ageFromMonths}
@@ -621,7 +632,8 @@ export const HivInfantsActivity = () => {
 							</label>
 							<label className="hiv-field">
 								<span>{t('maternity.hiv.age_to_months')}</span>
-								<input placeholder=" "
+								<input
+									placeholder=" "
 									type="number"
 									min="0"
 									value={filters.ageToMonths}
@@ -632,7 +644,8 @@ export const HivInfantsActivity = () => {
 							</label>
 							<label className="hiv-field">
 								<span>{t('maternity.hiv.registration_from')}</span>
-								<input placeholder=" "
+								<input
+									placeholder=" "
 									type="date"
 									value={filters.registrationFrom}
 									onChange={(event) =>
@@ -642,7 +655,8 @@ export const HivInfantsActivity = () => {
 							</label>
 							<label className="hiv-field">
 								<span>{t('maternity.hiv.registration_to')}</span>
-								<input placeholder=" "
+								<input
+									placeholder=" "
 									type="date"
 									value={filters.registrationTo}
 									onChange={(event) =>
@@ -652,7 +666,8 @@ export const HivInfantsActivity = () => {
 							</label>
 							<label className="hiv-field">
 								<span>{t('maternity.hiv.follow_up_from')}</span>
-								<input placeholder=" "
+								<input
+									placeholder=" "
 									type="date"
 									value={filters.followUpFrom}
 									onChange={(event) =>
@@ -662,7 +677,8 @@ export const HivInfantsActivity = () => {
 							</label>
 							<label className="hiv-field">
 								<span>{t('maternity.hiv.follow_up_to')}</span>
-								<input placeholder=" "
+								<input
+									placeholder=" "
 									type="date"
 									value={filters.followUpTo}
 									onChange={(event) =>
@@ -744,38 +760,64 @@ export const HivInfantsActivity = () => {
 								renderCustomActions={(row) => (
 									<>
 										<IconButton
-							data-cy="hiv-actions-menu"
+											data-cy="hiv-actions-menu"
 											size="small"
-							title={t('maternity.actions.more')}
-							aria-label={t('maternity.actions.more')}
-							onClick={(event) =>
-								setActionMenu({ anchor: event.currentTarget, row })
-							}
+											title={t('maternity.actions.more')}
+											aria-label={t('maternity.actions.more')}
+											onClick={(event) =>
+												setActionMenu({ anchor: event.currentTarget, row })
+											}
 										>
-							<MoreVertIcon color="primary" />
+											<MoreVertIcon color="primary" />
 										</IconButton>
-						<Menu
-							anchorEl={actionMenu?.anchor}
-							open={actionMenu?.row === row}
-							onClose={() => setActionMenu(null)}
-						>
-							<MenuItem onClick={() => { openModal({ kind: 'new-visit', infant: row.infant }); setActionMenu(null); }}>
-								<EventNoteOutlinedIcon fontSize="small" /> {t('maternity.hiv.schedule_visit')}
-							</MenuItem>
-							<MenuItem disabled={!row.patientCode} onClick={() => { if (row.patientCode) navigate(`/patients/details/${row.patientCode}`); setActionMenu(null); }}>
-								<MedicalServicesOutlinedIcon fontSize="small" /> {t('maternity.hiv.therapy')}
-							</MenuItem>
-							<MenuItem onClick={() => { navigate(PATHS.laboratory); setActionMenu(null); }}>
-								<ScienceOutlinedIcon fontSize="small" /> {t('maternity.hiv.laboratory')}
-							</MenuItem>
-							<MenuItem onClick={() => { window.print(); setActionMenu(null); }}>
-								<PrintOutlinedIcon fontSize="small" /> {t('maternity.hiv.report')}
-							</MenuItem>
-						</Menu>
+										<Menu
+											anchorEl={actionMenu?.anchor}
+											open={actionMenu?.row === row}
+											onClose={() => setActionMenu(null)}
+										>
+											<MenuItem
+												onClick={() => {
+													openModal({ kind: 'new-visit', infant: row.infant });
+													setActionMenu(null);
+												}}
+											>
+												<EventNoteOutlinedIcon fontSize="small" />{' '}
+												{t('maternity.hiv.schedule_visit')}
+											</MenuItem>
+											<MenuItem
+												disabled={!row.patientCode}
+												onClick={() => {
+													if (row.patientCode)
+														navigate(`/patients/details/${row.patientCode}`);
+													setActionMenu(null);
+												}}
+											>
+												<MedicalServicesOutlinedIcon fontSize="small" />{' '}
+												{t('maternity.hiv.therapy')}
+											</MenuItem>
+											<MenuItem
+												onClick={() => {
+													navigate(PATHS.laboratory);
+													setActionMenu(null);
+												}}
+											>
+												<ScienceOutlinedIcon fontSize="small" />{' '}
+												{t('maternity.hiv.laboratory')}
+											</MenuItem>
+											<MenuItem
+												onClick={() => {
+													window.print();
+													setActionMenu(null);
+												}}
+											>
+												<PrintOutlinedIcon fontSize="small" />{' '}
+												{t('maternity.hiv.report')}
+											</MenuItem>
+										</Menu>
 									</>
 								)}
-				actionLabel={t('maternity.hiv.action')}
-				displayRowAction={(_row, action) => action !== 'print'}
+								actionLabel={t('maternity.hiv.action')}
+								displayRowAction={(_row, action) => action !== 'print'}
 								labels={{
 									view: { tooltip: t('maternity.hiv.open_visits') },
 									edit: { tooltip: t('maternity.hiv.edit_infant') },
@@ -842,7 +884,7 @@ export const HivInfantsActivity = () => {
 											fieldName="patient"
 											fieldValue={Number(form.patientCode) || 0}
 											initialValue={selectedInfant}
-							label={`${t('maternity.hiv.patient')} *`}
+											label={`${t('maternity.hiv.patient')} *`}
 											isValid={Boolean(error && !form.patientCode)}
 											errorText={!form.patientCode ? error : ''}
 											onBlur={(_event, patient: PatientDTO) => {
@@ -870,7 +912,11 @@ export const HivInfantsActivity = () => {
 										{modal.kind === 'edit-infant' && (
 											<label className="hiv-field hiv-field--full">
 												<span>{t('maternity.hiv.patient_code')}</span>
-												<input placeholder=" " value={form.patientCode} readOnly />
+												<input
+													placeholder=" "
+													value={form.patientCode}
+													readOnly
+												/>
 											</label>
 										)}
 										<div
@@ -882,7 +928,7 @@ export const HivInfantsActivity = () => {
 												fieldValue={Number(form.motherCode) || 0}
 												initialValue={selectedParent}
 												enableFocus={false}
-														label={`${t('maternity.hiv.parent')} *`}
+												label={`${t('maternity.hiv.parent')} *`}
 												isValid={false}
 												errorText=""
 												onBlur={(_event, patient: PatientDTO) => {
@@ -905,10 +951,11 @@ export const HivInfantsActivity = () => {
 										</div>
 										<label className="hiv-field">
 											<span>{t('maternity.hiv.registration_date')}</span>
-											<input placeholder=" "
+											<input
+												placeholder=" "
 												type="date"
 												value={form.registrationDate}
-								max={today()}
+												max={today()}
 												onChange={(event) =>
 													setForm((current) => ({
 														...current,
@@ -920,7 +967,8 @@ export const HivInfantsActivity = () => {
 										</label>
 										<label className="hiv-field">
 											<span>{t('maternity.hiv.birth_weight')}</span>
-											<input placeholder=" "
+											<input
+												placeholder=" "
 												type="number"
 												min="0"
 												step="0.01"
@@ -935,7 +983,8 @@ export const HivInfantsActivity = () => {
 										</label>
 										<label className="hiv-field">
 											<span>{t('maternity.hiv.gestational_age')}</span>
-											<input placeholder=" "
+											<input
+												placeholder=" "
 												type="number"
 												min="0"
 												value={form.gestationalAge}
@@ -968,9 +1017,12 @@ export const HivInfantsActivity = () => {
 												))}
 											</select>
 										</label>
-						<label className="hiv-field hiv-follow-up-start">
-							<span>{t('maternity.hiv.follow_up_from')} <b>*</b></span>
-											<input placeholder=" "
+										<label className="hiv-field hiv-follow-up-start">
+											<span>
+												{t('maternity.hiv.follow_up_from')} <b>*</b>
+											</span>
+											<input
+												placeholder=" "
 												type="date"
 												value={form.followUpStartDate}
 												onChange={(event) =>
@@ -982,28 +1034,31 @@ export const HivInfantsActivity = () => {
 												required
 											/>
 										</label>
-						<label className="hiv-field hiv-field--status">
-							<span>{t('maternity.hiv.status')} <b>*</b></span>
-							<select
-								value={form.status}
-								required
-								onChange={(event) =>
-									setForm((current) => ({
-										...current,
-										status: event.target.value as HIVInfantStatus,
-									}))
-								}
-							>
-								{Object.values(HIVInfantStatus).map((status) => (
-									<option key={status} value={status}>
-										{t(`maternity.hiv.status_${status.toLowerCase()}`)}
-									</option>
-								))}
-							</select>
-						</label>
+										<label className="hiv-field hiv-field--status">
+											<span>
+												{t('maternity.hiv.status')} <b>*</b>
+											</span>
+											<select
+												value={form.status}
+												required
+												onChange={(event) =>
+													setForm((current) => ({
+														...current,
+														status: event.target.value as HIVInfantStatus,
+													}))
+												}
+											>
+												{Object.values(HIVInfantStatus).map((status) => (
+													<option key={status} value={status}>
+														{t(`maternity.hiv.status_${status.toLowerCase()}`)}
+													</option>
+												))}
+											</select>
+										</label>
 										<label className="hiv-field hiv-follow-up-end">
 											<span>{t('maternity.hiv.follow_up_to')}</span>
-											<input placeholder=" "
+											<input
+												placeholder=" "
 												type="date"
 												value={form.followUpEndDate}
 												onChange={(event) =>
@@ -1016,7 +1071,8 @@ export const HivInfantsActivity = () => {
 										</label>
 										<label className="hiv-field hiv-field--full">
 											<span>{t('maternity.hiv.notes')}</span>
-											<textarea placeholder=" "
+											<textarea
+												placeholder=" "
 												value={form.notes}
 												onChange={(event) =>
 													setForm((current) => ({
@@ -1031,9 +1087,10 @@ export const HivInfantsActivity = () => {
 								)}
 								{modal.kind === 'new-visit' && (
 									<>
-						<label className="hiv-field">
+										<label className="hiv-field">
 											<span>{t('maternity.hiv.visit_date')}</span>
-											<input placeholder=" "
+											<input
+												placeholder=" "
 												type="date"
 												value={form.visitDate}
 												onChange={(event) =>
@@ -1066,7 +1123,8 @@ export const HivInfantsActivity = () => {
 										</label>
 										<label className="hiv-field hiv-field--full">
 											<span>{t('maternity.hiv.next_visit_date')}</span>
-											<input placeholder=" "
+											<input
+												placeholder=" "
 												type="date"
 												value={form.nextAppointmentDate}
 												onChange={(event) =>
@@ -1079,7 +1137,8 @@ export const HivInfantsActivity = () => {
 										</label>
 										<label className="hiv-field hiv-field--full">
 											<span>{t('maternity.hiv.notes')}</span>
-											<textarea placeholder=" "
+											<textarea
+												placeholder=" "
 												value={form.visitNotes}
 												onChange={(event) =>
 													setForm((current) => ({
@@ -1095,7 +1154,8 @@ export const HivInfantsActivity = () => {
 								{modal.kind === 'enrol' && (
 									<div className="hiv-first-visit hiv-field--full">
 										<label>
-											<input placeholder=" "
+											<input
+												placeholder=" "
 												type="checkbox"
 												checked={form.includeFirstVisit}
 												onChange={(event) =>
@@ -1111,7 +1171,8 @@ export const HivInfantsActivity = () => {
 											<div className="hiv-modal__fields">
 												<label className="hiv-field">
 													<span>{t('maternity.hiv.visit_date')}</span>
-													<input placeholder=" "
+													<input
+														placeholder=" "
 														type="date"
 														value={form.visitDate}
 														onChange={(event) =>
@@ -1145,7 +1206,8 @@ export const HivInfantsActivity = () => {
 												</label>
 												<label className="hiv-field hiv-field--full">
 													<span>{t('maternity.hiv.next_visit_date')}</span>
-													<input placeholder=" "
+													<input
+														placeholder=" "
 														type="date"
 														value={form.nextAppointmentDate}
 														onChange={(event) =>
@@ -1158,7 +1220,8 @@ export const HivInfantsActivity = () => {
 												</label>
 												<label className="hiv-field hiv-field--full">
 													<span>{t('maternity.hiv.notes')}</span>
-													<textarea placeholder=" "
+													<textarea
+														placeholder=" "
 														value={form.visitNotes}
 														onChange={(event) =>
 															setForm((current) => ({
