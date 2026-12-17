@@ -621,7 +621,8 @@
 			"actions": "الإجراءات",
 			"weeks_short": "أ",
 			"days_short": "ي",
-			"total_pregnancies": "إجمالي حالات الحمل"
+			"total_pregnancies": "إجمالي حالات الحمل",
+			"more_actions": "More actions"
 		},
 		"actions": {
 			"view": "عرض الحمل",
@@ -686,7 +687,7 @@
 			"select_or_create": "اختر سجلاً أو أنشئ سجلًا جديدًا لتنظيم الأسرة.",
 			"loading": "جارٍ تحميل سجلات تنظيم الأسرة…",
 			"new_record": "سجل جديد لتنظيم الأسرة",
-			"edit_record": "تعديل السجل",
+			"edit_record": "Edit family planning",
 			"new_visit": "زيارة جديدة",
 			"edit_visit": "تعديل الزيارة",
 			"change_method": "تغيير الوسيلة",
@@ -705,7 +706,12 @@
 			"cancel": "إلغاء",
 			"save": "حفظ",
 			"saving": "جارٍ الحفظ…",
-			"delete": "حذف"
+			"delete": "حذف",
+			"next_appointment_before_visit": "Next appointment date cannot be before the visit date.",
+			"confirm_save": "Are you sure you want to save these changes?",
+			"confirm_cancel": "Are you sure you want to cancel? Unsaved changes will be lost.",
+			"saved_title": "Saved",
+			"saved_success": "Changes have been saved successfully!"
 		},
 		"new_fp_record": "سجل جديد لتنظيم الأسرة",
 		"form": {
@@ -754,7 +760,10 @@
 			"save_and_add_first_visit": "حفظ وإضافة الزيارة الأولى",
 			"lmp_future_error": "لا يمكن أن يكون تاريخ آخر دورة شهرية في المستقبل.",
 			"cancel_title": "إلغاء",
-			"cancel_confirm": "هل أنت متأكد أنك تريد الإلغاء؟ ستفقد التغييرات غير المحفوظة."
+			"cancel_confirm": "هل أنت متأكد أنك تريد الإلغاء؟ ستفقد التغييرات غير المحفوظة.",
+			"save_confirm": "Are you sure you want to save this pregnancy?",
+			"saved_title": "Pregnancy saved",
+			"saved_success": "The pregnancy has been saved successfully!"
 		},
 		"details": {
 			"subtitle": "الحمل #{{id}} · الرمز {{code}} · {{age}} سنة · مسجل في {{date}}",

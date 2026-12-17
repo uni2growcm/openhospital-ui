@@ -1,7 +1,6 @@
 import { TextField } from '@mui/material';
 import type { FC } from 'react';
 import { useTranslation } from 'react-i18next';
-import { checkObstetricHistoryConsistency } from '../pregnancyFormUtils';
 import type { PregnancyFormValues } from '../types';
 
 interface IObstetricHistorySectionProps {
@@ -40,8 +39,6 @@ export const ObstetricHistorySection: FC<IObstetricHistorySectionProps> = ({
 	onChange,
 }) => {
 	const { t } = useTranslation();
-
-	const consistency = checkObstetricHistoryConsistency(values);
 
 	const handleStep = (key: CounterFieldKey, delta: number) => {
 		const next = Math.max(0, (values[key] ?? 0) + delta);
@@ -117,19 +114,6 @@ export const ObstetricHistorySection: FC<IObstetricHistorySectionProps> = ({
 					</div>
 				))}
 			</div>
-
-			<p
-				className={`pregnancy-form__consistency ${
-					consistency.isConsistent
-						? 'pregnancy-form__consistency--ok'
-						: 'pregnancy-form__consistency--warn'
-				}`}
-				data-cy="obstetric-consistency-message"
-			>
-				{consistency.isConsistent
-					? t('maternity.form.history_consistent')
-					: t('maternity.form.history_inconsistent')}
-			</p>
 
 			<div className="pregnancy-form__bottom-row">
 				<TextField

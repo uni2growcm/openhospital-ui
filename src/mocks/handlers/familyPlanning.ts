@@ -345,6 +345,10 @@ export const familyPlanning = [
 				{ status: 404 },
 			);
 		}
+		const method = methods.find((item) => item.code === body.methodCode);
+		if (method) {
+			record.currentMethod = method;
+		}
 		record.registrationDate = body.registrationDate;
 		record.status = body.status ?? record.status;
 		record.notes = body.notes;

@@ -65,6 +65,8 @@ export interface IProps {
 		Record<TActions, { title?: string; message?: string; tooltip?: string }>
 	>;
 	renderCustomActions?: (row: any) => ReactNode;
+	renderTrailingActions?: (row: any) => ReactNode;
+	actionsLabel?: string;
 	hideHeader?: boolean;
 	hidePaginator?: boolean;
 	/**

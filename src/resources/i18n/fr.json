@@ -1478,7 +1478,8 @@
 			"actions": "Actions",
 			"weeks_short": "s",
 			"days_short": "j",
-			"total_pregnancies": "Total des grossesses"
+			"total_pregnancies": "Total des grossesses",
+			"more_actions": "Plus d’actions"
 		},
 		"actions": {
 			"view": "Voir la grossesse",
@@ -1514,7 +1515,7 @@
 			"status": "Statut",
 			"status_all": "Tous",
 			"status_active": "Actif",
-			"status_changed": "Modifié",
+			"status_changed": "Changé",
 			"status_stopped": "Arrêté",
 			"status_lost": "Perdu de vue",
 			"code": "Code",
@@ -1543,7 +1544,7 @@
 			"select_or_create": "Sélectionnez un dossier ou créez-en un nouveau.",
 			"loading": "Chargement des dossiers…",
 			"new_record": "Nouveau dossier PF",
-			"edit_record": "Modifier le dossier",
+			"edit_record": "Modifier le planning familial",
 			"new_visit": "Nouvelle visite",
 			"edit_visit": "Modifier la visite",
 			"change_method": "Changer de méthode",
@@ -1562,7 +1563,12 @@
 			"cancel": "Annuler",
 			"save": "Enregistrer",
 			"saving": "Enregistrement…",
-			"delete": "Supprimer"
+			"delete": "Supprimer",
+			"next_appointment_before_visit": "La date du prochain rendez-vous ne peut pas être antérieure à la date de la visite.",
+			"confirm_save": "Voulez-vous vraiment enregistrer ces modifications ?",
+			"confirm_cancel": "Voulez-vous vraiment annuler ? Les modifications non enregistrées seront perdues.",
+			"saved_title": "Enregistré",
+			"saved_success": "Les modifications ont été enregistrées avec succès !"
 		},
 		"new_fp_record": "Nouveau planning familiale",
 		"form": {
@@ -1611,7 +1617,10 @@
 			"save_and_add_first_visit": "Enregistrer et ajouter la première visite",
 			"lmp_future_error": "La date des dernières règles (DDR) ne peut pas être dans le futur.",
 			"cancel_title": "Annuler",
-			"cancel_confirm": "Êtes-vous sûr de vouloir annuler ? Les modifications non enregistrées seront perdues."
+			"cancel_confirm": "Êtes-vous sûr de vouloir annuler ? Les modifications non enregistrées seront perdues.",
+			"save_confirm": "Voulez-vous vraiment enregistrer cette grossesse ?",
+			"saved_title": "Grossesse enregistrée",
+			"saved_success": "La grossesse a été enregistrée avec succès !"
 		},
 		"details": {
 			"subtitle": "Grossesse #{{id}} · Code {{code}} · {{age}} ans · enregistrée le {{date}}",

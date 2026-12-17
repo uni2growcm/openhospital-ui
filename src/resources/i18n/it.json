@@ -1402,7 +1402,8 @@
 			"actions": "Azioni",
 			"weeks_short": "s",
 			"days_short": "g",
-			"total_pregnancies": "Totale gravidanze"
+			"total_pregnancies": "Totale gravidanze",
+			"more_actions": "More actions"
 		},
 		"actions": {
 			"view": "Visualizza gravidanza",
@@ -1467,7 +1468,7 @@
 			"select_or_create": "Selezionare un record o crearne uno nuovo di pianificazione familiare.",
 			"loading": "Caricamento dei record di pianificazione familiare…",
 			"new_record": "Nuovo record",
-			"edit_record": "Modifica record",
+			"edit_record": "Edit family planning",
 			"new_visit": "Nuova visita",
 			"edit_visit": "Modifica visita",
 			"change_method": "Cambia metodo",
@@ -1486,7 +1487,12 @@
 			"cancel": "Annulla",
 			"save": "Salva",
 			"saving": "Salvataggio…",
-			"delete": "Elimina"
+			"delete": "Elimina",
+			"next_appointment_before_visit": "Next appointment date cannot be before the visit date.",
+			"confirm_save": "Are you sure you want to save these changes?",
+			"confirm_cancel": "Are you sure you want to cancel? Unsaved changes will be lost.",
+			"saved_title": "Saved",
+			"saved_success": "Changes have been saved successfully!"
 		},
 		"new_fp_record": "Nuovo record di pianificazione familiare",
 		"form": {
@@ -1535,7 +1541,10 @@
 			"save_and_add_first_visit": "Salva e aggiungi prima visita",
 			"lmp_future_error": "La data dell'ultima mestruazione non può essere nel futuro.",
 			"cancel_title": "Annulla",
-			"cancel_confirm": "Sei sicuro di voler annullare? Le modifiche non salvate andranno perse."
+			"cancel_confirm": "Sei sicuro di voler annullare? Le modifiche non salvate andranno perse.",
+			"save_confirm": "Are you sure you want to save this pregnancy?",
+			"saved_title": "Pregnancy saved",
+			"saved_success": "The pregnancy has been saved successfully!"
 		},
 		"details": {
 			"subtitle": "Gravidanza #{{id}} · Codice {{code}} · {{age}} anni · registrata il {{date}}",

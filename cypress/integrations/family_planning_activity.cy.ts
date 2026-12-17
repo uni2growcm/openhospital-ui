@@ -47,6 +47,7 @@ describe('Family Planning Activity specs', () => {
 		cy.dataCy('fp-new-visit').click();
 		cy.dataCy('fp-form-next-appointment').clear().type('2027-03-01');
 		cy.dataCy('fp-modal-save').click();
+		cy.dataCy('approve-dialog').click();
 		cy.dataCy('fp-modal').should('not.exist');
 		cy.dataCy('fp-back-to-records').click();
 		cy.get('.fp-record-table tbody tr')
@@ -83,7 +84,8 @@ describe('Family Planning Activity specs', () => {
 
 	it('requires a reason before stopping a family planning record', () => {
 		cy.authenticate('/maternity/family-planning');
-		cy.dataCy('fp-stop-record').first().click();
+		cy.dataCy('fp-more-actions').first().click();
+		cy.dataCy('fp-stop-record').click();
 		cy.dataCy('fp-form-notes').find('textarea:visible').type('   ');
 		cy.dataCy('fp-modal-save').click();
 
@@ -98,15 +100,16 @@ describe('Family Planning Activity specs', () => {
 			.filter(':contains("FP-110")')
 			.within(() => {
 				cy.dataCy('table-edit-action').should('be.visible');
-				cy.dataCy('fp-stop-record').should('not.exist');
+				cy.dataCy('fp-more-actions').click();
 			});
+		cy.dataCy('fp-stop-record').should('not.exist');
 	});
 
 	it('uses the primary red for the stop action', () => {
 		cy.authenticate('/maternity/family-planning');
 
+		cy.dataCy('fp-more-actions').first().click();
 		cy.dataCy('fp-stop-record')
-			.first()
 			.find('svg')
 			.should('have.css', 'color', 'rgb(252, 24, 18)');
 	});
