@@ -20,6 +20,7 @@ interface IPregnancyVisitsTableProps {
 	visits: PregnancyVisitDTO[];
 	lmpIso?: string;
 	onEditVisit: (visit: PregnancyVisitDTO) => void;
+	onDeleteVisit: (visit: PregnancyVisitDTO) => void;
 }
 
 const PHASE_FILTERS: { key: VisitPhaseFilter; labelKey: string }[] = [
@@ -32,6 +33,7 @@ export const PregnancyVisitsTable: FC<IPregnancyVisitsTableProps> = ({
 	visits,
 	lmpIso,
 	onEditVisit,
+	onDeleteVisit,
 }) => {
 	const { t } = useTranslation();
 	const [phaseFilter, setPhaseFilter] = useState<VisitPhaseFilter>('ALL');
@@ -274,6 +276,14 @@ export const PregnancyVisitsTable: FC<IPregnancyVisitsTableProps> = ({
 							data-cy="pregnancy-details-edit-visit"
 						>
 							{t('maternity.details.visits.edit_visit')}
+						</button>
+						<button
+							type="button"
+							className="pregnancy-details__delete-visit-btn"
+							onClick={() => onDeleteVisit(selectedVisit)}
+							data-cy="pregnancy-details-delete-visit"
+						>
+							{t('maternity.details.visits.delete_visit')}
 						</button>
 					</div>
 				</div>

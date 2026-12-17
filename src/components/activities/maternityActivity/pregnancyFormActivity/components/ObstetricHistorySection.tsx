@@ -1,3 +1,4 @@
+import { TextField } from '@mui/material';
 import type { FC } from 'react';
 import { useTranslation } from 'react-i18next';
 import { checkObstetricHistoryConsistency } from '../pregnancyFormUtils';
@@ -131,79 +132,103 @@ export const ObstetricHistorySection: FC<IObstetricHistorySectionProps> = ({
 			</p>
 
 			<div className="pregnancy-form__bottom-row">
-				<div className="pregnancy-form__field">
-					<label htmlFor="pregnancy-breastfeeding">
-						{t('maternity.form.currently_breastfeeding')}
-					</label>
-					<select
-						id="pregnancy-breastfeeding"
-						data-cy="select-breastfeeding"
-						value={values.breastfeeding}
-						onChange={(e) =>
-							onChange('breastfeeding', e.target.value as 'Y' | 'N')
-						}
-					>
-						<option value="Y">{t('common.yes')}</option>
-						<option value="N">{t('common.no')}</option>
-					</select>
-				</div>
+				<TextField
+					id="pregnancy-breastfeeding"
+					select
+					fullWidth
+					size="small"
+					variant="outlined"
+					label={t('maternity.form.currently_breastfeeding')}
+					value={values.breastfeeding}
+					onChange={(e) =>
+						onChange('breastfeeding', e.target.value as 'Y' | 'N')
+					}
+					slotProps={{
+						select: { native: true },
+						htmlInput: { 'data-cy': 'select-breastfeeding' },
+						inputLabel: { shrink: true },
+					}}
+				>
+					<option value="Y">{t('common.yes')}</option>
+					<option value="N">{t('common.no')}</option>
+				</TextField>
 
 				<div className="pregnancy-form__last-child">
 					<span className="pregnancy-form__label">
 						{t('maternity.form.age_of_last_child')}
 					</span>
 					<div className="pregnancy-form__last-child-grid">
-						<div className="pregnancy-form__last-child-field">
-							<input
-								type="number"
-								min={0}
-								data-cy="input-last-child-years"
-								value={values.lastChildYears}
-								onChange={(e) =>
-									handleNumberInput('lastChildYears', e.target.value)
-								}
-							/>
-							<span>{t('maternity.form.years')}</span>
-						</div>
-						<div className="pregnancy-form__last-child-field">
-							<input
-								type="number"
-								min={0}
-								max={11}
-								data-cy="input-last-child-months"
-								value={values.lastChildMonths}
-								onChange={(e) =>
-									handleNumberInput('lastChildMonths', e.target.value)
-								}
-							/>
-							<span>{t('maternity.form.months')}</span>
-						</div>
-						<div className="pregnancy-form__last-child-field">
-							<input
-								type="number"
-								min={0}
-								max={4}
-								data-cy="input-last-child-weeks"
-								value={values.lastChildWeeks}
-								onChange={(e) =>
-									handleNumberInput('lastChildWeeks', e.target.value)
-								}
-							/>
-							<span>{t('maternity.form.weeks')}</span>
-						</div>
-						<div className="pregnancy-form__last-child-field">
-							<input
-								type="number"
-								min={0}
-								max={6}
-								data-cy="input-last-child-days"
-								value={values.lastChildDays}
-								onChange={(e) =>
-									handleNumberInput('lastChildDays', e.target.value)
-								}
-							/>
-							<span>{t('maternity.form.days')}</span>
-						</div>
+						<TextField
+							type="number"
+							fullWidth
+							size="small"
+							variant="outlined"
+							label={t('maternity.form.years')}
+							value={values.lastChildYears}
+							onChange={(e) =>
+								handleNumberInput('lastChildYears', e.target.value)
+							}
+							slotProps={{
+								htmlInput: {
+									min: 0,
+									'data-cy': 'input-last-child-years',
+								},
+							}}
+						/>
+						<TextField
+							type="number"
+							fullWidth
+							size="small"
+							variant="outlined"
+							label={t('maternity.form.months')}
+							value={values.lastChildMonths}
+							onChange={(e) =>
+								handleNumberInput('lastChildMonths', e.target.value)
+							}
+							slotProps={{
+								htmlInput: {
+									min: 0,
+									max: 11,
+									'data-cy': 'input-last-child-months',
+								},
+							}}
+						/>
+						<TextField
+							type="number"
+							fullWidth
+							size="small"
+							variant="outlined"
+							label={t('maternity.form.weeks')}
+							value={values.lastChildWeeks}
+							onChange={(e) =>
+								handleNumberInput('lastChildWeeks', e.target.value)
+							}
+							slotProps={{
+								htmlInput: {
+									min: 0,
+									max: 4,
+									'data-cy': 'input-last-child-weeks',
+								},
+							}}
+						/>
+						<TextField
+							type="number"
+							fullWidth
+							size="small"
+							variant="outlined"
+							label={t('maternity.form.days')}
+							value={values.lastChildDays}
+							onChange={(e) =>
+								handleNumberInput('lastChildDays', e.target.value)
+							}
+							slotProps={{
+								htmlInput: {
+									min: 0,
+									max: 6,
+									'data-cy': 'input-last-child-days',
+								},
+							}}
+						/>
 					</div>
 				</div>
 			</div>

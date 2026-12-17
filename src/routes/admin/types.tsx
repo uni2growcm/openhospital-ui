@@ -234,6 +234,7 @@ export const TYPES_ROUTES: RouteObject[] = [
 			).then((module) => ({ Component: module.EditAgeTypes })),
 	},
 	...[
+		'deliverytypes',
 		'visittypes',
 		'partnertypes',
 		'familyplanningmethods',

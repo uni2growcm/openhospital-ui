@@ -935,6 +935,26 @@ paths:
                 $ref: "#/components/schemas/PregnancyDTO"
       security:
       - bearerAuth: []
+    delete:
+      tags:
+      - Pregnancies
+      operationId: deletePregnancy
+      parameters:
+      - name: id
+        in: path
+        required: true
+        schema:
+          type: integer
+          format: int32
+      responses:
+        "200":
+          description: OK
+          content:
+            application/json:
+              schema:
+                type: boolean
+      security:
+      - bearerAuth: []
   /patientvaccines/{code}:
     put:
       tags:
@@ -5242,6 +5262,32 @@ paths:
                 $ref: "#/components/schemas/PregnancyVisitDTO"
       security:
       - bearerAuth: []
+    delete:
+      tags:
+      - Pregnancies
+      operationId: deletePregnancyVisit
+      parameters:
+      - name: id
+        in: path
+        required: true
+        schema:
+          type: integer
+          format: int32
+      - name: visitId
+        in: path
+        required: true
+        schema:
+          type: integer
+          format: int32
+      responses:
+        "200":
+          description: OK
+          content:
+            application/json:
+              schema:
+                type: boolean
+      security:
+      - bearerAuth: []
   /pregnancies/{id}/delivery:
     get:
       tags:
@@ -5257,6 +5303,58 @@ paths:
       responses:
         "200":
           description: OK
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/PregnancyDeliveryDTO"
+      security:
+      - bearerAuth: []
+    put:
+      tags:
+      - Pregnancies
+      operationId: updatePregnancyDelivery
+      parameters:
+      - name: id
+        in: path
+        required: true
+        schema:
+          type: integer
+          format: int32
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/PregnancyDeliveryDTO"
+        required: true
+      responses:
+        "200":
+          description: OK
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/PregnancyDeliveryDTO"
+      security:
+      - bearerAuth: []
+    post:
+      tags:
+      - Pregnancies
+      operationId: createPregnancyDelivery
+      parameters:
+      - name: id
+        in: path
+        required: true
+        schema:
+          type: integer
+          format: int32
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/PregnancyDeliveryDTO"
+        required: true
+      responses:
+        "201":
+          description: Created
           content:
             application/json:
               schema:
@@ -11349,6 +11447,12 @@ components:
         babyName:
           type: string
           description: Baby full name
+        firstName:
+          type: string
+          description: Baby first name
+        secondName:
+          type: string
+          description: Baby last name
         babySex:
           type: string
           description: Baby sex
@@ -11401,6 +11505,24 @@ components:
         complication:
           type: string
           description: Complication notes
+        cryTime:
+          type: string
+          description: Cry time
+          enum:
+          - IMMEDIATE
+          - DELAYED
+          - NO_CRY
+          - UNKNOWN
+        congenitalAnomalies:
+          type: string
+          description: Congenital anomalies
+        hivStatus:
+          type: string
+          description: HIV status
+          enum:
+          - POSITIVE
+          - NEGATIVE
+          - UNKNOWN
     PregnancyDeliveryDTO:
       type: object
       description: Class representing a pregnancy delivery record
@@ -11419,6 +11541,14 @@ components:
           type: string
           format: date-time
           description: Delivery date and time
+        laborOnsetDateTime:
+          type: string
+          format: date-time
+          description: Labor onset date and time
+        ruptureMembranesDateTime:
+          type: string
+          format: date-time
+          description: Rupture of membranes date and time
         deliveryTypeCode:
           type: string
           description: Delivery typology code
@@ -11467,6 +11597,28 @@ components:
         fatherName:
           type: string
           description: Father name
+        fatherAge:
+          type: integer
+          format: int32
+          description: Father age in years
+        fatherBirthplace:
+          type: string
+          description: Father birthplace
+        fatherProfession:
+          type: string
+          description: Father profession
+        fatherPhone:
+          type: string
+          description: Father phone number
+        fatherAddress:
+          type: string
+          description: Father address
+        motherAlive:
+          type: boolean
+          description: Whether the mother is alive
+        fatherAlive:
+          type: boolean
+          description: Whether the father is alive
         feedingMode:
           type: string
           description: Feeding mode

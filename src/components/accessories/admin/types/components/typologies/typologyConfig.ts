@@ -8,6 +8,12 @@ export interface TypologyFamilyConfig {
 }
 
 export const TYPOLOGY_FAMILIES: Record<string, TypologyFamilyConfig> = {
+	deliverytypes: {
+		family: TypologyDTOFamilyEnum.Deliverytype,
+		getFamilyParam: TypologyDTOFamilyEnum.Deliverytype,
+		pathSegment: 'deliverytypes',
+		translationKey: 'types.maternityDeliveryTypes',
+	},
 	visittypes: {
 		family: TypologyDTOFamilyEnum.Visittype,
 		getFamilyParam: TypologyDTOFamilyEnum.Visittype,

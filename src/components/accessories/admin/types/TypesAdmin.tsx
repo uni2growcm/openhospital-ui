@@ -46,6 +46,10 @@ export const TypesAdmin = () => {
 						value: 'pregnanttreatmenttypes',
 					},
 					{
+						label: t('types.maternityDeliveryTypes'),
+						value: 'deliverytypes',
+					},
+					{
 						label: t('types.visitTypes'),
 						value: 'visittypes',
 					},

@@ -289,7 +289,7 @@ export interface paths {
         get: operations["getPregnancy"];
         put: operations["updatePregnancy"];
         post?: never;
-        delete?: never;
+        delete: operations["deletePregnancy"];
         options?: never;
         head?: never;
         patch?: never;
@@ -2206,7 +2206,7 @@ export interface paths {
         get: operations["getPregnancyVisitById"];
         put: operations["updatePregnancyVisit"];
         post?: never;
-        delete?: never;
+        delete: operations["deletePregnancyVisit"];
         options?: never;
         head?: never;
         patch?: never;
@@ -2220,8 +2220,8 @@ export interface paths {
             cookie?: never;
         };
         get: operations["getPregnancyDelivery"];
-        put?: never;
-        post?: never;
+        put: operations["updatePregnancyDelivery"];
+        post: operations["createPregnancyDelivery"];
         delete?: never;
         options?: never;
         head?: never;
@@ -6309,6 +6309,10 @@ export interface components {
             babyPatientCode?: number;
             /** @description Baby full name */
             babyName?: string;
+            /** @description Baby first name */
+            firstName?: string;
+            /** @description Baby last name */
+            secondName?: string;
             /**
              * @description Baby sex
              * @example F
@@ -6363,6 +6367,18 @@ export interface components {
             resuscitationRequired?: boolean;
             /** @description Complication notes */
             complication?: string;
+            /**
+             * @description Cry time
+             * @enum {string}
+             */
+            cryTime?: "IMMEDIATE" | "DELAYED" | "NO_CRY" | "UNKNOWN";
+            /** @description Congenital anomalies */
+            congenitalAnomalies?: string;
+            /**
+             * @description HIV status
+             * @enum {string}
+             */
+            hivStatus?: "POSITIVE" | "NEGATIVE" | "UNKNOWN";
         };
         /** @description Class representing a pregnancy delivery record */
         PregnancyDeliveryDTO: {
@@ -6383,6 +6399,16 @@ export interface components {
              * @description Delivery date and time
              */
             deliveryDate?: string;
+            /**
+             * Format: date-time
+             * @description Labor onset date and time
+             */
+            laborOnsetDateTime?: string;
+            /**
+             * Format: date-time
+             * @description Rupture of membranes date and time
+             */
+            ruptureMembranesDateTime?: string;
             /** @description Delivery typology code */
             deliveryTypeCode?: string;
             /** @description Delivery typology description */
@@ -6417,6 +6443,21 @@ export interface components {
             attendingClinicianId?: string;
             /** @description Father name */
             fatherName?: string;
+            /**
+             * Format: int32
+             * @description Father age in years
+             */
+            fatherAge?: number;
+            /** @description Father birthplace */
+            fatherBirthplace?: string;
+            /** @description Father profession */
+            fatherProfession?: string;
+            /** @description Father address */
+            fatherAddress?: string;
+            /** @description Whether the mother is alive */
+            motherAlive?: boolean;
+            /** @description Whether the father is alive */
+            fatherAlive?: boolean;
             /** @description Feeding mode */
             feedingMode?: string;
             /** @description Delivery clinical note */
@@ -7721,6 +7762,28 @@ export interface operations {
                 };
                 content: {
                     "application/json": components["schemas"]["PregnancyDTO"];
+                };
+            };
+        };
+    };
+    deletePregnancy: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: number;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": boolean;
                 };
             };
         };
@@ -12266,6 +12329,29 @@ export interface operations {
             };
         };
     };
+    deletePregnancyVisit: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: number;
+                visitId: number;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": boolean;
+                };
+            };
+        };
+    };
     getPregnancyDelivery: {
         parameters: {
             query?: never;
@@ -12279,6 +12365,58 @@ export interface operations {
         responses: {
             /** @description OK */
             200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["PregnancyDeliveryDTO"];
+                };
+            };
+        };
+    };
+    updatePregnancyDelivery: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: number;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["PregnancyDeliveryDTO"];
+            };
+        };
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["PregnancyDeliveryDTO"];
+                };
+            };
+        };
+    };
+    createPregnancyDelivery: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: number;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["PregnancyDeliveryDTO"];
+            };
+        };
+        responses: {
+            /** @description Created */
+            201: {
                 headers: {
                     [name: string]: unknown;
                 };

@@ -852,7 +852,9 @@
 				"clinical_notes_prefix": "Notas clínicas · {{date}}",
 				"no_notes": "Sem notas clínicas para esta consulta.",
 				"next_appointment": "Próxima consulta",
-				"edit_visit": "Editar consulta"
+				"edit_visit": "Editar consulta",
+				"delete_visit": "Excluir consulta",
+				"delete_confirm": "Tem certeza de que deseja excluir esta consulta? Esta ação não pode ser desfeita."
 			},
 			"units": {
 				"years_short": "a",
@@ -945,7 +947,153 @@
 			"create_success": "A consulta foi guardada com sucesso.",
 			"update_success": "A consulta foi atualizada com sucesso.",
 			"cancel_title": "Cancelar",
-			"cancel_confirm": "Tem a certeza que pretende cancelar? As alterações não guardadas serão perdidas."
+			"cancel_confirm": "Tem a certeza que pretende cancelar? As alterações não guardadas serão perdidas.",
+			"postnatal_only_completed": "Available only when the pregnancy is completed"
+		},
+		"delivery_form": {
+			"new_title": "Registrar parto",
+			"edit_title": "Editar parto",
+			"save_delivery": "Salvar parto",
+			"update_delivery": "Atualizar parto",
+			"select_placeholder": "Selecionar...",
+			"add_newborn": "Adicionar recém-nascido (gêmeos)",
+			"father_subtitle": "para a declaração de nascimento",
+			"sidebar_note": "Salvar cria um registro de paciente para cada recém-nascido, vinculado à mãe, e marca a gravidez como Concluída.",
+			"labour_duration": "Duração do trabalho de parto {{hours}} h {{minutes}} min",
+			"rom_duration": "Rotura de membranas ao parto {{hours}} h {{minutes}} min",
+			"duration_hint": "Warns above 24 h and blocks above 72 h.",
+			"pph_hint": "HPP a partir de 500 ml",
+			"apgar_hint": "0–10 · abaixo de 7 aos 5 min sugere acompanhamento de reanimação",
+			"confirm_save": "Tem certeza de que deseja salvar este parto?",
+			"confirm_cancel": "Tem certeza de que deseja cancelar? Alterações não salvas serão perdidas.",
+			"sections": {
+				"labour": "Trabalho de parto e parto",
+				"newborns": "Recém-nascidos",
+				"father": "Pai",
+				"other": "Outras informações"
+			},
+			"fields": {
+				"delivery_type": "Tipo de parto",
+				"labour_onset": "Início do trabalho de parto",
+				"rom": "Rotura de membranas",
+				"delivery_date": "Data do parto",
+				"delivery_mode": "Modo de parto",
+				"indication": "Indicação",
+				"anesthesia": "Anestesia",
+				"perineal_integrity": "Integridade perineal",
+				"blood_loss": "Perda sanguínea estimada",
+				"clinician": "Clínico responsável",
+				"placenta_complete": "Placenta completa",
+				"placenta_weight": "Peso da placenta",
+				"mother_alive": "Mãe viva",
+				"first_name": "Nome",
+				"last_name": "Sobrenome",
+				"sex": "Sexo",
+				"birth_date": "Data de nascimento",
+				"birth_weight": "Peso ao nascer",
+				"birth_length": "Comprimento ao nascer",
+				"head_circumference": "Perímetro cefálico",
+				"birth_order": "Ordem de nascimento",
+				"apgar_score": "Índice de APGAR",
+				"cry_time": "Tempo de choro",
+				"resuscitation": "Reanimação necessária",
+				"neonatal_status": "Estado neonatal",
+				"hiv_status": "Estado HIV",
+				"complication": "Complicações",
+				"congenital_anomalies": "Anomalias congênitas",
+				"father_name": "Nome",
+				"father_age": "Idade",
+				"father_alive": "Pai vivo",
+				"father_birthplace": "Local de nascimento",
+				"father_profession": "Profissão",
+				"father_address": "Endereço",
+				"feeding_mode": "Modo de alimentação",
+				"lochia": "Lóquios / sangramento",
+				"note": "Nota (conselhos)",
+				"father_phone": "Phone number"
+			},
+			"modes": {
+				"svd": "Vaginal espontâneo",
+				"vacuum": "Vácuo",
+				"forceps": "Fórceps",
+				"c_section_elective": "Cesariana (eletiva)",
+				"c_section_emergency": "Cesariana (emergência)"
+			},
+			"perineal": {
+				"intact": "Intacto",
+				"first_degree": "Laceração 1º grau",
+				"second_degree": "Laceração 2º grau",
+				"third_degree": "Laceração 3º grau",
+				"fourth_degree": "Laceração 4º grau",
+				"episiotomy": "Episiotomia"
+			},
+			"anesthesia": {
+				"none": "Nenhuma",
+				"local": "Local",
+				"epidural": "Peridural",
+				"spinal": "Raquidiana",
+				"general": "Geral"
+			},
+			"cry_time": {
+				"immediate": "Imediato",
+				"delayed": "Atrasado",
+				"no_cry": "Sem choro",
+				"unknown": "Desconhecido"
+			},
+			"neonatal_status": {
+				"alive": "Vivo",
+				"stillborn": "Natimorto",
+				"early_neonatal_death": "Óbito neonatal precoce",
+				"transferred": "Transferido",
+				"critical": "Crítico"
+			},
+			"hiv_status": {
+				"unknown": "Desconhecido",
+				"negative": "Negativo",
+				"positive": "Positivo"
+			},
+			"feeding": {
+				"exclusive_breastfeeding": "Aleitamento materno exclusivo",
+				"mixed": "Alimentação mista",
+				"formula": "Fórmula",
+				"other": "Outro"
+			},
+			"lochia": {
+				"normal": "Normal",
+				"heavy": "Intenso",
+				"foul_smelling": "Fétido",
+				"absent": "Ausente"
+			},
+			"errors": {
+				"type_required": "Tipo de parto é obrigatório.",
+				"date_required": "Data do parto é obrigatória.",
+				"date_future": "A data do parto não pode estar no futuro.",
+				"labor_after_delivery": "O início do trabalho de parto deve ser anterior ao parto.",
+				"rom_after_delivery": "A rotura de membranas deve ser anterior ao parto.",
+				"rom_before_labor": "A rotura de membranas não pode preceder o início do trabalho de parto.",
+				"duration_exceeds_72h": "A duração não pode exceder 72 horas.",
+				"blood_loss_positive": "A perda sanguínea deve ser zero ou positiva.",
+				"non_negative": "O valor deve ser zero ou positivo.",
+				"invalid_age": "A idade deve estar entre 0 e 120.",
+				"first_name_required": "O nome é obrigatório.",
+				"last_name_required": "O sobrenome é obrigatório.",
+				"birth_date_required": "A data de nascimento é obrigatória.",
+				"weight_required": "O peso ao nascer é obrigatório.",
+				"weight_positive": "O peso ao nascer deve ser maior que 0.",
+				"apgar_range": "O índice APGAR deve estar entre 0 e 10.",
+				"date_before_lmp": "Delivery date cannot be before LMP date",
+				"sex_invalid": "Sex must be Female or Male",
+				"birth_date_future": "Birth date cannot be in the future",
+				"birth_date_before_delivery": "Birth date cannot be before delivery date",
+				"birth_order_invalid": "Birth order must be a positive integer",
+				"birth_order_duplicate": "Birth order must be unique for each newborn"
+			}
+		},
+		"delete": {
+			"title": "Excluir gravidez",
+			"confirm": "Tem certeza de que deseja excluir esta gravidez? Esta ação não pode ser desfeita.",
+			"error_has_visits": "Não é possível excluir uma gravidez que possui consultas registradas.",
+			"error_has_delivery": "Não é possível excluir uma gravidez que possui um parto registrado."
 		}
 	},
 	"errors": {
@@ -1094,6 +1242,7 @@
 		"familyPlanningVisitTypes": "Tipos de visita de planeamento familiar",
 		"hivTreatmentTypes": "Tipos de tratamento de HIV",
 		"tuberculosisRegimens": "Regimes de tuberculose",
-		"tuberculosisContacts": "Tipos de contacto de tuberculose"
+		"tuberculosisContacts": "Tipos de contacto de tuberculose",
+		"maternityDeliveryTypes": "Delivery types (Maternity)"
 	}
 }

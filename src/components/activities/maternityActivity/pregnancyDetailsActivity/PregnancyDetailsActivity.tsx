@@ -1,13 +1,16 @@
 import { CircularProgress } from '@mui/material';
 import type { FC } from 'react';
-import { useEffect, useMemo } from 'react';
+import { useEffect, useMemo, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { useNavigate, useParams } from 'react-router-dom';
+import warningIcon from '~/assets/warning-icon.png';
 import { resolveApiErrorMessage } from '~/libraries/apiUtils/resolveApiErrorMessage';
 import { useAppDispatch, useAppSelector } from '~/libraries/hooks/redux';
 import { PATHS } from '../../../../consts';
 import type { PregnancyVisitDTO } from '../../../../generated';
 import {
+	deletePregnancyVisit,
+	deletePregnancyVisitReset,
 	getPregnancyById,
 	getPregnancyByIdReset,
 	getPregnancyDelivery,
@@ -16,6 +19,7 @@ import {
 	getPregnancyVisitsReset,
 } from '../../../../state/pregnancies';
 import AppHeader from '../../../accessories/appHeader/AppHeader';
+import ConfirmationDialog from '../../../accessories/confirmationDialog/ConfirmationDialog';
 import Footer from '../../../accessories/footer/Footer';
 import InfoBox from '../../../accessories/infoBox/InfoBox';
 import { extractIsoDate } from '../pregnanciesActivity/pregnancyUtils';
@@ -46,6 +50,11 @@ export const PregnancyDetailsActivity: FC = () => {
 	const detailState = useAppSelector((state) => state.pregnancies.detail);
 	const visitsState = useAppSelector((state) => state.pregnancies.visits);
 	const deliveryState = useAppSelector((state) => state.pregnancies.delivery);
+	const deleteVisitState = useAppSelector(
+		(state) => state.pregnancies.deleteVisit,
+	);
+	const [visitToDelete, setVisitToDelete] =
+		useState<PregnancyVisitDTO | null>(null);
 
 	useEffect(() => {
 		if (!Number.isNaN(pregnancyId) && pregnancyId > 0) {
@@ -57,8 +66,19 @@ export const PregnancyDetailsActivity: FC = () => {
 			dispatch(getPregnancyByIdReset());
 			dispatch(getPregnancyVisitsReset());
 			dispatch(getPregnancyDeliveryReset());
+			dispatch(deletePregnancyVisitReset());
 		};
 	}, [dispatch, pregnancyId]);
+
+	useEffect(() => {
+		if (deleteVisitState.status === 'SUCCESS') {
+			dispatch(deletePregnancyVisitReset());
+			if (!Number.isNaN(pregnancyId) && pregnancyId > 0) {
+				dispatch(getPregnancyVisits(pregnancyId));
+				dispatch(getPregnancyById(pregnancyId));
+			}
+		}
+	}, [deleteVisitState.status, dispatch, pregnancyId]);
 
 	const pregnancy = detailState.data;
 	const visits = visitsState.data ?? [];
@@ -101,7 +121,11 @@ export const PregnancyDetailsActivity: FC = () => {
 	};
 
 	const handleRecordDelivery = () => {
-		// Delivery form will be wired in its dedicated task
+		if (!pregnancy?.id) return;
+		const suffix = delivery?.id ? 'edit' : 'new';
+		navigate(
+			`${PATHS.maternity_pregnancies}/${pregnancy.id}/delivery/${suffix}`,
+		);
 	};
 
 	const handleNewVisit = () => {
@@ -114,6 +138,13 @@ export const PregnancyDetailsActivity: FC = () => {
 		navigate(
 			`${PATHS.maternity_pregnancies}/${pregnancy.id}/visits/${visit.id}/edit`,
 		);
+	};
+
+	const handleConfirmDeleteVisit = () => {
+		if (!pregnancy?.id || !visitToDelete?.id) return;
+		const visitId = visitToDelete.id;
+		setVisitToDelete(null);
+		dispatch(deletePregnancyVisit({ id: pregnancy.id, visitId }));
 	};
 
 	return (
@@ -131,6 +162,15 @@ export const PregnancyDetailsActivity: FC = () => {
 					{errorMessage && (
 						<div className="pregnancy-details__error">
 							<InfoBox type="error" message={errorMessage} />
+						</div>
+					)}
+
+					{deleteVisitState.status === 'FAIL' && (
+						<div className="pregnancy-details__error">
+							<InfoBox
+								type="error"
+								message={resolveApiErrorMessage(deleteVisitState.error, t)}
+							/>
 						</div>
 					)}
 
@@ -165,6 +205,7 @@ export const PregnancyDetailsActivity: FC = () => {
 											visits={visits}
 											lmpIso={lmpIso}
 											onEditVisit={handleEditVisit}
+											onDeleteVisit={setVisitToDelete}
 										/>
 									</div>
 
@@ -181,6 +222,17 @@ export const PregnancyDetailsActivity: FC = () => {
 					)}
 				</div>
 			</div>
+
+			<ConfirmationDialog
+				isOpen={Boolean(visitToDelete)}
+				title={t('maternity.details.visits.delete_visit')}
+				info={t('maternity.details.visits.delete_confirm')}
+				icon={warningIcon}
+				primaryButtonLabel={t('common.delete')}
+				secondaryButtonLabel={t('common.cancel')}
+				handlePrimaryButtonClick={handleConfirmDeleteVisit}
+				handleSecondaryButtonClick={() => setVisitToDelete(null)}
+			/>
 
 			<Footer />
 		</div>
