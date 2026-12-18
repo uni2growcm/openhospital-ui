@@ -5,6 +5,7 @@ import { useAppSelector } from '../../../../libraries/hooks/redux';
 import { AccountingHeaderActions } from '../../../accessories/accounting/AccountingHeaderActions/AccountingHeaderActions';
 import { AccountingOverview } from '../../../accessories/accounting/AccountingOverview/AccountingOverview';
 import { AccountingTabs } from '../../../accessories/accounting/AccountingTabs/AccountingTabs';
+import { BillsListing } from '../../../accessories/accounting/billsListing/BillsListing';
 import { AccountingTabPlaceholder } from '../../../accessories/accounting/placeholders/AccountingTabPlaceholder';
 import { AccountingTab } from '../../../accessories/accounting/types';
 import AppHeader from '../../../accessories/appHeader/AppHeader';
@@ -77,6 +78,8 @@ export const ManageBillsActivity: FC = () => {
 						<div className={classes.tabContent}>
 							{currentTab === AccountingTab.OVERVIEW ? (
 								<AccountingOverview selectedYear={selectedYear} />
+							) : currentTab === AccountingTab.BILLS ? (
+								<BillsListing />
 							) : (
 								<AccountingTabPlaceholder tab={currentTab} />
 							)}
