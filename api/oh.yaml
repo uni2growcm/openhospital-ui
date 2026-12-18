@@ -8110,14 +8110,14 @@ components:
           type: string
           description: Family of the typology
           enum:
-          - angal.typology.deliverytype
-          - angal.typology.visittype
-          - angal.typology.partnertype
-          - angal.typology.familyplanningmethodtype
-          - angal.typology.familyplanningvisittype
-          - angal.typology.hivtreatmenttype
-          - angal.typology.tuberculosisregimen
-          - angal.typology.tuberculosiscontact
+          - DELIVERYTYPE
+          - VISITTYPE
+          - PARTNERTYPE
+          - FAMILYPLANNINGMETHODTYPE
+          - FAMILYPLANNINGVISITTYPE
+          - HIVTREATMENTTYPE
+          - TUBERCULOSISREGIMEN
+          - TUBERCULOSISCONTACT
           example: VISITTYPE
       required:
       - code
@@ -10147,13 +10147,13 @@ components:
           format: int32
         sort:
           $ref: "#/components/schemas/SortObject"
+        numberOfElements:
+          type: integer
+          format: int32
         first:
           type: boolean
         last:
           type: boolean
-        numberOfElements:
-          type: integer
-          format: int32
         empty:
           type: boolean
     PageableObject:
@@ -10164,11 +10164,11 @@ components:
         pageNumber:
           type: integer
           format: int32
+        unpaged:
+          type: boolean
         pageSize:
           type: integer
           format: int32
-        unpaged:
-          type: boolean
         offset:
           type: integer
           format: int64
