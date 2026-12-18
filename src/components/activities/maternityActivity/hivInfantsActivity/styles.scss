@@ -1,0 +1,614 @@
+@import "../../../../styles/variables";
+
+.hiv-followup {
+	display: flex;
+	min-height: calc(100vh - 120px);
+	flex-direction: column;
+	background: $c-color-secondary;
+
+	&__page {
+		display: flex;
+		flex: 1;
+		flex-direction: column;
+		gap: 14px;
+		width: 100%;
+		max-width: 1280px;
+		box-sizing: border-box;
+		margin: 0 auto;
+		padding: 16px 48px 28px;
+	}
+}
+
+.hiv-followup > .maternityRegister__header {
+	box-sizing: border-box;
+	width: 100%;
+	max-width: 1280px;
+	margin: 0 auto;
+	padding: 24px;
+}
+
+.hiv-filters,
+.hiv-list,
+.hiv-detail,
+.hiv-panel {
+	border-radius: 9px;
+	background: $c-white;
+}
+
+.hiv-filters {
+	overflow: hidden;
+	box-shadow: 0 1px 3px rgba(0, 0, 0, 0.06);
+
+	&__toggle {
+		display: flex;
+		width: 100%;
+		align-items: center;
+		justify-content: space-between;
+		border: 0;
+		background: transparent;
+		color: $c-black;
+		cursor: pointer;
+		font-size: 15px;
+		font-weight: 700;
+		padding: 14px 18px;
+
+		svg {
+			transition: transform 220ms ease;
+		}
+	}
+
+	&__chevron--open {
+		transform: rotate(180deg);
+	}
+
+	&__form {
+		display: grid;
+		grid-template-columns: repeat(4, minmax(140px, 1fr));
+		gap: 12px;
+		padding: 0 18px 18px;
+		animation: hiv-filter-appear 220ms ease both;
+	}
+
+	&__actions {
+		display: flex;
+		align-items: end;
+		gap: 8px;
+	}
+}
+
+.hiv-field {
+	position: relative;
+	display: flex;
+	min-width: 0;
+	flex-direction: column;
+	color: $c-black;
+	font-size: 12px;
+	font-weight: 600;
+	padding-top: 8px;
+
+	> span {
+		position: absolute;
+		z-index: 1;
+		top: 19px;
+		left: 10px;
+		max-width: calc(100% - 20px);
+		overflow: hidden;
+		background: $c-white;
+		color: $c-grey-light;
+		font-size: 13px;
+		font-weight: 400;
+		pointer-events: none;
+		transition: top 160ms ease, color 160ms ease, font-size 160ms ease;
+		white-space: nowrap;
+	}
+
+	&:focus-within > span,
+	&:has(input:not(:placeholder-shown)) > span,
+	&:has(textarea:not(:placeholder-shown)) > span,
+	> input:not(:placeholder-shown) ~ span,
+	> textarea:not(:placeholder-shown) ~ span,
+	> select ~ span {
+		top: 2px;
+		padding: 0 4px;
+		color: $c-black;
+		font-size: 11px;
+	}
+
+	> span b {
+		color: $c-color-primary;
+	}
+
+	input,
+	select,
+	textarea {
+		box-sizing: border-box;
+		width: 100%;
+		min-height: 40px;
+		border: 1px solid #d5d9de;
+		border-radius: 5px;
+		background: $c-white;
+		color: $c-black;
+		font: 14px Arial, sans-serif;
+		padding: 13px 10px 6px;
+		transition:
+			border-color 160ms ease,
+			box-shadow 160ms ease;
+
+		&:focus {
+			border-color: $c-color-primary;
+			box-shadow: 0 0 0 2px rgba(205, 20, 20, 0.12);
+			outline: 0;
+		}
+	}
+
+	textarea {
+		resize: vertical;
+	}
+
+	&--full {
+		grid-column: 1 / -1;
+	}
+
+	&--patient {
+		grid-column: span 2;
+	}
+}
+
+.hiv-modal__fields {
+	> .hiv-field--status {
+		grid-column: 1 / -1;
+	}
+}
+
+// Filter fields keep their labels above the control; only modal fields use
+// the floating-label interaction.
+.hiv-filters .hiv-field,
+.hiv-visits-filters .hiv-field {
+	gap: 5px;
+	padding-top: 0;
+
+	> span {
+		position: static;
+		max-width: none;
+		background: transparent;
+		color: $c-black;
+		font-size: 12px;
+		font-weight: 600;
+		pointer-events: auto;
+		white-space: normal;
+	}
+
+	&:focus-within > span,
+	&:has(input:not(:placeholder-shown)) > span,
+	&:has(textarea:not(:placeholder-shown)) > span,
+	> select ~ span {
+		top: auto;
+		padding: 0;
+		color: $c-black;
+		font-size: 12px;
+	}
+
+	input,
+	select,
+	textarea {
+		padding: 8px 10px;
+	}
+}
+
+// Floating labels for HIV form fields: the label crosses the border while
+// the field is focused or contains a value.
+.hiv-modal .hiv-field {
+	position: relative;
+	padding-top: 8px;
+
+	> span {
+		position: absolute;
+		top: 19px;
+		left: 10px;
+		z-index: 1;
+		padding: 0;
+		background: $c-white;
+		color: $c-black;
+		font-size: 13px;
+		font-weight: 400;
+		pointer-events: none;
+		transition: top 160ms ease, padding 160ms ease, font-size 160ms ease;
+		white-space: nowrap;
+	}
+
+	&:focus-within > span,
+	&:has(input:not(:placeholder-shown)) > span,
+	&:has(textarea:not(:placeholder-shown)) > span,
+	&:has(select) > span {
+		top: 2px;
+		padding: 0 4px;
+		font-size: 11px;
+	}
+
+	input,
+	select,
+	textarea {
+		padding: 13px 10px 6px;
+	}
+}
+
+.hiv-filters .hiv-field,
+.hiv-visits-filters .hiv-field {
+	position: relative;
+	padding-top: 8px;
+
+	> span {
+		position: absolute;
+		top: 19px;
+		left: 10px;
+		z-index: 1;
+		padding: 0;
+		background: $c-white;
+		color: $c-black;
+		font-size: 13px;
+		font-weight: 400;
+		pointer-events: none;
+		transition: top 160ms ease, padding 160ms ease, color 160ms ease,
+			font-size 160ms ease;
+		white-space: nowrap;
+	}
+
+	&:focus-within > span,
+	&:has(input:not(:placeholder-shown)) > span,
+	&:has(textarea:not(:placeholder-shown)) > span,
+	&:has(select) > span {
+		top: 2px;
+		padding: 0 4px;
+		color: $c-color-primary;
+		font-size: 11px;
+	}
+
+	input,
+	select,
+	textarea {
+		padding: 13px 10px 6px;
+	}
+}
+
+.hiv-button {
+	display: inline-flex;
+	min-height: 38px;
+	align-items: center;
+	justify-content: center;
+	gap: 6px;
+	border: 1px solid #d2d6dc;
+	border-radius: 5px;
+	background: $c-white;
+	color: $c-black;
+	cursor: pointer;
+	font: 600 13px Arial, sans-serif;
+	padding: 7px 11px;
+	white-space: nowrap;
+	transition:
+		background 150ms ease,
+		border-color 150ms ease,
+		transform 150ms ease;
+
+	&:hover:not(:disabled) {
+		transform: translateY(-1px);
+		border-color: #aeb5bd;
+		background: #f7f8f9;
+	}
+
+	&:disabled {
+		cursor: not-allowed;
+		opacity: 0.5;
+	}
+
+	&--primary {
+		border-color: $c-color-primary;
+		background: $c-color-primary;
+		color: $c-white;
+
+		&:hover:not(:disabled) {
+			border-color: darken($c-color-primary, 8%);
+			background: darken($c-color-primary, 8%);
+		}
+	}
+
+	&--danger {
+		border-color: #d65b5b;
+		color: #b51e1e;
+	}
+}
+
+.hiv-list {
+	overflow: hidden;
+	padding: 12px;
+	box-shadow: 0 1px 3px rgba(0, 0, 0, 0.06);
+
+	&__heading,
+	&__heading > div {
+		display: flex;
+		align-items: center;
+		justify-content: space-between;
+		gap: 10px;
+	}
+
+	&__heading {
+		padding: 2px 6px 12px;
+
+		h2 {
+			margin: 0;
+			color: $c-black;
+			font-size: 19px;
+		}
+
+		span {
+			color: $c-grey-light;
+			font-size: 13px;
+		}
+	}
+}
+
+.hiv-record-table {
+	width: 100%;
+
+	.table {
+		min-width: 1050px;
+	}
+
+	td:last-child {
+		white-space: nowrap;
+	}
+
+	[data-cy="table-print-action"] svg {
+		color: $c-color-primary;
+	}
+}
+
+.hiv-visits-page {
+	padding: 16px;
+	background: $c-white;
+	border-radius: 9px;
+	box-shadow: 0 1px 3px rgba(0, 0, 0, 0.06);
+
+	&__record {
+		display: flex;
+		align-items: flex-start;
+		justify-content: space-between;
+		gap: 16px;
+		margin-bottom: 18px;
+		border-bottom: 1px solid #ece8e8;
+		padding-bottom: 14px;
+
+		h2 {
+			margin: 0 0 4px;
+			color: $c-black;
+			font-size: 20px;
+		}
+
+		p {
+			margin: 0;
+			color: $c-grey-light;
+			font-size: 13px;
+		}
+	}
+
+	&__meta {
+		display: flex;
+		flex-direction: column;
+		align-items: flex-end;
+		gap: 6px;
+
+		small {
+			color: $c-grey-light;
+			font-size: 12px;
+		}
+	}
+}
+
+.hiv-visits-filters {
+	margin-bottom: 16px;
+
+	&__grid {
+		display: grid;
+		grid-template-columns: repeat(3, minmax(150px, 1fr)) auto;
+		gap: 12px 14px;
+		align-items: end;
+	}
+}
+
+.hiv-status {
+	display: inline-flex;
+	border-radius: 99px;
+	background: #e8f4ec;
+	color: #297544;
+	font-size: 11px;
+	font-weight: 700;
+	padding: 4px 8px;
+
+	&--lost {
+		background: #fff1dc;
+		color: #915a00;
+	}
+
+	&--deceased {
+		background: #f3e8e8;
+		color: #8d2929;
+	}
+
+	&--transferred {
+		background: #e9eef8;
+		color: #3c5689;
+	}
+}
+
+.hiv-empty,
+.hiv-detail__blank {
+	display: grid;
+	min-height: 120px;
+	place-items: center;
+	color: $c-grey-light;
+	font-size: 14px;
+	text-align: center;
+}
+
+.hiv-error,
+.hiv-form-error {
+	border: 1px solid #edb2b2;
+	border-radius: 5px;
+	background: #fff4f4;
+	color: #9c2020;
+	font-size: 13px;
+	padding: 9px 12px;
+}
+
+.hiv-modal-backdrop {
+	position: fixed;
+	z-index: 1200;
+	inset: 0;
+	display: grid;
+	place-items: center;
+	background: rgba(3, 24, 51, 0.42);
+	padding: 16px;
+}
+
+.hiv-modal {
+	width: min(650px, 100%);
+	max-height: calc(100vh - 32px);
+	overflow-y: auto;
+	border-radius: 9px;
+	background: $c-white;
+	box-shadow: 0 8px 32px rgba(0, 0, 0, 0.2);
+	padding: 20px;
+
+	&__header,
+	&__actions {
+		display: flex;
+		align-items: center;
+		justify-content: space-between;
+		gap: 12px;
+	}
+
+	&__header {
+		margin-bottom: 16px;
+
+		h2 {
+			margin: 0;
+			color: $c-black;
+			font-size: 20px;
+		}
+	}
+
+	&__close {
+		border: 0;
+		background: transparent;
+		color: $c-grey-light;
+		cursor: pointer;
+		font-size: 26px;
+	}
+
+	&__fields {
+		display: grid;
+		grid-template-columns: 1fr 1fr;
+		gap: 12px;
+	}
+
+	&__actions {
+		justify-content: flex-end;
+		border-top: 1px solid #eceff1;
+		margin-top: 18px;
+		padding-top: 14px;
+	}
+}
+
+.hiv-patient-picker {
+	grid-column: 1 / -1;
+	margin-bottom: 6px;
+}
+
+.hiv-first-visit {
+	border-top: 1px solid #eceff1;
+	margin-top: 5px;
+	padding-top: 12px;
+
+	> label {
+		display: flex;
+		align-items: center;
+		gap: 8px;
+		color: $c-black;
+		font-size: 13px;
+	}
+
+	> .hiv-modal__fields {
+		margin-top: 12px;
+	}
+}
+
+@keyframes hiv-filter-appear {
+	from {
+		transform: translateY(-4px);
+		opacity: 0;
+	}
+	to {
+		transform: translateY(0);
+		opacity: 1;
+	}
+}
+
+@media (max-width: 1000px) {
+	.hiv-followup__page {
+		padding: 18px 14px;
+	}
+
+	.hiv-filters__form,
+	.hiv-visits-filters__grid {
+		grid-template-columns: repeat(3, minmax(130px, 1fr));
+	}
+}
+
+@media (max-width: 700px) {
+	.hiv-followup__page {
+		padding: 12px 8px;
+	}
+
+	.hiv-filters__form,
+	.hiv-visits-filters__grid {
+		grid-template-columns: repeat(2, minmax(120px, 1fr));
+		padding-right: 12px;
+		padding-left: 12px;
+	}
+
+	.hiv-field--patient {
+		grid-column: 1 / -1;
+	}
+
+	.hiv-modal__fields {
+		> .hiv-follow-up-start,
+		> .hiv-follow-up-end,
+		> .hiv-field--status {
+			grid-column: 1 / -1;
+		}
+	}
+
+	.hiv-filters__actions {
+		grid-column: 1 / -1;
+	}
+
+	.hiv-visits-page {
+		padding: 12px;
+
+		&__record {
+			flex-direction: column;
+		}
+
+		&__meta {
+			align-items: flex-start;
+		}
+	}
+}
+
+@media print {
+	.hiv-filters,
+	.hiv-visits-filters,
+	.hiv-pagination,
+	.hiv-followup > footer {
+		display: none;
+	}
+}

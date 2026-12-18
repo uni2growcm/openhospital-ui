@@ -190,9 +190,9 @@ describe('Maternity Activity specs', () => {
 		cy.dataCy('delivery-form-activity').should('be.visible');
 
 		cy.dataCy('delivery-type-select').select('DT_NORMAL');
-		cy.dataCy('delivery-date').clear().type('2026-10-18T07:40');
-		cy.dataCy('delivery-labor-onset').clear().type('2026-10-17T22:00');
-		cy.dataCy('delivery-rom').clear().type('2026-10-18T04:30');
+		cy.dataCy('delivery-date').clear().type('2026-03-18T07:40');
+		cy.dataCy('delivery-labor-onset').clear().type('2026-03-17T22:00');
+		cy.dataCy('delivery-rom').clear().type('2026-03-18T04:30');
 		cy.dataCy('delivery-mode-select').select('SVD');
 		cy.dataCy('delivery-perineal').select('FIRST_DEGREE');
 		cy.dataCy('delivery-blood-loss').clear().type('160');
@@ -200,7 +200,7 @@ describe('Maternity Activity specs', () => {
 
 		cy.dataCy('newborn-first-name').clear().type('Baby');
 		cy.dataCy('newborn-last-name').clear().type('Ngo Nyemb');
-		cy.dataCy('newborn-birth-date').clear().type('2026-10-18T07:40');
+		cy.dataCy('newborn-birth-date').clear().type('2026-03-18T07:40');
 		cy.dataCy('newborn-birth-weight').clear().type('3.15');
 		cy.dataCy('newborn-apgar-1').clear().type('8');
 		cy.dataCy('newborn-apgar-5').clear().type('9');

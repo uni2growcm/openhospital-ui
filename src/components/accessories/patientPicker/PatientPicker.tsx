@@ -191,16 +191,23 @@ const PatientPicker: FC<IProps> = ({
 		}
 	};
 
+	const searchInputId =
+		fieldName === 'patient' ? 'patient_search' : `patient_search_${fieldName}`;
+	const searchDialogId = `${searchInputId}-dialog`;
+
 	return (
 		<>
 			<FormControl variant="outlined" className="autocomplete">
 				<MaterialComponent
-					id="patient_search"
+					id={searchInputId}
 					inputRef={inputRef}
 					label={label}
 					name={fieldName}
 					variant="outlined"
-					value={value.name ?? ''}
+					value={
+						value.name ||
+						[value.firstName, value.secondName].filter(Boolean).join(' ')
+					}
 					type={'text'}
 					onBlur={handleOnBlur}
 					onMouseDown={handleCriteriaChange}
@@ -237,7 +244,7 @@ const PatientPicker: FC<IProps> = ({
 				<FormHelperText error>{errorText || ''}</FormHelperText>
 			</FormControl>
 			<Dialog
-				id="patient_search-dialog"
+				id={searchDialogId}
 				title="Patient Search Dialog"
 				open={open}
 				onClose={handleClose}
@@ -261,7 +268,13 @@ const PatientPicker: FC<IProps> = ({
 				</AppBar>
 				<DialogContent>
 					<div className="patientSearch">
-						<form className="patientSearchForm" onSubmit={formik.handleSubmit}>
+						<form
+							className="patientSearchForm"
+							onSubmit={(event) => {
+								event.stopPropagation();
+								formik.handleSubmit(event);
+							}}
+						>
 							<div className="row start-sm center-xs">
 								<div className="patientSearchForm__item">
 									<TextField

@@ -32,6 +32,24 @@ yarn-error.log*
 # Generated files
 src/generated
 src/__generated__
+!src/generated/
+src/generated/*
+!src/generated/apis/
+src/generated/apis/*
+!src/generated/apis/HIVInfantFollowUpApi.ts
+!src/generated/models/
+src/generated/models/*
+!src/generated/models/HIVInfantCandidateDTO.ts
+!src/generated/models/HIVInfantConfigurationDTO.ts
+!src/generated/models/HIVInfantDTO.ts
+!src/generated/models/HIVInfantFeedingType.ts
+!src/generated/models/HIVInfantRequestDTO.ts
+!src/generated/models/HIVInfantSearchResponseDTO.ts
+!src/generated/models/HIVInfantStatus.ts
+!src/generated/models/HIVPCRResult.ts
+!src/generated/models/HIVVisitDTO.ts
+!src/generated/models/HIVVisitRequestDTO.ts
+!src/generated/models/HIVVisitSearchResponseDTO.ts
 
 # Cypress videos and screenshots
 cypress/videos

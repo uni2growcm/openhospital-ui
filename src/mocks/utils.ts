@@ -4,7 +4,10 @@ import { makeServer } from './server';
 export { http };
 
 export async function enableMocking() {
-	if (import.meta.env.VITE_USE_MOCK_API !== 'true') {
+	const isCypress =
+		typeof window !== 'undefined' &&
+		Boolean((window as unknown as { Cypress?: unknown }).Cypress);
+	if (import.meta.env.VITE_USE_MOCK_API !== 'true' && !isCypress) {
 		console.warn(
 			'Mocking is disabled. Set VITE_USE_MOCK_API to true to enable it.',
 		);

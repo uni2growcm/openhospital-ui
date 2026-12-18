@@ -3894,6 +3894,102 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/hiv-infants/configuration": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["getHivInfantConfiguration"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/hiv-infants/patient-candidates": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["getHivPatientCandidates"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/hiv-infants": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["searchHivInfants"];
+        put?: never;
+        post: operations["createHivInfant"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/hiv-infants/{id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["getHivInfant"];
+        put: operations["updateHivInfant"];
+        post?: never;
+        delete: operations["deleteHivInfant"];
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/hiv-infants/{id}/visits": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["searchHivVisits"];
+        put?: never;
+        post: operations["createHivVisit"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/hiv-infants/{id}/visits/{visitId}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put: operations["updateHivVisit"];
+        post?: never;
+        delete: operations["deleteHivVisit"];
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
 }
 export type webhooks = Record<string, never>;
 export interface components {
@@ -6711,6 +6807,145 @@ export interface components {
         AdmittedPatientDTO: {
             patient?: components["schemas"]["PatientDTO"];
             admission?: components["schemas"]["AdmissionDTO"];
+        };
+        /** @enum {string} */
+        HIVInfantStatus: "ACTIVE" | "LOST" | "DECEASED" | "TRANSFERRED";
+        /** @enum {string} */
+        HIVInfantFeedingType: "MATERNAL" | "MIXED" | "ARTIFICIAL";
+        /** @enum {string} */
+        HIVPCRResult: "POSITIVE" | "NEGATIVE" | "PENDING";
+        HIVInfantConfigurationDTO: {
+            /** Format: int32 */
+            maxAgeMonths?: number;
+        };
+        HIVInfantCandidateDTO: {
+            patient?: components["schemas"]["PatientDTO"];
+            /** Format: int32 */
+            ageMonths?: number;
+        };
+        HIVInfantDTO: {
+            /** Format: int32 */
+            id?: number;
+            patient?: components["schemas"]["PatientDTO"];
+            mother?: components["schemas"]["PatientDTO"];
+            status?: components["schemas"]["HIVInfantStatus"];
+            feedingType?: components["schemas"]["HIVInfantFeedingType"];
+            /** Format: date-time */
+            registrationDate?: string;
+            /** Format: double */
+            birthWeight?: number;
+            /** Format: int32 */
+            gestationalAge?: number;
+            /** Format: date */
+            followUpStartDate?: string;
+            /** Format: date */
+            followUpEndDate?: string;
+            notes?: string;
+            /** Format: int32 */
+            ageMonths?: number;
+            /** Format: date-time */
+            lastVisitDate?: string;
+            lastPCRResult?: components["schemas"]["HIVPCRResult"];
+            /** Format: date */
+            nextAppointmentDate?: string;
+            visits?: components["schemas"]["HIVVisitDTO"][];
+            /** Format: int32 */
+            lock?: number;
+        };
+        HIVInfantRequestDTO: {
+            /** Format: int32 */
+            patientCode: number;
+            /** Format: int32 */
+            motherCode?: number;
+            /** Format: date-time */
+            registrationDate: string;
+            /** Format: double */
+            birthWeight?: number;
+            /** Format: int32 */
+            gestationalAge?: number;
+            feedingType?: components["schemas"]["HIVInfantFeedingType"];
+            status?: components["schemas"]["HIVInfantStatus"];
+            /** Format: date */
+            followUpStartDate: string;
+            /** Format: date */
+            followUpEndDate?: string;
+            notes?: string;
+            /** Format: int32 */
+            lock?: number;
+            firstVisit?: components["schemas"]["HIVVisitRequestDTO"];
+        };
+        HIVVisitDTO: {
+            /** Format: int32 */
+            id?: number;
+            /** Format: int32 */
+            infantId?: number;
+            /** Format: date-time */
+            visitDate?: string;
+            /** Format: int32 */
+            ageMonths?: number;
+            /** Format: double */
+            weight?: number;
+            /** Format: double */
+            height?: number;
+            pcrResult?: components["schemas"]["HIVPCRResult"];
+            /** Format: double */
+            viralLoad?: number;
+            /** Format: int32 */
+            cd4Count?: number;
+            /** Format: int32 */
+            cd4Percent?: number;
+            /** Format: double */
+            hemoglobin?: number;
+            /** Format: int32 */
+            adherence?: number;
+            /** Format: date */
+            nextAppointmentDate?: string;
+            notes?: string;
+            /** Format: int32 */
+            lock?: number;
+        };
+        HIVVisitRequestDTO: {
+            /** Format: date-time */
+            visitDate: string;
+            /** Format: double */
+            weight?: number;
+            /** Format: double */
+            height?: number;
+            pcrResult?: components["schemas"]["HIVPCRResult"];
+            /** Format: double */
+            viralLoad?: number;
+            /** Format: int32 */
+            cd4Count?: number;
+            /** Format: int32 */
+            cd4Percent?: number;
+            /** Format: double */
+            hemoglobin?: number;
+            /** Format: int32 */
+            adherence?: number;
+            sideEffects?: string;
+            /** Format: date */
+            nextAppointmentDate?: string;
+            notes?: string;
+            /** Format: int32 */
+            lock?: number;
+        };
+        HIVInfantSearchResponseDTO: {
+            data?: components["schemas"]["HIVInfantDTO"][];
+            /** Format: int64 */
+            totalElements?: number;
+            /** Format: int32 */
+            page?: number;
+            /** Format: int32 */
+            size?: number;
+        };
+        HIVVisitSearchResponseDTO: {
+            data?: components["schemas"]["HIVVisitDTO"][];
+            /** Format: int64 */
+            totalElements?: number;
+            /** Format: int32 */
+            page?: number;
+            /** Format: int32 */
+            size?: number;
         };
     };
     responses: never;
@@ -15287,6 +15522,278 @@ export interface operations {
         requestBody?: never;
         responses: {
             /** @description Visit deleted */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": boolean;
+                };
+            };
+        };
+    };
+    getHivInfantConfiguration: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description HIV infant follow-up configuration */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HIVInfantConfigurationDTO"];
+                };
+            };
+        };
+    };
+    getHivPatientCandidates: {
+        parameters: {
+            query: {
+                search: string;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Eligible, not-yet-enrolled patients */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HIVInfantCandidateDTO"][];
+                };
+            };
+        };
+    };
+    searchHivInfants: {
+        parameters: {
+            query?: {
+                patient?: string;
+                status?: components["schemas"]["HIVInfantStatus"];
+                feedingType?: components["schemas"]["HIVInfantFeedingType"];
+                registrationFrom?: string;
+                registrationTo?: string;
+                followUpFrom?: string;
+                followUpTo?: string;
+                ageFromMonths?: number;
+                ageToMonths?: number;
+                page?: number;
+                size?: number;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Filtered HIV infant records */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HIVInfantSearchResponseDTO"];
+                };
+            };
+        };
+    };
+    createHivInfant: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["HIVInfantRequestDTO"];
+            };
+        };
+        responses: {
+            /** @description HIV infant record created */
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HIVInfantDTO"];
+                };
+            };
+        };
+    };
+    getHivInfant: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: number;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description HIV infant details and visits */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HIVInfantDTO"];
+                };
+            };
+        };
+    };
+    updateHivInfant: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: number;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["HIVInfantRequestDTO"];
+            };
+        };
+        responses: {
+            /** @description HIV infant record updated */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HIVInfantDTO"];
+                };
+            };
+        };
+    };
+    deleteHivInfant: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: number;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description HIV infant record deleted */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": boolean;
+                };
+            };
+        };
+    };
+    searchHivVisits: {
+        parameters: {
+            query?: {
+                dateFrom?: string;
+                dateTo?: string;
+                pcrResult?: components["schemas"]["HIVPCRResult"];
+                page?: number;
+                size?: number;
+            };
+            header?: never;
+            path: {
+                id: number;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Filtered, paginated HIV infant visits */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HIVVisitSearchResponseDTO"];
+                };
+            };
+        };
+    };
+    createHivVisit: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: number;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["HIVVisitRequestDTO"];
+            };
+        };
+        responses: {
+            /** @description HIV infant visit created */
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HIVVisitDTO"];
+                };
+            };
+        };
+    };
+    updateHivVisit: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: number;
+                visitId: number;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["HIVVisitRequestDTO"];
+            };
+        };
+        responses: {
+            /** @description HIV infant visit updated */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HIVVisitDTO"];
+                };
+            };
+        };
+    };
+    deleteHivVisit: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: number;
+                visitId: number;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description HIV infant visit deleted */
             200: {
                 headers: {
                     [name: string]: unknown;

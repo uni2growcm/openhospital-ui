@@ -48,7 +48,7 @@ const TextField: FunctionComponent<IProps> = ({
 				margin="dense"
 				disabled={disabled}
 				InputProps={InputProps}
-				inputProps={{ maxLength, ...inputProps }}
+				inputProps={{ name: field.name, maxLength, ...inputProps }}
 				InputLabelProps={InputLabelProps}
 				required={required === FIELD_VALIDATION.REQUIRED}
 			/>

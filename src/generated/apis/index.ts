@@ -14,6 +14,7 @@ export * from './ExamTypesApi';
 export * from './ExaminationsApi';
 export * from './ExamsApi';
 export * from './FamilyPlanningApi';
+export * from './HIVInfantFollowUpApi';
 export * from './HospitalsApi';
 export * from './LaboratoriesApi';
 export * from './LoginApi';

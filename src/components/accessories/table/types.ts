@@ -61,10 +61,12 @@ export interface IProps {
 	 */
 	rowKey?: string;
 	headerActions?: ReactNode;
+	actionLabel?: string;
 	labels?: Partial<
 		Record<TActions, { title?: string; message?: string; tooltip?: string }>
 	>;
 	renderCustomActions?: (row: any) => ReactNode;
+	customActionsPosition?: 'start' | 'end';
 	renderTrailingActions?: (row: any) => ReactNode;
 	actionsLabel?: string;
 	hideHeader?: boolean;

@@ -79,8 +79,10 @@ const Table: FunctionComponent<IProps> = ({
 	rawData,
 	rowKey = 'code',
 	headerActions,
+	actionLabel,
 	labels,
 	renderCustomActions,
+	customActionsPosition = 'start',
 	renderTrailingActions,
 	actionsLabel,
 	hideHeader = false,
@@ -317,7 +319,7 @@ const Table: FunctionComponent<IProps> = ({
 					size="small"
 					style={{ minWidth: 125, whiteSpace: 'nowrap' }}
 				>
-					{renderCustomActions?.(row)}
+					{customActionsPosition === 'start' && renderCustomActions?.(row)}
 					{onView && (displayRowAction ? displayRowAction(row, 'view') : true)
 						? renderIcon('view', row)
 						: ''}
@@ -352,6 +354,7 @@ const Table: FunctionComponent<IProps> = ({
 					(displayRowAction ? displayRowAction(row, 'softDelete') : true)
 						? renderIcon('softDelete', row)
 						: ''}
+					{customActionsPosition === 'end' && renderCustomActions?.(row)}
 					{renderTrailingActions?.(row)}
 				</TableCell>
 			);
@@ -463,7 +466,9 @@ const Table: FunctionComponent<IProps> = ({
 										</TableCell>
 									);
 								})}
-								<TableCell align="right">{actionsLabel ?? '\u00A0'}</TableCell>
+								<TableCell align="right">
+									{actionsLabel ?? actionLabel ?? '\u00A0'}
+								</TableCell>
 							</TableRow>
 						</TableHead>
 					)}
