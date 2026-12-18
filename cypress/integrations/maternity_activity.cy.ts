@@ -104,6 +104,7 @@ describe('Maternity Activity specs', () => {
 
 		cy.dataCy('select-risk-level').select('HIGH');
 		cy.dataCy('pregnancy-form-save').click();
+		cy.dataCy('approve-dialog').click();
 		cy.url().should('include', '/maternity/pregnancies');
 		cy.url().should('not.include', '/edit');
 	});

@@ -5,6 +5,7 @@ import { useTranslation } from 'react-i18next';
 import { useNavigate, useParams } from 'react-router';
 import { resolveApiErrorMessage } from '~/libraries/apiUtils/resolveApiErrorMessage';
 import { useAppDispatch, useAppSelector } from '~/libraries/hooks/redux';
+import checkIcon from '../../../../assets/check-icon.png';
 import warningIcon from '../../../../assets/warning-icon.png';
 import { PATHS } from '../../../../consts';
 import {
@@ -90,15 +91,13 @@ export const PregnancyFormActivity: FC = () => {
 		}
 	}, [isEditMode, currentState.status, currentState.data]);
 
-	useEffect(() => {
-		if (
-			createState.status === 'SUCCESS' ||
-			updateState.status === 'SUCCESS'
-		) {
-			dispatch(resetPregnancyFormState());
-			navigate(PATHS.maternity_pregnancies);
-		}
-	}, [createState.status, updateState.status, dispatch, navigate]);
+	const isSaveSuccess =
+		createState.status === 'SUCCESS' || updateState.status === 'SUCCESS';
+
+	const handleConfirmSuccess = () => {
+		dispatch(resetPregnancyFormState());
+		navigate(PATHS.maternity_pregnancies);
+	};
 
 	const handleSelectPatient = (patient: SelectedPatientInfo) => {
 		setSelectedPatient(patient);
@@ -263,6 +262,16 @@ export const PregnancyFormActivity: FC = () => {
 				open={selectorOpen}
 				onClose={() => setSelectorOpen(false)}
 				onSelect={handleSelectPatient}
+			/>
+
+			<ConfirmationDialog
+				isOpen={isSaveSuccess}
+				title={t('maternity.form.saved_title')}
+				icon={checkIcon}
+				info={t('maternity.form.saved_success')}
+				primaryButtonLabel={t('common.ok')}
+				handlePrimaryButtonClick={handleConfirmSuccess}
+				handleSecondaryButtonClick={handleConfirmSuccess}
 			/>
 
 			<ConfirmationDialog

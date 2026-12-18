@@ -25,11 +25,14 @@ import {
 	TypologiesApi,
 } from '~/generated';
 import { useAppSelector } from '~/libraries/hooks/redux';
+import checkIcon from '../../../../assets/check-icon.png';
+import warningIcon from '../../../../assets/warning-icon.png';
 import { PATHS } from '../../../../consts';
 import { customConfiguration } from '../../../../libraries/apiUtils/configuration';
 import { wrapper } from '../../../../libraries/apiUtils/wrapper';
 import { FIELD_VALIDATION } from '../../../../types';
 import AppHeader from '../../../accessories/appHeader/AppHeader';
+import ConfirmationDialog from '../../../accessories/confirmationDialog/ConfirmationDialog';
 import Footer from '../../../accessories/footer/Footer';
 import Pagination from '../../../accessories/pagination/Pagination';
 import SelectField from '../../../accessories/selectField/SelectField';
@@ -111,6 +114,8 @@ export const FamilyPlanningVisitsActivity = () => {
 	const [saving, setSaving] = useState(false);
 	const [error, setError] = useState('');
 	const [modal, setModal] = useState<VisitModal | null>(null);
+	const [confirmCancel, setConfirmCancel] = useState(false);
+	const [showSuccessDialog, setShowSuccessDialog] = useState(false);
 	const [form, setForm] = useState<VisitForm>({
 		visitDate: today(),
 		visitTypeCode: '',
@@ -214,6 +219,16 @@ export const FamilyPlanningVisitsActivity = () => {
 		if (!modal || !record?.id) {
 			return;
 		}
+		if (
+			modal.kind !== 'delete' &&
+			form.nextAppointmentDate &&
+			form.visitDate &&
+			form.nextAppointmentDate < form.visitDate
+		) {
+			setError(t('maternity.fp.next_appointment_before_visit'));
+			return;
+		}
+		const isDelete = modal.kind === 'delete';
 		setSaving(true);
 		setError('');
 		try {
@@ -260,6 +275,9 @@ export const FamilyPlanningVisitsActivity = () => {
 			}
 			setModal(null);
 			await loadRecord();
+			if (!isDelete) {
+				setShowSuccessDialog(true);
+			}
 		} catch (requestError) {
 			setError(getErrorMessage(requestError));
 		} finally {
@@ -529,7 +547,11 @@ export const FamilyPlanningVisitsActivity = () => {
 									className="fp-modal__close"
 									type="button"
 									aria-label={t('maternity.fp.cancel')}
-									onClick={() => setModal(null)}
+									onClick={() =>
+										modal.kind === 'delete'
+											? setModal(null)
+											: setConfirmCancel(true)
+									}
 								>
 									×
 								</button>
@@ -614,6 +636,7 @@ export const FamilyPlanningVisitsActivity = () => {
 											onBlur={() => {}}
 											InputLabelProps={{ shrink: true }}
 											inputProps={{
+												min: form.visitDate || undefined,
 												'data-cy': 'fp-form-next-appointment',
 											}}
 											onChange={(event) =>
@@ -655,7 +678,11 @@ export const FamilyPlanningVisitsActivity = () => {
 									className="fp-button"
 									type="button"
 									data-cy="fp-modal-cancel"
-									onClick={() => setModal(null)}
+									onClick={() =>
+										modal.kind === 'delete'
+											? setModal(null)
+											: setConfirmCancel(true)
+									}
 								>
 									{t('maternity.fp.cancel')}
 								</button>
@@ -676,6 +703,31 @@ export const FamilyPlanningVisitsActivity = () => {
 					</section>
 				</div>
 			)}
+
+			<ConfirmationDialog
+				isOpen={showSuccessDialog}
+				title={t('maternity.fp.saved_title')}
+				info={t('maternity.fp.saved_success')}
+				icon={checkIcon}
+				primaryButtonLabel={t('common.ok')}
+				handlePrimaryButtonClick={() => setShowSuccessDialog(false)}
+				handleSecondaryButtonClick={() => setShowSuccessDialog(false)}
+			/>
+
+			<ConfirmationDialog
+				isOpen={confirmCancel}
+				title={t('common.cancel')}
+				info={t('maternity.fp.confirm_cancel')}
+				icon={warningIcon}
+				primaryButtonLabel={t('common.yes')}
+				secondaryButtonLabel={t('common.no')}
+				handlePrimaryButtonClick={() => {
+					setConfirmCancel(false);
+					setModal(null);
+					setError('');
+				}}
+				handleSecondaryButtonClick={() => setConfirmCancel(false)}
+			/>
 		</div>
 	);
 };

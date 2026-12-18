@@ -1,4 +1,5 @@
 @import "../../../../styles/variables";
+@import "../../../../../node_modules/susy/sass/susy";
 
 .family-planning {
 	display: flex;
@@ -8,14 +9,28 @@
 
 	&__page {
 		flex: 1;
-		padding: 14px 12px 28px;
+		width: 100%;
+		max-width: 1280px;
+		margin: 0 auto;
+		box-sizing: border-box;
+		padding: 16px 48px 28px;
+
+		@include susy-media($smartphone) {
+			padding: 8px 16px 24px;
+		}
 	}
 }
 
 .family-planning > .maternityRegister__header {
 	box-sizing: border-box;
-	max-width: none;
-	padding: 24px;
+	width: 100%;
+	max-width: 1280px;
+	margin: 0 auto;
+	padding: 24px 48px 0;
+
+	@include susy-media($smartphone) {
+		padding: 16px 16px 0;
+	}
 }
 
 .fp-filters,

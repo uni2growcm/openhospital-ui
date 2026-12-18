@@ -621,7 +621,8 @@
 			"actions": "Acciones",
 			"weeks_short": "s",
 			"days_short": "d",
-			"total_pregnancies": "Total de embarazos"
+			"total_pregnancies": "Total de embarazos",
+			"more_actions": "More actions"
 		},
 		"actions": {
 			"view": "Ver embarazo",
@@ -686,7 +687,7 @@
 			"select_or_create": "Seleccione un registro o cree uno nuevo de planificación familiar.",
 			"loading": "Cargando registros de planificación familiar…",
 			"new_record": "Nuevo registro",
-			"edit_record": "Editar registro",
+			"edit_record": "Edit family planning",
 			"new_visit": "Nueva visita",
 			"edit_visit": "Editar visita",
 			"change_method": "Cambiar método",
@@ -705,7 +706,12 @@
 			"cancel": "Cancelar",
 			"save": "Guardar",
 			"saving": "Guardando…",
-			"delete": "Eliminar"
+			"delete": "Eliminar",
+			"next_appointment_before_visit": "Next appointment date cannot be before the visit date.",
+			"confirm_save": "Are you sure you want to save these changes?",
+			"confirm_cancel": "Are you sure you want to cancel? Unsaved changes will be lost.",
+			"saved_title": "Saved",
+			"saved_success": "Changes have been saved successfully!"
 		},
 		"new_fp_record": "Nuevo registro de planificación familiar",
 		"form": {
@@ -754,7 +760,10 @@
 			"save_and_add_first_visit": "Guardar y añadir primera visita",
 			"lmp_future_error": "La fecha de última menstruación (FUM) no puede estar en el futuro.",
 			"cancel_title": "Cancelar",
-			"cancel_confirm": "¿Está seguro de que desea cancelar? Los cambios no guardados se perderán."
+			"cancel_confirm": "¿Está seguro de que desea cancelar? Los cambios no guardados se perderán.",
+			"save_confirm": "Are you sure you want to save this pregnancy?",
+			"saved_title": "Pregnancy saved",
+			"saved_success": "The pregnancy has been saved successfully!"
 		},
 		"details": {
 			"subtitle": "Embarazo #{{id}} · Código {{code}} · {{age}} años · registrado {{date}}",

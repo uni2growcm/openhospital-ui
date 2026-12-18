@@ -1483,7 +1483,8 @@
 			"actions": "Actions",
 			"weeks_short": "w",
 			"days_short": "d",
-			"total_pregnancies": "Total pregnancies"
+			"total_pregnancies": "Total pregnancies",
+			"more_actions": "More actions"
 		},
 		"actions": {
 			"view": "View pregnancy",
@@ -1542,7 +1543,10 @@
 			"save_and_add_first_visit": "Save and add first visit",
 			"lmp_future_error": "Last menstrual period (LMP) cannot be in the future.",
 			"cancel_title": "Cancel",
-			"cancel_confirm": "Are you sure you want to cancel? Unsaved changes will be lost."
+			"cancel_confirm": "Are you sure you want to cancel? Unsaved changes will be lost.",
+			"save_confirm": "Are you sure you want to save this pregnancy?",
+			"saved_title": "Pregnancy saved",
+			"saved_success": "The pregnancy has been saved successfully!"
 		},
 		"fp": {
 			"title": "Family planning",
@@ -1597,7 +1601,7 @@
 			"select_or_create": "Select a record or create a new family planning record.",
 			"loading": "Loading family planning records…",
 			"new_record": "New FP",
-			"edit_record": "Edit record",
+			"edit_record": "Edit family planning",
 			"new_visit": "New visit",
 			"edit_visit": "Edit visit",
 			"change_method": "Change method",
@@ -1616,7 +1620,12 @@
 			"cancel": "Cancel",
 			"save": "Save",
 			"saving": "Saving…",
-			"delete": "Delete"
+			"delete": "Delete",
+			"next_appointment_before_visit": "Next appointment date cannot be before the visit date.",
+			"confirm_save": "Are you sure you want to save these changes?",
+			"confirm_cancel": "Are you sure you want to cancel? Unsaved changes will be lost.",
+			"saved_title": "Saved",
+			"saved_success": "Changes have been saved successfully!"
 		},
 		"details": {
 			"subtitle": "Pregnancy #{{id}} · Code {{code}} · {{age}} years · registered {{date}}",

@@ -244,7 +244,8 @@
 			"actions": "Akce",
 			"weeks_short": "t",
 			"days_short": "d",
-			"total_pregnancies": "Celkem těhotenství"
+			"total_pregnancies": "Celkem těhotenství",
+			"more_actions": "More actions"
 		},
 		"actions": {
 			"view": "Zobrazit těhotenství",
@@ -303,7 +304,10 @@
 			"save_and_add_first_visit": "Uložit a přidat první návštěvu",
 			"lmp_future_error": "Datum poslední menstruace nemůže být v budoucnosti.",
 			"cancel_title": "Zrušit",
-			"cancel_confirm": "Opravdu chcete zrušit? Neuložené změny budou ztraceny."
+			"cancel_confirm": "Opravdu chcete zrušit? Neuložené změny budou ztraceny.",
+			"save_confirm": "Are you sure you want to save this pregnancy?",
+			"saved_title": "Pregnancy saved",
+			"saved_success": "The pregnancy has been saved successfully!"
 		},
 		"fp": {
 			"title": "Plánované rodičovství",
@@ -358,7 +362,7 @@
 			"select_or_create": "Vyberte záznam nebo vytvořte nový záznam plánovaného rodičovství.",
 			"loading": "Načítání záznamů plánovaného rodičovství…",
 			"new_record": "Nový záznam",
-			"edit_record": "Upravit záznam",
+			"edit_record": "Edit family planning",
 			"new_visit": "Nová návštěva",
 			"edit_visit": "Upravit návštěvu",
 			"change_method": "Změnit metodu",
@@ -377,7 +381,12 @@
 			"cancel": "Zrušit",
 			"save": "Uložit",
 			"saving": "Ukládání…",
-			"delete": "Smazat"
+			"delete": "Smazat",
+			"next_appointment_before_visit": "Next appointment date cannot be before the visit date.",
+			"confirm_save": "Are you sure you want to save these changes?",
+			"confirm_cancel": "Are you sure you want to cancel? Unsaved changes will be lost.",
+			"saved_title": "Saved",
+			"saved_success": "Changes have been saved successfully!"
 		},
 		"details": {
 			"subtitle": "Těhotenství #{{id}} · Kód {{code}} · {{age}} let · registrováno {{date}}",
