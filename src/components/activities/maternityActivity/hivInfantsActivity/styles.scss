@@ -155,19 +155,8 @@
 }
 
 .hiv-modal__fields {
-	> .hiv-follow-up-start {
-		grid-column: 1;
-		order: 1;
-	}
-
-	> .hiv-follow-up-end {
-		grid-column: 2;
-		order: 2;
-	}
-
 	> .hiv-field--status {
 		grid-column: 1 / -1;
-		order: 3;
 	}
 }
 

@@ -82,6 +82,7 @@ const Table: FunctionComponent<IProps> = ({
 	actionLabel,
 	labels,
 	renderCustomActions,
+	customActionsPosition = 'start',
 	hideHeader = false,
 	hidePaginator = false,
 	serverPagination,
@@ -315,7 +316,7 @@ const Table: FunctionComponent<IProps> = ({
 					size="small"
 					style={{ minWidth: 125 }}
 				>
-					{renderCustomActions?.(row)}
+					{customActionsPosition === 'start' && renderCustomActions?.(row)}
 					{onView && (displayRowAction ? displayRowAction(row, 'view') : true)
 						? renderIcon('view', row)
 						: ''}
@@ -350,6 +351,7 @@ const Table: FunctionComponent<IProps> = ({
 					(displayRowAction ? displayRowAction(row, 'softDelete') : true)
 						? renderIcon('softDelete', row)
 						: ''}
+					{customActionsPosition === 'end' && renderCustomActions?.(row)}
 				</TableCell>
 			);
 		}

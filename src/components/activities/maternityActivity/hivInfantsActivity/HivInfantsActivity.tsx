@@ -7,7 +7,14 @@ import MoreVertIcon from '@mui/icons-material/MoreVert';
 import PrintOutlinedIcon from '@mui/icons-material/PrintOutlined';
 import ScienceOutlinedIcon from '@mui/icons-material/ScienceOutlined';
 import SearchIcon from '@mui/icons-material/Search';
-import { Collapse, IconButton, Menu, MenuItem } from '@mui/material';
+import {
+	Collapse,
+	IconButton,
+	ListItemIcon,
+	ListItemText,
+	Menu,
+	MenuItem,
+} from '@mui/material';
 import { format } from 'date-fns';
 import {
 	type FormEvent,
@@ -221,6 +228,7 @@ export const HivInfantsActivity = () => {
 	const [loading, setLoading] = useState(true);
 	const [saving, setSaving] = useState(false);
 	const [error, setError] = useState('');
+	const [modalError, setModalError] = useState('');
 	const [modal, setModal] = useState<ModalState>(null);
 	const [confirmSave, setConfirmSave] = useState(false);
 	const [actionMenu, setActionMenu] = useState<{
@@ -295,6 +303,11 @@ export const HivInfantsActivity = () => {
 		void loadInfants(reset, 0);
 	};
 
+	const closeModal = () => {
+		setModal(null);
+		setModalError('');
+	};
+
 	const openModal = (nextModal: ModalState) => {
 		setForm(emptyForm());
 		setSelectedInfant(undefined);
@@ -324,7 +337,7 @@ export const HivInfantsActivity = () => {
 			}));
 		}
 		setModal(nextModal);
-		setError('');
+		setModalError('');
 	};
 
 	const saveModal = async () => {
@@ -332,11 +345,11 @@ export const HivInfantsActivity = () => {
 			return;
 		}
 		setSaving(true);
-		setError('');
+		setModalError('');
 		try {
 			if (modal.kind === 'enrol') {
 				if (!form.patientCode) {
-					setError(t('maternity.hiv.patient_required'));
+					setModalError(t('maternity.hiv.patient_required'));
 					return;
 				}
 				const firstVisit: HIVVisitRequestDTO | undefined =
@@ -364,7 +377,7 @@ export const HivInfantsActivity = () => {
 				await firstValueFrom(
 					wrapper(() => api.createHivInfant({ hIVInfantRequestDTO: request })),
 				);
-				setModal(null);
+				closeModal();
 				await loadInfants(filters, 0);
 			} else if (modal.kind === 'edit-infant') {
 				const infant = modal.infant;
@@ -389,7 +402,7 @@ export const HivInfantsActivity = () => {
 						}),
 					),
 				);
-				setModal(null);
+				closeModal();
 				await loadInfants(filters, page);
 			} else if (modal.kind === 'new-visit') {
 				const request: HIVVisitRequestDTO = {
@@ -406,11 +419,11 @@ export const HivInfantsActivity = () => {
 						}),
 					),
 				);
-				setModal(null);
+				closeModal();
 				await loadInfants(filters, page);
 			}
 		} catch (requestError) {
-			setError(errorText(requestError, t));
+			setModalError(errorText(requestError, t));
 		} finally {
 			setSaving(false);
 		}
@@ -423,19 +436,28 @@ export const HivInfantsActivity = () => {
 		const infantPatientCode = Number(form.patientCode);
 		const parentCode = Number(form.motherCode);
 		if (modal.kind === 'enrol' && !form.patientCode) {
-			setError(t('maternity.hiv.patient_required'));
+			setModalError(t('maternity.hiv.patient_required'));
 			return;
 		}
 		if (modal.kind !== 'new-visit' && !form.motherCode) {
-			setError(t('maternity.hiv.parent_required'));
+			setModalError(t('maternity.hiv.parent_required'));
 			return;
 		}
 		if (modal.kind !== 'new-visit' && infantPatientCode === parentCode) {
-			setError(t('maternity.hiv.parent_same_as_patient'));
+			setModalError(t('maternity.hiv.parent_same_as_patient'));
 			return;
 		}
 		if (modal.kind !== 'new-visit' && form.registrationDate > todayIso) {
-			setError(t('maternity.hiv.registration_future_error'));
+			setModalError(t('maternity.hiv.registration_future_error'));
+			return;
+		}
+		if (
+			modal.kind !== 'new-visit' &&
+			form.followUpEndDate &&
+			form.followUpStartDate &&
+			form.followUpEndDate < form.followUpStartDate
+		) {
+			setModalError(t('maternity.hiv.follow_up_dates_error'));
 			return;
 		}
 		if (form.gestationalAge.trim() !== '') {
@@ -445,7 +467,7 @@ export const HivInfantsActivity = () => {
 				gestationalAge < 0 ||
 				gestationalAge > 42
 			) {
-				setError(t('maternity.hiv.gestational_age_error'));
+				setModalError(t('maternity.hiv.gestational_age_error'));
 				return;
 			}
 		}
@@ -454,11 +476,11 @@ export const HivInfantsActivity = () => {
 				form.nextAppointmentDate &&
 				form.nextAppointmentDate <= form.visitDate
 			) {
-				setError(t('maternity.hiv.next_visit_after_visit_error'));
+				setModalError(t('maternity.hiv.next_visit_after_visit_error'));
 				return;
 			}
 		}
-		setError('');
+		setModalError('');
 		setConfirmSave(true);
 	};
 
@@ -757,6 +779,7 @@ export const HivInfantsActivity = () => {
 								}
 								onPrint={() => window.print()}
 								onDelete={deleteRecord}
+								customActionsPosition="end"
 								renderCustomActions={(row) => (
 									<>
 										<IconButton
@@ -772,21 +795,30 @@ export const HivInfantsActivity = () => {
 										</IconButton>
 										<Menu
 											anchorEl={actionMenu?.anchor}
-							open={actionMenu?.row?.infantId === row.infantId}
+											open={actionMenu?.row?.infantId === row.infantId}
 											onClose={() => setActionMenu(null)}
+											anchorOrigin={{ vertical: 'bottom', horizontal: 'right' }}
+											transformOrigin={{ vertical: 'top', horizontal: 'right' }}
 										>
 											<MenuItem
-								data-cy="hiv-schedule-visit-action"
+												data-cy="hiv-schedule-visit-action"
 												onClick={() => {
 													openModal({ kind: 'new-visit', infant: row.infant });
 													setActionMenu(null);
 												}}
 											>
-												<EventNoteOutlinedIcon fontSize="small" />{' '}
-												{t('maternity.hiv.schedule_visit')}
+												<ListItemIcon>
+													<EventNoteOutlinedIcon
+														fontSize="small"
+														color="primary"
+													/>
+												</ListItemIcon>
+												<ListItemText>
+													{t('maternity.hiv.schedule_visit')}
+												</ListItemText>
 											</MenuItem>
 											<MenuItem
-								data-cy="hiv-therapy-action"
+												data-cy="hiv-therapy-action"
 												disabled={!row.patientCode}
 												onClick={() => {
 													if (row.patientCode)
@@ -794,28 +826,44 @@ export const HivInfantsActivity = () => {
 													setActionMenu(null);
 												}}
 											>
-												<MedicalServicesOutlinedIcon fontSize="small" />{' '}
-												{t('maternity.hiv.therapy')}
+												<ListItemIcon>
+													<MedicalServicesOutlinedIcon
+														fontSize="small"
+														color="primary"
+													/>
+												</ListItemIcon>
+												<ListItemText>
+													{t('maternity.hiv.therapy')}
+												</ListItemText>
 											</MenuItem>
 											<MenuItem
-								data-cy="hiv-lab-action"
+												data-cy="hiv-lab-action"
 												onClick={() => {
 													navigate(PATHS.laboratory);
 													setActionMenu(null);
 												}}
 											>
-												<ScienceOutlinedIcon fontSize="small" />{' '}
-												{t('maternity.hiv.laboratory')}
+												<ListItemIcon>
+													<ScienceOutlinedIcon
+														fontSize="small"
+														color="primary"
+													/>
+												</ListItemIcon>
+												<ListItemText>
+													{t('maternity.hiv.laboratory')}
+												</ListItemText>
 											</MenuItem>
 											<MenuItem
-								data-cy="hiv-report-action"
+												data-cy="hiv-report-action"
 												onClick={() => {
 													window.print();
 													setActionMenu(null);
 												}}
 											>
-												<PrintOutlinedIcon fontSize="small" />{' '}
-												{t('maternity.hiv.report')}
+												<ListItemIcon>
+													<PrintOutlinedIcon fontSize="small" color="primary" />
+												</ListItemIcon>
+												<ListItemText>{t('maternity.hiv.report')}</ListItemText>
 											</MenuItem>
 										</Menu>
 									</>
@@ -872,7 +920,7 @@ export const HivInfantsActivity = () => {
 								<button
 									className="hiv-modal__close"
 									type="button"
-									onClick={() => setModal(null)}
+									onClick={closeModal}
 									aria-label={t('common.close')}
 								>
 									×
@@ -889,8 +937,8 @@ export const HivInfantsActivity = () => {
 											fieldValue={Number(form.patientCode) || 0}
 											initialValue={selectedInfant}
 											label={`${t('maternity.hiv.patient')} *`}
-											isValid={Boolean(error && !form.patientCode)}
-											errorText={!form.patientCode ? error : ''}
+											isValid={Boolean(modalError && !form.patientCode)}
+											errorText={!form.patientCode ? modalError : ''}
 											onBlur={(_event, patient: PatientDTO) => {
 												if (patient.code) {
 													setSelectedInfant(patient);
@@ -906,7 +954,7 @@ export const HivInfantsActivity = () => {
 													...current,
 													patientCode: String(patient?.code ?? ''),
 												}));
-												setError('');
+												setModalError('');
 											}}
 										/>
 									</div>
@@ -1038,6 +1086,20 @@ export const HivInfantsActivity = () => {
 												required
 											/>
 										</label>
+										<label className="hiv-field hiv-follow-up-end">
+											<span>{t('maternity.hiv.follow_up_to')}</span>
+											<input
+												placeholder=" "
+												type="date"
+												value={form.followUpEndDate}
+												onChange={(event) =>
+													setForm((current) => ({
+														...current,
+														followUpEndDate: event.target.value,
+													}))
+												}
+											/>
+										</label>
 										<label className="hiv-field hiv-field--status">
 											<span>
 												{t('maternity.hiv.status')} <b>*</b>
@@ -1058,20 +1120,6 @@ export const HivInfantsActivity = () => {
 													</option>
 												))}
 											</select>
-										</label>
-										<label className="hiv-field hiv-follow-up-end">
-											<span>{t('maternity.hiv.follow_up_to')}</span>
-											<input
-												placeholder=" "
-												type="date"
-												value={form.followUpEndDate}
-												onChange={(event) =>
-													setForm((current) => ({
-														...current,
-														followUpEndDate: event.target.value,
-													}))
-												}
-											/>
 										</label>
 										<label className="hiv-field hiv-field--full">
 											<span>{t('maternity.hiv.notes')}</span>
@@ -1240,15 +1288,21 @@ export const HivInfantsActivity = () => {
 										)}
 									</div>
 								)}
-								{error && (
-									<p className="hiv-form-error hiv-field--full">{error}</p>
+								{modalError && (
+									<p
+										className="hiv-form-error hiv-field--full"
+										role="alert"
+										data-cy="hiv-modal-error"
+									>
+										{modalError}
+									</p>
 								)}
 							</div>
 							<div className="hiv-modal__actions">
 								<button
 									className="hiv-button"
 									type="button"
-									onClick={() => setModal(null)}
+									onClick={closeModal}
 								>
 									{t('common.cancel')}
 								</button>

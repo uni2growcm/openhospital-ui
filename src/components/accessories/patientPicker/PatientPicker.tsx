@@ -268,7 +268,13 @@ const PatientPicker: FC<IProps> = ({
 				</AppBar>
 				<DialogContent>
 					<div className="patientSearch">
-						<form className="patientSearchForm" onSubmit={formik.handleSubmit}>
+						<form
+							className="patientSearchForm"
+							onSubmit={(event) => {
+								event.stopPropagation();
+								formik.handleSubmit(event);
+							}}
+						>
 							<div className="row start-sm center-xs">
 								<div className="patientSearchForm__item">
 									<TextField

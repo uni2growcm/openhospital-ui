@@ -18,12 +18,33 @@ describe('HIV Infant Follow-up Activity', () => {
 		);
 		cy.dataCy('hiv-infants-table').find('tbody tr').should('have.length', 3);
 		cy.dataCy('hiv-infants-table').should('contain.text', 'Ayo Mensah');
+		cy.dataCy('hiv-infants-table')
+			.find('tbody tr')
+			.first()
+			.find('td')
+			.last()
+			.find('button')
+			.last()
+			.should('have.attr', 'data-cy', 'hiv-actions-menu');
 		cy.dataCy('hiv-actions-menu').first().click();
-		cy.dataCy('hiv-schedule-visit-action').should('be.visible');
-		cy.dataCy('hiv-therapy-action').should('be.visible');
-		cy.dataCy('hiv-lab-action').should('be.visible');
-		cy.dataCy('hiv-report-action').should('be.visible');
-		cy.get('body').click(10, 10);
+		cy.dataCy('hiv-schedule-visit-action')
+			.should('be.visible')
+			.find('svg')
+			.should('have.css', 'color', 'rgb(252, 24, 18)');
+		cy.dataCy('hiv-therapy-action')
+			.should('be.visible')
+			.find('svg')
+			.should('have.css', 'color', 'rgb(252, 24, 18)');
+		cy.dataCy('hiv-lab-action')
+			.should('be.visible')
+			.find('svg')
+			.should('have.css', 'color', 'rgb(252, 24, 18)');
+		cy.dataCy('hiv-report-action')
+			.should('be.visible')
+			.find('svg')
+			.should('have.css', 'color', 'rgb(252, 24, 18)');
+		cy.get('body').type('{esc}');
+		cy.dataCy('hiv-schedule-visit-action').should('not.exist');
 		cy.dataCy('table-view-action').first().should('be.visible');
 		cy.dataCy('table-edit-action').first().should('be.visible');
 		cy.dataCy('table-delete-action').first().should('be.visible');
@@ -72,7 +93,7 @@ describe('HIV Infant Follow-up Activity', () => {
 		cy.dataCy('hiv-visit-modal')
 			.contains('label', 'Next visit date')
 			.find('input')
-			.type('2027-02-01');
+			.type('2028-02-01');
 		cy.dataCy('hiv-visit-modal')
 			.contains('label', 'Notes')
 			.find('textarea')
@@ -104,7 +125,7 @@ describe('HIV Infant Follow-up Activity', () => {
 		cy.dataCy('hiv-infant-modal')
 			.contains('label', 'Next visit date')
 			.find('input')
-			.type('2027-03-10');
+			.type('2028-03-10');
 		cy.dataCy('hiv-infant-modal')
 			.contains('label', 'Notes')
 			.find('textarea')
@@ -115,10 +136,24 @@ describe('HIV Infant Follow-up Activity', () => {
 		cy.dataCy('hiv-infant-modal').should('not.exist');
 	});
 
-	it('enrols an eligible infant with a parent picker and an initial visit', () => {
+	it('enrols an eligible infant with a parent picker, validates follow-up dates only in the form, and adds an initial visit', () => {
 		cy.authenticate('/maternity/hiv-infants');
 		cy.dataCy('enrol-infant-button').click();
 		cy.dataCy('hiv-infant-modal').should('be.visible');
+
+		cy.dataCy('hiv-infant-modal')
+			.find('.hiv-modal__fields > *')
+			.then(($fields) => {
+				const texts = [...$fields].map((el) => el.textContent ?? '');
+				const statusIndex = texts.findIndex((text) => text.includes('Status'));
+				const notesIndex = texts.findIndex((text) => text.includes('Notes'));
+				const firstVisitIndex = texts.findIndex((text) =>
+					text.includes('Record a first visit now'),
+				);
+				expect(notesIndex).to.be.greaterThan(statusIndex);
+				expect(notesIndex).to.equal(firstVisitIndex - 1);
+				expect(firstVisitIndex).to.equal(texts.length - 1);
+			});
 
 		cy.dataCy('hiv-patient-picker').find('#patient_search').click();
 		cy.get('#patient_search-dialog').should('be.visible');
@@ -127,7 +162,7 @@ describe('HIV Infant Follow-up Activity', () => {
 			.type('Zuri');
 		cy.get('#patient_search-dialog').find('button[type="submit"]').click();
 		cy.get('#patient_search-dialog')
-			.dataCy('patient-search-item')
+			.find('[data-cy="patient-search-item"]')
 			.contains('Zuri Okafor')
 			.click();
 
@@ -143,9 +178,28 @@ describe('HIV Infant Follow-up Activity', () => {
 			.find('button[type="submit"]')
 			.click();
 		cy.get('#patient_search_parent-dialog')
-			.dataCy('patient-search-item')
-			.first()
+			.find('[data-cy="patient-search-item"]')
+			.contains('Antonio Carlos')
 			.click();
+
+		cy.dataCy('hiv-infant-modal')
+			.find('.hiv-follow-up-start input')
+			.clear()
+			.type('2026-06-10');
+		cy.dataCy('hiv-infant-modal')
+			.find('.hiv-follow-up-end input')
+			.clear()
+			.type('2026-06-01');
+		cy.dataCy('hiv-infant-modal').contains('button', 'Save').click();
+		cy.dataCy('hiv-modal-error')
+			.should('be.visible')
+			.and(
+				'contain.text',
+				'The follow-up end date cannot be before the start date.',
+			);
+		cy.get('.hiv-error').should('not.exist');
+
+		cy.dataCy('hiv-infant-modal').find('.hiv-follow-up-end input').clear();
 
 		cy.dataCy('hiv-infant-modal')
 			.contains('label', 'Record a first visit now')

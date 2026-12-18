@@ -24,11 +24,11 @@ import {
 import { customConfiguration } from '~/libraries/apiUtils/configuration';
 import { wrapper } from '~/libraries/apiUtils/wrapper';
 import { useAppSelector } from '~/libraries/hooks/redux';
+import warningIcon from '../../../../assets/warning-icon.png';
 import AppHeader from '../../../accessories/appHeader/AppHeader';
 import ConfirmationDialog from '../../../accessories/confirmationDialog/ConfirmationDialog';
 import Footer from '../../../accessories/footer/Footer';
 import Table from '../../../accessories/table/Table';
-import warningIcon from '../../../../assets/warning-icon.png';
 import { MaternityRegisterHeader } from '../registerActivity/MaternityRegisterActivity';
 import './styles.scss';
 
@@ -93,7 +93,10 @@ const errorText = (error: unknown, translate?: (key: string) => string) => {
 			return translate?.(message) ?? message;
 		}
 	}
-	return translate?.('maternity.hiv.request_error') ?? 'The request could not be completed. Please try again.';
+	return (
+		translate?.('maternity.hiv.request_error') ??
+		'The request could not be completed. Please try again.'
+	);
 };
 
 export const HivInfantVisitsActivity = () => {
@@ -122,6 +125,7 @@ export const HivInfantVisitsActivity = () => {
 	const [loading, setLoading] = useState(true);
 	const [saving, setSaving] = useState(false);
 	const [error, setError] = useState('');
+	const [modalError, setModalError] = useState('');
 	const [modal, setModal] = useState<VisitModal | null>(null);
 	const [confirmSave, setConfirmSave] = useState(false);
 	const [form, setForm] = useState<VisitForm>({
@@ -187,6 +191,11 @@ export const HivInfantVisitsActivity = () => {
 		void loadVisits(emptyVisitFilters(), 0);
 	}, [loadVisits]);
 
+	const closeModal = () => {
+		setModal(null);
+		setModalError('');
+	};
+
 	const openModal = (kind: VisitModal['kind'], visit?: HIVVisitDTO) => {
 		if (kind === 'new') {
 			setForm({
@@ -205,7 +214,7 @@ export const HivInfantVisitsActivity = () => {
 			});
 			setModal({ kind: 'edit', visit });
 		}
-		setError('');
+		setModalError('');
 	};
 
 	const saveModal = async () => {
@@ -213,7 +222,7 @@ export const HivInfantVisitsActivity = () => {
 			return;
 		}
 		setSaving(true);
-		setError('');
+		setModalError('');
 		try {
 			const request: HIVVisitRequestDTO = {
 				visitDate: `${form.visitDate}T00:00:00`,
@@ -231,7 +240,7 @@ export const HivInfantVisitsActivity = () => {
 						}),
 					),
 				);
-				setModal(null);
+				closeModal();
 				await loadVisits(appliedFilters, 0);
 			} else if (modal.visit.id) {
 				await firstValueFrom(
@@ -243,11 +252,11 @@ export const HivInfantVisitsActivity = () => {
 						}),
 					),
 				);
-				setModal(null);
+				closeModal();
 				await loadVisits(appliedFilters, page);
 			}
 		} catch (requestError) {
-			setError(errorText(requestError, t));
+			setModalError(errorText(requestError, t));
 		} finally {
 			setSaving(false);
 		}
@@ -256,11 +265,14 @@ export const HivInfantVisitsActivity = () => {
 	const submitModal = (event: FormEvent<HTMLFormElement>) => {
 		event.preventDefault();
 		if (!modal) return;
-		if (form.nextAppointmentDate && form.nextAppointmentDate <= form.visitDate) {
-			setError(t('maternity.hiv.next_visit_after_visit_error'));
+		if (
+			form.nextAppointmentDate &&
+			form.nextAppointmentDate <= form.visitDate
+		) {
+			setModalError(t('maternity.hiv.next_visit_after_visit_error'));
 			return;
 		}
-		setError('');
+		setModalError('');
 		setConfirmSave(true);
 	};
 
@@ -406,7 +418,8 @@ export const HivInfantVisitsActivity = () => {
 								>
 									<label className="hiv-field">
 										<span>{t('maternity.hiv.visit_from')}</span>
-										<input placeholder=" "
+										<input
+											placeholder=" "
 											type="date"
 											data-cy="hiv-visits-filter-from"
 											value={visitFilters.dateFrom}
@@ -420,7 +433,8 @@ export const HivInfantVisitsActivity = () => {
 									</label>
 									<label className="hiv-field">
 										<span>{t('maternity.hiv.visit_to')}</span>
-										<input placeholder=" "
+										<input
+											placeholder=" "
 											type="date"
 											data-cy="hiv-visits-filter-to"
 											value={visitFilters.dateTo}
@@ -567,7 +581,7 @@ export const HivInfantVisitsActivity = () => {
 								<button
 									className="hiv-modal__close"
 									type="button"
-									onClick={() => setModal(null)}
+									onClick={closeModal}
 									aria-label={t('common.close')}
 								>
 									×
@@ -576,7 +590,8 @@ export const HivInfantVisitsActivity = () => {
 							<div className="hiv-modal__fields">
 								<label className="hiv-field">
 									<span>{t('maternity.hiv.visit_date')}</span>
-									<input placeholder=" "
+									<input
+										placeholder=" "
 										type="date"
 										value={form.visitDate}
 										onChange={(event) =>
@@ -609,7 +624,8 @@ export const HivInfantVisitsActivity = () => {
 								</label>
 								<label className="hiv-field hiv-field--full">
 									<span>{t('maternity.hiv.next_visit_date')}</span>
-									<input placeholder=" "
+									<input
+										placeholder=" "
 										type="date"
 										value={form.nextAppointmentDate}
 										onChange={(event) =>
@@ -622,7 +638,8 @@ export const HivInfantVisitsActivity = () => {
 								</label>
 								<label className="hiv-field hiv-field--full">
 									<span>{t('maternity.hiv.notes')}</span>
-									<textarea placeholder=" "
+									<textarea
+										placeholder=" "
 										value={form.notes}
 										onChange={(event) =>
 											setForm((current) => ({
@@ -633,15 +650,21 @@ export const HivInfantVisitsActivity = () => {
 										rows={3}
 									/>
 								</label>
-								{error && (
-									<p className="hiv-form-error hiv-field--full">{error}</p>
+								{modalError && (
+									<p
+										className="hiv-form-error hiv-field--full"
+										role="alert"
+										data-cy="hiv-visit-modal-error"
+									>
+										{modalError}
+									</p>
 								)}
 							</div>
 							<div className="hiv-modal__actions">
 								<button
 									className="hiv-button"
 									type="button"
-									onClick={() => setModal(null)}
+									onClick={closeModal}
 								>
 									{t('common.cancel')}
 								</button>

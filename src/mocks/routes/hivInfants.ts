@@ -158,10 +158,20 @@ export const hivInfantsRoutes = (server: PollyServer) => {
 				return;
 			}
 
+			if (
+				body.followUpEndDate &&
+				body.followUpStartDate &&
+				body.followUpEndDate < body.followUpStartDate
+			) {
+				res
+					.status(400)
+					.json({ message: 'maternity.hiv.follow_up_dates_error' });
+				return;
+			}
 			const created: HIVInfantDTO = {
 				id: nextInfantId++,
 				patient: candidate.patient,
-								mother: resolvePatient(body.motherCode),
+				mother: resolvePatient(body.motherCode),
 				status: body.status ?? HIVInfantStatus.Active,
 				feedingType: body.feedingType,
 				registrationDate: body.registrationDate,
@@ -191,6 +201,16 @@ export const hivInfantsRoutes = (server: PollyServer) => {
 			const infant = infants.find((item) => item.id === id);
 			if (!infant) {
 				res.status(404).json({ message: 'HIV infant not found.' });
+				return;
+			}
+			if (
+				body.followUpEndDate &&
+				body.followUpStartDate &&
+				body.followUpEndDate < body.followUpStartDate
+			) {
+				res
+					.status(400)
+					.json({ message: 'maternity.hiv.follow_up_dates_error' });
 				return;
 			}
 			infant.mother = resolvePatient(body.motherCode);
