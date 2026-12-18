@@ -621,7 +621,8 @@
 			"actions": "Vitendo",
 			"weeks_short": "w",
 			"days_short": "s",
-			"total_pregnancies": "Jumla ya ujauzito"
+			"total_pregnancies": "Jumla ya ujauzito",
+			"more_actions": "More actions"
 		},
 		"actions": {
 			"view": "Tazama ujauzito",
@@ -791,7 +792,7 @@
 			"select_or_create": "Chagua rekodi au unda rekodi mpya ya uzazi wa mpango.",
 			"loading": "Inapakia rekodi za uzazi wa mpango…",
 			"new_record": "Rekodi mpya",
-			"edit_record": "Hariri rekodi",
+			"edit_record": "Edit family planning",
 			"new_visit": "Ziara mpya",
 			"edit_visit": "Hariri ziara",
 			"change_method": "Badilisha njia",
@@ -810,7 +811,12 @@
 			"cancel": "Ghairi",
 			"save": "Hifadhi",
 			"saving": "Inahifadhi…",
-			"delete": "Futa"
+			"delete": "Futa",
+			"next_appointment_before_visit": "Next appointment date cannot be before the visit date.",
+			"confirm_save": "Are you sure you want to save these changes?",
+			"confirm_cancel": "Are you sure you want to cancel? Unsaved changes will be lost.",
+			"saved_title": "Saved",
+			"saved_success": "Changes have been saved successfully!"
 		},
 		"new_fp_record": "Rekodi mpya ya uzazi wa mpango",
 		"form": {
@@ -859,7 +865,10 @@
 			"save_and_add_first_visit": "Hifadhi na ongeza ziara ya kwanza",
 			"lmp_future_error": "Tarehe ya hedhi ya mwisho haiwezi kuwa ya baadaye.",
 			"cancel_title": "Ghairi",
-			"cancel_confirm": "Una uhakika unataka kughairi? Mabadiliko ambayo hayajahifadhiwa yatapotea."
+			"cancel_confirm": "Una uhakika unataka kughairi? Mabadiliko ambayo hayajahifadhiwa yatapotea.",
+			"save_confirm": "Are you sure you want to save this pregnancy?",
+			"saved_title": "Pregnancy saved",
+			"saved_success": "The pregnancy has been saved successfully!"
 		},
 		"details": {
 			"subtitle": "Ujauzito #{{id}} · Msimbo {{code}} · miaka {{age}} · umesajiliwa {{date}}",

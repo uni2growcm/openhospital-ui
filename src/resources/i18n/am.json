@@ -1380,7 +1380,8 @@
 			"actions": "ድርጊቶች",
 			"weeks_short": "ሳ",
 			"days_short": "ቀ",
-			"total_pregnancies": "ጠቅላላ እርግዝናዎች"
+			"total_pregnancies": "ጠቅላላ እርግዝናዎች",
+			"more_actions": "More actions"
 		},
 		"actions": {
 			"view": "እርግዝናን ይመልከቱ",
@@ -1544,7 +1545,10 @@
 			"save_and_add_first_visit": "አስቀምጥ እና የመጀመሪያ ጉብኝት ጨምር",
 			"lmp_future_error": "የመጨረሻ የወር አበባ ቀን ከዛሬ በኋላ ሊሆን አይችልም።",
 			"cancel_title": "ሰርዝ",
-			"cancel_confirm": "እርግጠኛ ነዎት መሰረዝ ይፈልጋሉ? ያልተቀመጡ ለውጦች ይጠፋሉ።"
+			"cancel_confirm": "እርግጠኛ ነዎት መሰረዝ ይፈልጋሉ? ያልተቀመጡ ለውጦች ይጠፋሉ።",
+			"save_confirm": "Are you sure you want to save this pregnancy?",
+			"saved_title": "Pregnancy saved",
+			"saved_success": "The pregnancy has been saved successfully!"
 		},
 		"fp": {
 			"title": "የቤተሰብ ምጣኔ",
@@ -1599,7 +1603,7 @@
 			"select_or_create": "መዝገብ ይምረጡ ወይም አዲስ የቤተሰብ ምጣኔ መዝገብ ይፍጠሩ።",
 			"loading": "የቤተሰብ ምጣኔ መዝገቦችን በመጫን ላይ…",
 			"new_record": "አዲስ የቤተሰብ ምጣኔ",
-			"edit_record": "መዝገብ አርትዕ",
+			"edit_record": "Edit family planning",
 			"new_visit": "አዲስ ጉብኝት",
 			"edit_visit": "ጉብኝት አርትዕ",
 			"change_method": "ዘዴ ቀይር",
@@ -1618,7 +1622,12 @@
 			"cancel": "ይቅር",
 			"save": "አስቀምጥ",
 			"saving": "በማስቀመጥ ላይ…",
-			"delete": "ሰርዝ"
+			"delete": "ሰርዝ",
+			"next_appointment_before_visit": "Next appointment date cannot be before the visit date.",
+			"confirm_save": "Are you sure you want to save these changes?",
+			"confirm_cancel": "Are you sure you want to cancel? Unsaved changes will be lost.",
+			"saved_title": "Saved",
+			"saved_success": "Changes have been saved successfully!"
 		},
 		"details": {
 			"subtitle": "እርግዝና #{{id}} · ኮድ {{code}} · {{age}} ዓመት · የተመዘገበ {{date}}",

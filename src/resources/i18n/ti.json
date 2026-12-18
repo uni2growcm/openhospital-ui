@@ -1380,7 +1380,8 @@
 			"actions": "ተግባራት",
 			"weeks_short": "ሰ",
 			"days_short": "መ",
-			"total_pregnancies": "ጠቕላላ ጥንስታት"
+			"total_pregnancies": "ጠቕላላ ጥንስታት",
+			"more_actions": "More actions"
 		},
 		"actions": {
 			"view": "ጥንሲ ርአ",
@@ -1544,7 +1545,10 @@
 			"save_and_add_first_visit": "ዕቀብን ቀዳማይ ምብጻሕ ወስኽን",
 			"lmp_future_error": "ዕለት ናይ መወዳእታ ጽግያት ኣብ መጻኢ ክኸውን ኣይክእልን።",
 			"cancel_title": "ሰርዝ",
-			"cancel_confirm": "ክትስርዝ ከም እትደሊ ርግጸኛ ዲኻ? ዘይተዓቀበ ለውጥታት ክጠፍእ እዩ።"
+			"cancel_confirm": "ክትስርዝ ከም እትደሊ ርግጸኛ ዲኻ? ዘይተዓቀበ ለውጥታት ክጠፍእ እዩ።",
+			"save_confirm": "Are you sure you want to save this pregnancy?",
+			"saved_title": "Pregnancy saved",
+			"saved_success": "The pregnancy has been saved successfully!"
 		},
 		"fp": {
 			"title": "ውጥን ስድራቤት",
@@ -1599,7 +1603,7 @@
 			"select_or_create": "መዝገብ ምረጽ ወይ ሓድሽ መዝገብ ውጥን ስድራቤት ፍጠር።",
 			"loading": "መዛግብቲ ውጥን ስድራቤት ይጽዓኑ ኣለዉ…",
 			"new_record": "ሓድሽ መዝገብ",
-			"edit_record": "መዝገብ ኣርትዕ",
+			"edit_record": "Edit family planning",
 			"new_visit": "ሓድሽ ምብጻሕ",
 			"edit_visit": "ምብጻሕ ኣርትዕ",
 			"change_method": "ኣገባብ ቀይር",
@@ -1618,7 +1622,12 @@
 			"cancel": "ሰርዝ",
 			"save": "ኣቐምጥ",
 			"saving": "ይቕመጥ ኣሎ…",
-			"delete": "ሰርዝ"
+			"delete": "ሰርዝ",
+			"next_appointment_before_visit": "Next appointment date cannot be before the visit date.",
+			"confirm_save": "Are you sure you want to save these changes?",
+			"confirm_cancel": "Are you sure you want to cancel? Unsaved changes will be lost.",
+			"saved_title": "Saved",
+			"saved_success": "Changes have been saved successfully!"
 		},
 		"details": {
 			"subtitle": "ጥንሲ #{{id}} · ኮድ {{code}} · {{age}} ዓመት · ዝተመዝገበ {{date}}",

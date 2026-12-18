@@ -83,6 +83,8 @@ const Table: FunctionComponent<IProps> = ({
 	labels,
 	renderCustomActions,
 	customActionsPosition = 'start',
+	renderTrailingActions,
+	actionsLabel,
 	hideHeader = false,
 	hidePaginator = false,
 	serverPagination,
@@ -307,14 +309,15 @@ const Table: FunctionComponent<IProps> = ({
 			onCancel ||
 			onRestore ||
 			onSoftDelete ||
-			renderCustomActions
+			renderCustomActions ||
+			renderTrailingActions
 		) {
 			return (
 				<TableCell
 					scope="row"
 					align="right"
 					size="small"
-					style={{ minWidth: 125 }}
+					style={{ minWidth: 125, whiteSpace: 'nowrap' }}
 				>
 					{customActionsPosition === 'start' && renderCustomActions?.(row)}
 					{onView && (displayRowAction ? displayRowAction(row, 'view') : true)
@@ -352,6 +355,7 @@ const Table: FunctionComponent<IProps> = ({
 						? renderIcon('softDelete', row)
 						: ''}
 					{customActionsPosition === 'end' && renderCustomActions?.(row)}
+					{renderTrailingActions?.(row)}
 				</TableCell>
 			);
 		}
@@ -462,7 +466,9 @@ const Table: FunctionComponent<IProps> = ({
 										</TableCell>
 									);
 								})}
-								<TableCell>{actionLabel ?? ''}</TableCell>
+								<TableCell align="right">
+									{actionsLabel ?? actionLabel ?? '\u00A0'}
+								</TableCell>
 							</TableRow>
 						</TableHead>
 					)}

@@ -244,7 +244,8 @@
 			"actions": "操作",
 			"weeks_short": "周",
 			"days_short": "天",
-			"total_pregnancies": "妊娠总数"
+			"total_pregnancies": "妊娠总数",
+			"more_actions": "More actions"
 		},
 		"actions": {
 			"view": "查看妊娠",
@@ -408,7 +409,10 @@
 			"save_and_add_first_visit": "保存并添加首次产检",
 			"lmp_future_error": "末次月经日期不能晚于今天。",
 			"cancel_title": "取消",
-			"cancel_confirm": "确定要取消吗？未保存的更改将会丢失。"
+			"cancel_confirm": "确定要取消吗？未保存的更改将会丢失。",
+			"save_confirm": "Are you sure you want to save this pregnancy?",
+			"saved_title": "Pregnancy saved",
+			"saved_success": "The pregnancy has been saved successfully!"
 		},
 		"fp": {
 			"title": "计划生育",
@@ -463,7 +467,7 @@
 			"select_or_create": "请选择一条记录，或新建计划生育记录。",
 			"loading": "正在加载计划生育记录…",
 			"new_record": "新建记录",
-			"edit_record": "编辑记录",
+			"edit_record": "Edit family planning",
 			"new_visit": "新建就诊",
 			"edit_visit": "编辑就诊",
 			"change_method": "更改方法",
@@ -482,7 +486,12 @@
 			"cancel": "取消",
 			"save": "保存",
 			"saving": "正在保存…",
-			"delete": "删除"
+			"delete": "删除",
+			"next_appointment_before_visit": "Next appointment date cannot be before the visit date.",
+			"confirm_save": "Are you sure you want to save these changes?",
+			"confirm_cancel": "Are you sure you want to cancel? Unsaved changes will be lost.",
+			"saved_title": "Saved",
+			"saved_success": "Changes have been saved successfully!"
 		},
 		"details": {
 			"subtitle": "妊娠 #{{id}} · 编号 {{code}} · {{age}}岁 · 登记于 {{date}}",

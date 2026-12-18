@@ -124,7 +124,6 @@ export const PregnancyInfoSection: FC<IPregnancyInfoSectionProps> = ({
 					variant="outlined"
 					label={t('maternity.form.edd_from_lmp')}
 					value={formatDisplayDate(eddFromLmp)}
-					helperText={t('maternity.form.edd_auto_note')}
 					slotProps={{
 						htmlInput: {
 							readOnly: true,

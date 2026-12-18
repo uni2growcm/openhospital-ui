@@ -621,7 +621,8 @@
 			"actions": "Ações",
 			"weeks_short": "s",
 			"days_short": "d",
-			"total_pregnancies": "Total de gravidezes"
+			"total_pregnancies": "Total de gravidezes",
+			"more_actions": "More actions"
 		},
 		"actions": {
 			"view": "Ver gravidez",
@@ -785,7 +786,10 @@
 			"save_and_add_first_visit": "Salvar e adicionar primeira visita",
 			"lmp_future_error": "A data da última menstruação (DUM) não pode estar no futuro.",
 			"cancel_title": "Cancelar",
-			"cancel_confirm": "Tem a certeza que pretende cancelar? As alterações não guardadas serão perdidas."
+			"cancel_confirm": "Tem a certeza que pretende cancelar? As alterações não guardadas serão perdidas.",
+			"save_confirm": "Are you sure you want to save this pregnancy?",
+			"saved_title": "Pregnancy saved",
+			"saved_success": "The pregnancy has been saved successfully!"
 		},
 		"fp": {
 			"title": "Planejamento familiar",
@@ -840,7 +844,7 @@
 			"select_or_create": "Selecione um registro ou crie um novo registro de planejamento familiar.",
 			"loading": "Carregando registros de planejamento familiar…",
 			"new_record": "Novo registro",
-			"edit_record": "Editar registro",
+			"edit_record": "Edit family planning",
 			"new_visit": "Nova visita",
 			"edit_visit": "Editar visita",
 			"change_method": "Alterar método",
@@ -859,7 +863,12 @@
 			"cancel": "Cancelar",
 			"save": "Salvar",
 			"saving": "Salvando…",
-			"delete": "Excluir"
+			"delete": "Excluir",
+			"next_appointment_before_visit": "Next appointment date cannot be before the visit date.",
+			"confirm_save": "Are you sure you want to save these changes?",
+			"confirm_cancel": "Are you sure you want to cancel? Unsaved changes will be lost.",
+			"saved_title": "Saved",
+			"saved_success": "Changes have been saved successfully!"
 		},
 		"details": {
 			"subtitle": "Gravidez #{{id}} · Código {{code}} · {{age}} anos · registada em {{date}}",

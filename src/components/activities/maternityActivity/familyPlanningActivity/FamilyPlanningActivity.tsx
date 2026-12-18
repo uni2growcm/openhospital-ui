@@ -1,12 +1,21 @@
 import AddIcon from '@mui/icons-material/Add';
 import DescriptionOutlinedIcon from '@mui/icons-material/DescriptionOutlined';
 import DownloadOutlinedIcon from '@mui/icons-material/DownloadOutlined';
+import MoreVertIcon from '@mui/icons-material/MoreVert';
 import SearchIcon from '@mui/icons-material/Search';
 import StopCircleOutlinedIcon from '@mui/icons-material/StopCircleOutlined';
-import { IconButton } from '@mui/material';
+import SwapHorizIcon from '@mui/icons-material/SwapHoriz';
+import {
+	IconButton,
+	ListItemIcon,
+	ListItemText,
+	Menu,
+	MenuItem,
+} from '@mui/material';
 import { format } from 'date-fns';
 import {
 	type FormEvent,
+	type MouseEvent,
 	useCallback,
 	useEffect,
 	useMemo,
@@ -30,11 +39,14 @@ import {
 	TypologiesApi,
 } from '~/generated';
 import { useAppSelector } from '~/libraries/hooks/redux';
+import checkIcon from '../../../../assets/check-icon.png';
+import warningIcon from '../../../../assets/warning-icon.png';
 import { PATHS } from '../../../../consts';
 import { customConfiguration } from '../../../../libraries/apiUtils/configuration';
 import { wrapper } from '../../../../libraries/apiUtils/wrapper';
 import { FIELD_VALIDATION } from '../../../../types';
 import AppHeader from '../../../accessories/appHeader/AppHeader';
+import ConfirmationDialog from '../../../accessories/confirmationDialog/ConfirmationDialog';
 import Footer from '../../../accessories/footer/Footer';
 import PatientPicker from '../../../accessories/patientPicker/PatientPicker';
 import SelectField from '../../../accessories/selectField/SelectField';
@@ -46,6 +58,7 @@ import './styles.scss';
 type StatusFilter = 'ALL' | FPStatus;
 type ModalKind =
 	| 'new-record'
+	| 'edit-record'
 	| 'new-visit'
 	| 'edit-visit'
 	| 'change-method'
@@ -112,9 +125,23 @@ const statusOptions: Array<{ value: StatusFilter; label: string }> = [
 const creationStatusOptions: Array<{ value: FPStatus; label: string }> = [
 	{ value: FPStatus.Active, label: 'active' },
 	{ value: FPStatus.Changed, label: 'changed' },
-	{ value: FPStatus.Stopped, label: 'stopped' },
 	{ value: FPStatus.LostToFollowup, label: 'lost' },
 ];
+
+const getRecordStatusOptions = (
+	isEdit: boolean,
+	currentStatus?: FPStatus,
+): Array<{ value: FPStatus; label: string }> => {
+	const alreadyStopped = isEdit && currentStatus === FPStatus.Stopped;
+	return alreadyStopped
+		? [
+				{ value: FPStatus.Active, label: 'active' },
+				{ value: FPStatus.Changed, label: 'changed' },
+				{ value: FPStatus.Stopped, label: 'stopped' },
+				{ value: FPStatus.LostToFollowup, label: 'lost' },
+			]
+		: creationStatusOptions;
+};
 
 const dateOnly = (value?: string) => value?.slice(0, 10) ?? '';
 const localDateTime = (value: string) => `${value}T00:00:00`;
@@ -184,7 +211,12 @@ export const FamilyPlanningActivity = () => {
 	const [filters, setFilters] = useState<FilterValues>(defaultFilters);
 	const [statusFilter, setStatusFilter] = useState<StatusFilter>('ALL');
 	const [records, setRecords] = useState<FamilyPlanningDTO[]>([]);
-	const [counts, setCounts] = useState<Record<string, number>>({});
+	const [menuState, setMenuState] = useState<{
+		anchorEl: HTMLElement;
+		row: any;
+	} | null>(null);
+	const [confirmCancel, setConfirmCancel] = useState(false);
+	const [showSuccessDialog, setShowSuccessDialog] = useState(false);
 	const [page, setPage] = useState(0);
 	const [pageSize, setPageSize] = useState(RECORD_PAGE_SIZE);
 	const pageSizeRef = useRef(pageSize);
@@ -238,7 +270,6 @@ export const FamilyPlanningActivity = () => {
 				const nextRecords = result.data ?? [];
 				const nextTotalElements = result.totalElements ?? nextRecords.length;
 				setRecords(nextRecords);
-				setCounts(result.counts ?? {});
 				setTotalElements(nextTotalElements);
 				setTotalPages(Math.ceil(nextTotalElements / requestSize));
 				const nextSelectedId =
@@ -315,6 +346,13 @@ export const FamilyPlanningActivity = () => {
 		if (kind === 'new-record') {
 			initial.methodCode = methods[0]?.code ?? '';
 		}
+		if (kind === 'edit-record' && record) {
+			initial.patientCode = String(record.patient?.code ?? '');
+			initial.methodCode = record.currentMethod?.code ?? '';
+			initial.status = record.status ?? FPStatus.Active;
+			initial.registrationDate = dateOnly(record.registrationDate) || today();
+			initial.notes = record.notes ?? '';
+		}
 		if (kind === 'change-method' && record) {
 			initial.methodCode =
 				methods.find((method) => method.code !== record.currentMethod?.code)
@@ -334,10 +372,27 @@ export const FamilyPlanningActivity = () => {
 		if (!modal) {
 			return;
 		}
-		if (modal.kind === 'new-record' && !form.patientCode) {
+		if (
+			(modal.kind === 'new-record' || modal.kind === 'edit-record') &&
+			!form.patientCode
+		) {
 			setError(t('maternity.fp.patient_required'));
 			return;
 		}
+		if (modal.kind === 'stop' && !form.reason.trim()) {
+			setError(t('common.required'));
+			return;
+		}
+		if (
+			(modal.kind === 'new-visit' || modal.kind === 'edit-visit') &&
+			form.nextAppointmentDate &&
+			form.visitDate &&
+			form.nextAppointmentDate < form.visitDate
+		) {
+			setError(t('maternity.fp.next_appointment_before_visit'));
+			return;
+		}
+		const savedKind = modal.kind;
 		setSaving(true);
 		setError('');
 		try {
@@ -382,6 +437,25 @@ export const FamilyPlanningActivity = () => {
 				setFilters(nextFilters);
 				setStatusFilter('ALL');
 				await loadRecords(nextFilters, 'ALL', saved.id, 0);
+			} else if (modal.kind === 'edit-record' && modal.record?.id) {
+				const request: FamilyPlanningRequestDTO = {
+					patientCode: Number(form.patientCode),
+					methodCode: form.methodCode,
+					status: form.status,
+					registrationDate: localDateTime(form.registrationDate),
+					notes: form.notes || undefined,
+					lock: modal.record.lock,
+				};
+				await firstValueFrom(
+					wrapper(() =>
+						familyPlanningApi.updateFamilyPlanning({
+							id: modal.record?.id ?? 0,
+							familyPlanningRequestDTO: request,
+						}),
+					),
+				);
+				setModal(null);
+				await reload(modal.record.id);
 			} else if (modal.kind === 'new-visit' || modal.kind === 'edit-visit') {
 				if (!selected?.id) {
 					return;
@@ -465,6 +539,9 @@ export const FamilyPlanningActivity = () => {
 				setModal(null);
 				await reload();
 			}
+			if (savedKind !== 'delete-visit') {
+				setShowSuccessDialog(true);
+			}
 		} catch (requestError) {
 			setError(errorText(requestError));
 		} finally {
@@ -476,6 +553,8 @@ export const FamilyPlanningActivity = () => {
 		switch (kind) {
 			case 'new-record':
 				return t('maternity.fp.new_record');
+			case 'edit-record':
+				return t('maternity.fp.edit_record');
 			case 'new-visit':
 				return t('maternity.fp.new_visit');
 			case 'edit-visit':
@@ -539,10 +618,19 @@ export const FamilyPlanningActivity = () => {
 			record,
 		};
 	});
-	const openRecordModal = (kind: 'change-method' | 'stop', row: any) => {
+	const openRecordModal = (
+		kind: 'edit-record' | 'change-method' | 'stop',
+		row: any,
+	) => {
 		const record =
 			records.find((item) => item.id === row.recordId) ?? row.record;
 		showModal(kind, record);
+	};
+	const handleOpenMenu = (event: MouseEvent<HTMLButtonElement>, row: any) => {
+		setMenuState({ anchorEl: event.currentTarget, row });
+	};
+	const handleCloseMenu = () => {
+		setMenuState(null);
 	};
 	const deleteRecord = async (row: any) => {
 		setSaving(true);
@@ -575,6 +663,7 @@ export const FamilyPlanningActivity = () => {
 			multiline?: boolean;
 			rows?: number;
 			dataCy?: string;
+			min?: string;
 			max?: string;
 		} = {},
 	) => (
@@ -604,6 +693,7 @@ export const FamilyPlanningActivity = () => {
 				InputLabelProps={options.type === 'date' ? { shrink: true } : undefined}
 				inputProps={{
 					'data-cy': options.dataCy,
+					min: options.min,
 					max: options.max,
 				}}
 			/>
@@ -747,14 +837,7 @@ export const FamilyPlanningActivity = () => {
 							}}
 							options={statusOptions.map((option) => ({
 								value: option.value,
-								label: `${t(`maternity.fp.status_${option.label}`)} · ${
-									option.value === 'ALL'
-										? Object.values(counts).reduce(
-												(total, count) => total + count,
-												0,
-											)
-										: (counts[option.value] ?? 0)
-								}`,
+								label: t(`maternity.fp.status_${option.label}`),
 							}))}
 						/>
 					</div>
@@ -797,24 +880,23 @@ export const FamilyPlanningActivity = () => {
 											),
 										)
 									}
-									onEdit={(row) => openRecordModal('change-method', row)}
+									onEdit={(row) => openRecordModal('edit-record', row)}
 									onDelete={deleteRecord}
-									renderCustomActions={(row) =>
-										row.record?.status !== FPStatus.Stopped ? (
-											<IconButton
-												data-cy="fp-stop-record"
-												size="small"
-												title={t('maternity.fp.stop_record')}
-												aria-label={t('maternity.fp.stop_record')}
-												onClick={() => openRecordModal('stop', row)}
-											>
-												<StopCircleOutlinedIcon color="primary" />
-											</IconButton>
-										) : null
-									}
+									actionsLabel={t('maternity.table.actions')}
+									renderTrailingActions={(row) => (
+										<IconButton
+											data-cy="fp-more-actions"
+											size="small"
+											title={t('maternity.table.more_actions')}
+											aria-label={t('maternity.table.more_actions')}
+											onClick={(event) => handleOpenMenu(event, row)}
+										>
+											<MoreVertIcon fontSize="small" />
+										</IconButton>
+									)}
 									labels={{
 										view: { tooltip: t('maternity.fp.open_visits') },
-										edit: { tooltip: t('maternity.fp.change_method') },
+										edit: { tooltip: t('maternity.fp.edit_record') },
 										delete: { tooltip: t('maternity.fp.delete_record') },
 									}}
 									serverPagination={{
@@ -844,6 +926,49 @@ export const FamilyPlanningActivity = () => {
 			</main>
 			<Footer />
 
+			<Menu
+				anchorEl={menuState?.anchorEl ?? null}
+				open={Boolean(menuState)}
+				onClose={handleCloseMenu}
+				anchorOrigin={{ vertical: 'bottom', horizontal: 'right' }}
+				transformOrigin={{ vertical: 'top', horizontal: 'right' }}
+			>
+				<MenuItem
+					data-cy="fp-change-method"
+					sx={{ color: 'text.primary' }}
+					onClick={() => {
+						if (menuState) {
+							const row = menuState.row;
+							handleCloseMenu();
+							openRecordModal('change-method', row);
+						}
+					}}
+				>
+					<ListItemIcon>
+						<SwapHorizIcon color="primary" fontSize="small" />
+					</ListItemIcon>
+					<ListItemText>{t('maternity.fp.change_method')}</ListItemText>
+				</MenuItem>
+				{menuState?.row?.record?.status !== FPStatus.Stopped && (
+					<MenuItem
+						data-cy="fp-stop-record"
+						sx={{ color: 'text.primary' }}
+						onClick={() => {
+							if (menuState) {
+								const row = menuState.row;
+								handleCloseMenu();
+								openRecordModal('stop', row);
+							}
+						}}
+					>
+						<ListItemIcon>
+							<StopCircleOutlinedIcon color="primary" fontSize="small" />
+						</ListItemIcon>
+						<ListItemText>{t('maternity.fp.stop_record')}</ListItemText>
+					</MenuItem>
+				)}
+			</Menu>
+
 			{modal && (
 				<div className="fp-modal-backdrop" role="presentation">
 					<section
@@ -860,7 +985,7 @@ export const FamilyPlanningActivity = () => {
 									className="fp-modal__close"
 									type="button"
 									aria-label={t('maternity.fp.cancel')}
-									onClick={() => setModal(null)}
+									onClick={() => setConfirmCancel(true)}
 								>
 									×
 								</button>
@@ -875,11 +1000,18 @@ export const FamilyPlanningActivity = () => {
 								</p>
 							)}
 							<div className="fp-modal__fields">
-								{modal.kind === 'new-record' && (
+								{(modal.kind === 'new-record' ||
+									modal.kind === 'edit-record') && (
 									<>
 										<PatientPicker
+											key={modal.record?.id ?? 'new'}
 											fieldName="patient"
 											fieldValue={Number(form.patientCode) || 0}
+											initialValue={
+												modal.kind === 'edit-record'
+													? modal.record?.patient
+													: undefined
+											}
 											label={t('maternity.fp.patient')}
 											isValid={Boolean(error && !form.patientCode)}
 											errorText={!form.patientCode ? error : ''}
@@ -942,7 +1074,10 @@ export const FamilyPlanningActivity = () => {
 													...current,
 													status: value as FPStatus,
 												})),
-											creationStatusOptions.map((status) => ({
+											getRecordStatusOptions(
+												modal.kind === 'edit-record',
+												modal.record?.status,
+											).map((status) => ({
 												value: status.value,
 												label: t(`maternity.fp.status_${status.label}`),
 											})),
@@ -999,7 +1134,11 @@ export const FamilyPlanningActivity = () => {
 													...current,
 													nextAppointmentDate: value,
 												})),
-											{ type: 'date', dataCy: 'fp-form-next-appointment' },
+											{
+												type: 'date',
+												min: form.visitDate || undefined,
+												dataCy: 'fp-form-next-appointment',
+											},
 										)}
 									</>
 								)}
@@ -1058,6 +1197,7 @@ export const FamilyPlanningActivity = () => {
 										},
 									)}
 								{(modal.kind === 'new-record' ||
+									modal.kind === 'edit-record' ||
 									modal.kind === 'new-visit' ||
 									modal.kind === 'edit-visit' ||
 									modal.kind === 'change-method' ||
@@ -1089,7 +1229,7 @@ export const FamilyPlanningActivity = () => {
 									className="fp-button"
 									type="button"
 									data-cy="fp-modal-cancel"
-									onClick={() => setModal(null)}
+									onClick={() => setConfirmCancel(true)}
 								>
 									{t('maternity.fp.cancel')}
 								</button>
@@ -1106,6 +1246,31 @@ export const FamilyPlanningActivity = () => {
 					</section>
 				</div>
 			)}
+
+			<ConfirmationDialog
+				isOpen={showSuccessDialog}
+				title={t('maternity.fp.saved_title')}
+				info={t('maternity.fp.saved_success')}
+				icon={checkIcon}
+				primaryButtonLabel={t('common.ok')}
+				handlePrimaryButtonClick={() => setShowSuccessDialog(false)}
+				handleSecondaryButtonClick={() => setShowSuccessDialog(false)}
+			/>
+
+			<ConfirmationDialog
+				isOpen={confirmCancel}
+				title={t('common.cancel')}
+				info={t('maternity.fp.confirm_cancel')}
+				icon={warningIcon}
+				primaryButtonLabel={t('common.yes')}
+				secondaryButtonLabel={t('common.no')}
+				handlePrimaryButtonClick={() => {
+					setConfirmCancel(false);
+					setModal(null);
+					setError('');
+				}}
+				handleSecondaryButtonClick={() => setConfirmCancel(false)}
+			/>
 		</div>
 	);
 };

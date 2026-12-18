@@ -67,6 +67,8 @@ export interface IProps {
 	>;
 	renderCustomActions?: (row: any) => ReactNode;
 	customActionsPosition?: 'start' | 'end';
+	renderTrailingActions?: (row: any) => ReactNode;
+	actionsLabel?: string;
 	hideHeader?: boolean;
 	hidePaginator?: boolean;
 	/**
