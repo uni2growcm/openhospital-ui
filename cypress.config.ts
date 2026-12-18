@@ -7,6 +7,7 @@ export default defineConfig({
 	retries: 3,
 	e2e: {
 		baseUrl: 'http://localhost:5173',
+		blockHosts: ['*.atlassian.net'],
 		setupNodeEvents(on, config) {
 			plugin(on, config);
 
