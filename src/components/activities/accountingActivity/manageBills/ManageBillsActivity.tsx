@@ -1,5 +1,6 @@
 import { type FC, useMemo, useState } from 'react';
 import { useTranslation } from 'react-i18next';
+import { useNavigate } from 'react-router-dom';
 import { PATHS } from '../../../../consts';
 import { useAppSelector } from '../../../../libraries/hooks/redux';
 import { AccountingHeaderActions } from '../../../accessories/accounting/AccountingHeaderActions/AccountingHeaderActions';
@@ -13,6 +14,7 @@ import classes from './ManageBillsActivity.module.scss';
 
 export const ManageBillsActivity: FC = () => {
 	const { t } = useTranslation();
+	const navigate = useNavigate();
 	const [currentTab, setCurrentTab] = useState<AccountingTab>(
 		AccountingTab.OVERVIEW,
 	);
@@ -65,6 +67,7 @@ export const ManageBillsActivity: FC = () => {
 									activeTab={currentTab}
 									selectedYear={selectedYear}
 									onYearChange={setSelectedYear}
+									onNewBill={() => navigate(PATHS.accounting_bills_new)}
 								/>
 							</div>
 						</div>

@@ -42,6 +42,7 @@ const PatientPicker: FC<IProps> = ({
 	isValid,
 	errorText,
 	onBlur,
+	onPatientSelect,
 	label,
 	initialValue,
 	enableFocus = true,
@@ -118,15 +119,22 @@ const PatientPicker: FC<IProps> = ({
 			: '';
 	};
 
-	const handleClick = (patient: PatientDTO) => {
+	const onPatientSelectRef = useRef(onPatientSelect);
+	onPatientSelectRef.current = onPatientSelect;
+
+	const handleClick = useCallback((patient: PatientDTO) => {
 		setValue(patient);
-		setHasFocus(true);
-		handleClose();
-	};
+		setOpen(false);
+		if (onPatientSelectRef.current) {
+			onPatientSelectRef.current(patient);
+		} else {
+			setHasFocus(true);
+		}
+	}, []);
 
 	useEffect(() => {
 		if (hasFocus) {
-			inputRef.current.focus();
+			inputRef.current?.focus();
 		}
 	}, [hasFocus]);
 
@@ -170,9 +178,10 @@ const PatientPicker: FC<IProps> = ({
 						</div>
 						<div className="searchPatient__results_list">
 							{getCurrentPatients(patientData)?.map((patient) => (
-								<div key={patient.code} onClick={() => handleClick(patient)}>
+								<div key={patient.code}>
 									<PatientSearchItem
 										patient={patient}
+										getPatientSuccessCallback={handleClick}
 										hideAdditionalInformation={true}
 									/>
 								</div>

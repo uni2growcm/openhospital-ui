@@ -558,7 +558,7 @@
 		"continue": "Continuer ?",
 		"collapse_all": "Réduire la visualisation",
 		"expand_all": "Agrandir la visualisation",
-		"remainingchars": "Restant : {{actuel}} / {{max}}",
+		"remainingchars": "Restant : {{current}} / {{max}}",
 		"gohome": "Aller à la page d'accueil",
 		"gotopatientactivities": "Aller aux activités du patient",
 		"permissionDenied": "Permission refusée - Vous n'avez pas les privilèges requis pour accéder à ce contenu",
@@ -594,7 +594,13 @@
 		"first_page": "Première page",
 		"last_page": "Dernière page",
 		"per_page": "Par page",
-		"total_items": "éléments"
+		"total_items": "éléments",
+		"actions": "Actions",
+		"add": "Ajouter",
+		"clear": "Effacer",
+		"noData": "Aucune donnée",
+		"saving": "Enregistrement...",
+		"years": "ans"
 	},
 	"permission": {
 		"denied": "Autorisation refusée",
@@ -1373,6 +1379,109 @@
 				"globalConsumptionByService": "Consommation globale par service",
 				"exportSelected": "Rapport sélectionné : {{report}}"
 			}
+		},
+		"billForm": {
+			"newTitle": "Nouvelle facture patient",
+			"editTitle": "Modifier la facture #{{id}}",
+			"status": {
+				"draft": "Brouillon · non enregistré",
+				"open": "Ouverte",
+				"closed": "Clôturée",
+				"deleted": "Supprimée"
+			},
+			"patientCode": "Code {{code}}",
+			"admittedWard": "Hospitalisé — {{ward}}",
+			"outpatient": "Externe",
+			"noPatientSelected": "Aucun patient sélectionné.",
+			"selectPatient": "Sélectionner un patient",
+			"changePatient": "Changer de patient",
+			"pendingBillWarning": "Ce patient a déjà une facture en attente #{{id}} (solde {{balance}} {{currency}}). Ajouter les articles à celle-ci plutôt que d’en ouvrir une nouvelle ?",
+			"openPendingBill": "Ouvrir #{{id}}",
+			"fields": {
+				"patient": "Patient",
+				"billDate": "Date de facture",
+				"priceList": "Liste de prix",
+				"wardStock": "Service (stock)",
+				"guarantor": "Garant",
+				"paymentDate": "Date du paiement"
+			},
+			"itemsTitle": "Articles",
+			"removeAll": "Tout supprimer",
+			"groups": {
+				"medical": "Médicament",
+				"exam": "Examen",
+				"operation": "Opération",
+				"other": "Autre",
+				"custom": "Personnalisé"
+			},
+			"fromPrescription": "Depuis prescription",
+			"itemGroup": "Groupe d’articles",
+			"emptyItems": "Aucun article ajouté. Utilisez les boutons ci-dessus pour ajouter des articles.",
+			"columns": {
+				"item": "Article",
+				"qty": "Qté",
+				"unitPrice": "Prix unitaire",
+				"amount": "Montant"
+			},
+			"sources": {
+				"priceList": "liste de prix",
+				"fromPrescription": "depuis prescription"
+			},
+			"lowStock": "{{count}} restant(s) en stock {{ward}}",
+			"summary": {
+				"items": "Articles",
+				"total": "Total",
+				"paid": "Payé",
+				"toPay": "À PAYER",
+				"paymentBtn": "Paiement…",
+				"paidInFull": "Payé intégralement",
+				"giveChange": "Rendre la monnaie",
+				"refundBtn": "Rembourser",
+				"historyBtn": "Historique",
+				"printReceipt": "Reçu"
+			},
+			"paymentsTitle": "Paiements",
+			"emptyPayments": "Aucun paiement pour le moment. Les paiements sont enregistrés avec la facture.",
+			"saveBill": "Enregistrer la facture",
+			"dialogs": {
+				"addItem": "Ajouter : {{group}}",
+				"customItem": "Ajouter un article personnalisé",
+				"addPayment": "Ajouter un paiement",
+				"amountReceived": "Montant reçu",
+				"changeToReturn": "Monnaie à rendre",
+				"variablePriceTitle": "Saisir le prix",
+				"refundTitle": "Enregistrer un remboursement",
+				"dueRefund": "Trop-perçu à rembourser",
+				"historyTitle": "Historique des factures du patient",
+				"medicalQtyTitle": "Quantité",
+				"availableInWard": "Quantité disponible dans le service ({{ward}}) : {{qty}}",
+				"availableInWardGeneral": "Quantité disponible dans le service : {{qty}}",
+				"totalStock": "Quantité totale en stock : {{qty}}",
+				"insertQuantity": "Insérer la quantité"
+			},
+			"noPrescriptions": "Aucune prescription en attente pour ce patient.",
+			"noItemGroups": "Aucun groupe d’articles actif configuré.",
+			"groupItemsCount": "{{count}} articles",
+			"confirmCancel": "Voulez-vous vraiment annuler ? Les modifications non enregistrées seront perdues.",
+			"savedTitle": "Facture enregistrée",
+			"savedSuccess": "La facture a été enregistrée avec succès !",
+			"errors": {
+				"patientRequired": "Veuillez sélectionner un patient.",
+				"dateRequired": "Veuillez sélectionner une date de facture.",
+				"priceListRequired": "Veuillez sélectionner une liste de prix.",
+				"itemsRequired": "Veuillez ajouter au moins un article à la facture.",
+				"invalidQuantity": "La quantité doit être supérieure à 0.",
+				"invalidPrice": "Le prix unitaire doit être supérieur ou égal à 0.",
+				"refundRequired": "Le montant payé dépasse le total de la facture. Veuillez enregistrer un remboursement avant de sauvegarder.",
+				"refundTooHigh": "Le remboursement ne peut pas dépasser {{max}} {{currency}}.",
+				"wardRequired": "Veuillez sélectionner un service.",
+				"guarantorRequired": "Impossible d'enregistrer une facture non payée sans garant.",
+				"partnerRequired": "Impossible d'enregistrer une facture non payée sans partenaire associé au patient.",
+				"partnerOrGuarantorRequired": "Impossible d'enregistrer une facture non payée sans partenaire ni garant."
+			},
+			"selectAll": "Tout sélectionner ({{group}})",
+			"selected": "Sélectionné",
+			"stockShort": "Stock"
 		}
 	}
 }
