@@ -151,7 +151,7 @@ jobs:
             -o "$TMP_PATH") && mv "$TMP_PATH" "$JAR_PATH"
       # https://github.com/cypress-io/github-action
       - name: Cypress run
-        uses: cypress-io/github-action@v6
+        uses: cypress-io/github-action@v7
         with:
           record: false
           start: npm run start:ci
