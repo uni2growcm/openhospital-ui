@@ -59,5 +59,6 @@ jobs:
         uses: cypress-io/github-action@v6
         with:
           record: false
-          start: npm run start:ci
-          wait-on: "http://localhost:5173"
+          start: npm run start:ci -- --host 127.0.0.1
+          wait-on: "http-get://127.0.0.1:5173"
+          wait-on-timeout: 120
