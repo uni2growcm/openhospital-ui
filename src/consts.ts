@@ -20,6 +20,8 @@ export const PATHS = {
 	laboratory_edit: '/laboratory/:id/edit',
 	accounting: '/accounting',
 	accounting_bills: '/accounting/bills',
+	accounting_bills_new: '/accounting/bills/new',
+	accounting_bills_edit: '/accounting/bills/:id/edit',
 	dashboard: '/dashboard',
 	admin: '/admin',
 	admin_types_base: '/admin/types',

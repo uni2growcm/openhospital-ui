@@ -99,6 +99,24 @@ export const useAppRouter = () => {
 								})),
 						},
 						{
+							path: 'accounting/bills/new',
+							lazy: async () =>
+								import(
+									'../components/activities/accountingActivity/billForm/BillFormActivity'
+								).then((module) => ({
+									Component: module.BillFormActivity,
+								})),
+						},
+						{
+							path: 'accounting/bills/:id/edit',
+							lazy: async () =>
+								import(
+									'../components/activities/accountingActivity/billForm/BillFormActivity'
+								).then((module) => ({
+									Component: module.BillFormActivity,
+								})),
+						},
+						{
 							path: 'admin',
 							lazy: async () =>
 								import('./admin').then((module) => ({

@@ -17,6 +17,44 @@ export const billRoutes = (server: PollyServer) => {
 			}
 		});
 
+		server.get('/config').intercept((_req, res) => {
+			res.status(200).json({
+				allowBillGuarantor: true,
+				partnersModuleEnabled: false,
+				stockMvtOnBillSave: true,
+				patientHasPartners: false,
+			});
+		});
+
+		server.get('/item-groups').intercept((_req, res) => {
+			res.status(200).json([
+				{
+					id: 1,
+					title: 'Standard Consultation Pack',
+					description: 'Consultation + basic blood test',
+					total: 11000,
+					items: [
+						{
+							id: 1,
+							price: true,
+							priceId: 'OTH01',
+							description: 'General consultation',
+							amount: 5000,
+							quantity: 1,
+						},
+					],
+				},
+			]);
+		});
+
+		server.get('/prescriptions/:patientCode').intercept((_req, res) => {
+			res.status(200).json([]);
+		});
+
+		server.get('/prices/patient/:patientCode').intercept((_req, res) => {
+			res.status(200).json([]);
+		});
+
 		server.get('/pending').intercept((req, res) => {
 			const code = req.query.patient_code;
 			res.status(201).json(
@@ -64,6 +102,20 @@ export const billRoutes = (server: PollyServer) => {
 			);
 		});
 
+		server.get('/:id/receipt').intercept((_req, res) => {
+			res.status(200).send('%PDF-1.4');
+		});
+
+		server.get('/:id').intercept((req, res) => {
+			const id = +(req.params.id ?? '0');
+			const found = billResults.find((item) => item.id === id);
+			if (!found) {
+				res.status(404).json({ message: 'Bill not found' });
+				return;
+			}
+			res.status(200).json(found);
+		});
+
 		server.delete('/:id').intercept((req, res) => {
 			const code = req.params.id;
 			switch (code) {
@@ -78,15 +130,11 @@ export const billRoutes = (server: PollyServer) => {
 
 		server.put('/:id').intercept((req, res) => {
 			const code = req.params.id;
-			const random = Math.random() * +code > 0.5 * +code;
-			switch (random) {
-				case true:
-					res.status(400);
-					break;
-				default:
-					res.status(200).json(req.jsonBody());
-					break;
+			if (code === '-1') {
+				res.status(400);
+				return;
 			}
+			res.status(200).json(req.jsonBody());
 		});
 	});
 };

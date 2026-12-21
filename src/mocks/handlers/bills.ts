@@ -21,6 +21,65 @@ export const bills = [
 		return HttpResponse.json(body, { status: 201 });
 	}),
 
+	http.get('/bills/config', () => {
+		return HttpResponse.json(
+			{
+				allowBillGuarantor: true,
+				partnersModuleEnabled: false,
+				stockMvtOnBillSave: true,
+				patientHasPartners: false,
+			},
+			{ status: 200 },
+		);
+	}),
+
+	http.get('/bills/item-groups', () => {
+		return HttpResponse.json(
+			[
+				{
+					id: 1,
+					title: 'Standard Consultation Pack',
+					description: 'Consultation + basic blood test',
+					total: 11000,
+					items: [
+						{
+							id: 1,
+							price: true,
+							priceId: 'OTH01',
+							description: 'General consultation',
+							amount: 5000,
+							quantity: 1,
+						},
+						{
+							id: 2,
+							price: true,
+							priceId: 'EXA01',
+							description: 'Full blood count',
+							amount: 6000,
+							quantity: 1,
+						},
+					],
+				},
+			],
+			{ status: 200 },
+		);
+	}),
+
+	http.get('/bills/prescriptions/:patientCode', () => {
+		return HttpResponse.json([], { status: 200 });
+	}),
+
+	http.get('/bills/prices/patient/:patientCode', () => {
+		return HttpResponse.json([], { status: 200 });
+	}),
+
+	http.get('/bills/:id/receipt', () => {
+		return new HttpResponse(new Blob(['%PDF-1.4'], { type: 'application/pdf' }), {
+			status: 200,
+			headers: { 'Content-Type': 'application/pdf' },
+		});
+	}),
+
 	http.get('/bills/pending', ({ request }) => {
 		const code = new URL(request.url).searchParams.get('patient_code') || '0';
 
@@ -73,6 +132,17 @@ export const bills = [
 		return HttpResponse.json(billItemDTOs, { status: 200 });
 	}),
 
+	http.get('/bills/{id}', ({ params }) => {
+		const id = +(params.id ?? '0');
+		const found = billResults.find((item) => item.id === id);
+		if (!found) {
+			return HttpResponse.json(badRequest({ message: 'Bill not found' }), {
+				status: 404,
+			});
+		}
+		return HttpResponse.json(found, { status: 200 });
+	}),
+
 	http.delete('/bills/{id}', ({ params }) => {
 		if (params.id === '-1') {
 			return HttpResponse.json(badRequest({ message: 'Fail to delete bill' }), {
@@ -86,9 +156,8 @@ export const bills = [
 	http.put('/bills/{id}', async ({ params, request }) => {
 		const body = await request.json();
 		const id = +(params.id ?? '0');
-		const random = Math.random() * id > 0.5 * id;
 
-		if (random) {
+		if (id === -1) {
 			return HttpResponse.json(badRequest({ message: 'Fail to update bill' }), {
 				status: 400,
 			});

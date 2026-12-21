@@ -314,7 +314,13 @@
 		"first_page": "First page",
 		"last_page": "Last page",
 		"per_page": "Per page",
-		"total_items": "items"
+		"total_items": "items",
+		"actions": "Actions",
+		"add": "Add",
+		"clear": "Clear",
+		"noData": "No data",
+		"saving": "Saving...",
+		"years": "years"
 	},
 	"therapy": {
 		"newtherapy": "معالجة جديدة",
@@ -615,6 +621,109 @@
 				"globalConsumptionByService": "Global consumption by service",
 				"exportSelected": "Selected report: {{report}}"
 			}
+		},
+		"billForm": {
+			"newTitle": "New patient bill",
+			"editTitle": "Edit bill #{{id}}",
+			"status": {
+				"draft": "Draft · not saved",
+				"open": "Open",
+				"closed": "Closed",
+				"deleted": "Deleted"
+			},
+			"patientCode": "Code {{code}}",
+			"admittedWard": "Admitted — {{ward}}",
+			"outpatient": "Outpatient",
+			"noPatientSelected": "No patient selected yet.",
+			"selectPatient": "Select patient",
+			"changePatient": "Change patient",
+			"pendingBillWarning": "This patient already has a pending bill #{{id}} (balance {{balance}} {{currency}}). Add items to it instead of opening a new one?",
+			"openPendingBill": "Open #{{id}}",
+			"fields": {
+				"patient": "Patient",
+				"billDate": "Bill date",
+				"priceList": "Price list",
+				"wardStock": "Ward (stock)",
+				"guarantor": "Guarantor",
+				"paymentDate": "Payment date"
+			},
+			"itemsTitle": "Items",
+			"removeAll": "Remove all",
+			"groups": {
+				"medical": "Medical",
+				"exam": "Exam",
+				"operation": "Operation",
+				"other": "Other",
+				"custom": "Custom"
+			},
+			"fromPrescription": "From prescription",
+			"itemGroup": "Item group",
+			"emptyItems": "No items added yet. Use the buttons above to add items.",
+			"columns": {
+				"item": "Item",
+				"qty": "Qty",
+				"unitPrice": "Unit price",
+				"amount": "Amount"
+			},
+			"sources": {
+				"priceList": "price list",
+				"fromPrescription": "from prescription"
+			},
+			"lowStock": "{{count}} left in {{ward}} stock",
+			"summary": {
+				"items": "Items",
+				"total": "Total",
+				"paid": "Paid",
+				"toPay": "TO PAY",
+				"paymentBtn": "Payment…",
+				"paidInFull": "Paid in full",
+				"giveChange": "Give change",
+				"refundBtn": "Refund",
+				"historyBtn": "History",
+				"printReceipt": "Receipt"
+			},
+			"paymentsTitle": "Payments",
+			"emptyPayments": "No payment yet. Payments are saved together with the bill.",
+			"saveBill": "Save bill",
+			"dialogs": {
+				"addItem": "Add {{group}}",
+				"customItem": "Add custom item",
+				"addPayment": "Add payment",
+				"amountReceived": "Amount received",
+				"changeToReturn": "Change to return",
+				"variablePriceTitle": "Enter unit price",
+				"refundTitle": "Record refund",
+				"dueRefund": "Overpayment to refund",
+				"historyTitle": "Patient bill history",
+				"medicalQtyTitle": "Quantity",
+				"availableInWard": "Available quantity in ward ({{ward}}): {{qty}}",
+				"availableInWardGeneral": "Available quantity in ward: {{qty}}",
+				"totalStock": "Total stock quantity: {{qty}}",
+				"insertQuantity": "Insert quantity"
+			},
+			"noPrescriptions": "No pending prescriptions found for this patient.",
+			"noItemGroups": "No active item groups configured.",
+			"groupItemsCount": "{{count}} items",
+			"confirmCancel": "Are you sure you want to cancel? Unsaved changes will be lost.",
+			"savedTitle": "Bill saved",
+			"savedSuccess": "The bill has been saved successfully!",
+			"errors": {
+				"patientRequired": "Please select a patient.",
+				"dateRequired": "Please select a bill date.",
+				"priceListRequired": "Please select a price list.",
+				"itemsRequired": "Please add at least one item to the bill.",
+				"invalidQuantity": "Item quantity must be greater than 0.",
+				"invalidPrice": "Item unit price must be 0 or greater.",
+				"refundRequired": "Paid amount exceeds the bill total. Please record a refund before saving.",
+				"refundTooHigh": "Refund cannot exceed {{max}} {{currency}}.",
+				"wardRequired": "Please select a ward.",
+				"guarantorRequired": "Cannot save an unpaid bill without a guarantor.",
+				"partnerRequired": "Cannot save an unpaid bill without a patient partner.",
+				"partnerOrGuarantorRequired": "Cannot save an unpaid bill without a partner or a guarantor."
+			},
+			"selectAll": "Select all ({{group}})",
+			"selected": "Selected",
+			"stockShort": "Stock"
 		}
 	}
 }

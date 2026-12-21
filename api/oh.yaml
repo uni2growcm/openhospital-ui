@@ -9,7 +9,7 @@ info:
     url: https://github.com/informatici/openhospital-api?tab=GPL-3.0-1-ov-file#readme
   version: 0.1.0
 servers:
-- url: http://localhost
+- url: http://localhost:8080
 security:
 - bearerAuth: []
 tags:
@@ -1840,6 +1840,28 @@ paths:
             application/json:
               schema:
                 $ref: "#/components/schemas/DeliveryResultTypeDTO"
+      security:
+      - bearerAuth: []
+  /bills/{id}/receipt:
+    get:
+      tags:
+      - Bills
+      operationId: getBillReceipt
+      parameters:
+      - name: id
+        in: path
+        required: true
+        schema:
+          type: integer
+          format: int32
+      responses:
+        "200":
+          description: OK
+          content:
+            application/pdf:
+              schema:
+                type: string
+                format: binary
       security:
       - bearerAuth: []
   /bills/{id}:
@@ -5873,6 +5895,41 @@ paths:
                   $ref: "#/components/schemas/DiseaseDTO"
       security:
       - bearerAuth: []
+  /bills/config:
+    get:
+      tags:
+      - Bills
+      operationId: getBillConfig
+      parameters:
+      - name: patientCode
+        in: query
+        required: false
+        schema:
+          type: integer
+          format: int32
+      responses:
+        "200":
+          description: OK
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/BillConfigDTO"
+      security:
+      - bearerAuth: []
+  /bills/item-groups:
+    get:
+      tags:
+      - Bills
+      operationId: getBillItemGroups
+      responses:
+        "200":
+          description: OK
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/BillItemGroupDTO'
   /bills/pending:
     get:
       tags:
@@ -5917,6 +5974,58 @@ paths:
                 type: array
                 items:
                   $ref: "#/components/schemas/BillDTO"
+      security:
+      - bearerAuth: []
+  /bills/prices/patient/{patientCode}:
+    get:
+      tags:
+      - Bills
+      operationId: getPatientBillPrices
+      parameters:
+      - name: patientCode
+        in: path
+        required: true
+        schema:
+          type: integer
+          format: int32
+      - name: listId
+        in: query
+        required: false
+        schema:
+          type: integer
+          format: int32
+      responses:
+        "200":
+          description: OK
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/PriceDTO"
+      security:
+      - bearerAuth: []
+  /bills/prescriptions/{patientCode}:
+    get:
+      tags:
+      - Bills
+      operationId: getBillPrescriptions
+      parameters:
+      - name: patientCode
+        in: path
+        required: true
+        schema:
+          type: integer
+          format: int32
+      responses:
+        "200":
+          description: OK
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/BillPrescriptionDTO"
       security:
       - bearerAuth: []
   /bills/payments:
@@ -7716,6 +7825,68 @@ components:
       required:
       - code
       - description
+    BillConfigDTO:
+      type: object
+      description: Billing feature flags and patient partner eligibility (aligned with desktop PatientBillEdit)
+      properties:
+        allowBillGuarantor:
+          type: boolean
+          description: Whether bill guarantor feature (ALLOWBILLGUARANTOR) is enabled
+        partnersModuleEnabled:
+          type: boolean
+          description: Whether partners module (PARTNERSMODULEENABLED) is enabled
+        stockMvtOnBillSave:
+          type: boolean
+          description: Whether stock movement on bill save (STOCKMVTONBILLSAVE) is enabled
+        patientHasPartners:
+          type: boolean
+          description: Whether the requested patient has an active partner
+    BillItemGroupDTO:
+      type: object
+      description: Class representing a predefined bill item group
+      properties:
+        id:
+          type: integer
+          format: int32
+        title:
+          type: string
+          description: Group title
+        description:
+          type: string
+          description: Group description
+        total:
+          type: number
+          format: double
+          description: Precomputed group total
+        items:
+          type: array
+          description: Items belonging to the group
+          items:
+            $ref: '#/components/schemas/BillItemGroupItemDTO'
+    BillItemGroupItemDTO:
+      type: object
+      description: Class representing an item inside a bill item group
+      properties:
+        id:
+          type: integer
+          format: int32
+        priceId:
+          type: string
+          description: Price identifier (e.g. MED12)
+        description:
+          type: string
+          description: Item description
+        amount:
+          type: number
+          format: double
+          description: Unit amount
+        quantity:
+          type: integer
+          format: int32
+          description: Default quantity
+        price:
+          type: boolean
+          description: Whether this item comes from a price list
     BillDTO:
       type: object
       description: Class representing a bill
@@ -7773,6 +7944,14 @@ components:
           format: int32
           description: Lock
           example: 0
+        wardCode:
+          type: string
+          description: Ward code for stock deduction
+          example: M
+        guarantorUsername:
+          type: string
+          description: Guarantor username
+          example: admin
         list:
           type: boolean
       required:
@@ -8491,6 +8670,10 @@ components:
           type: string
           description: Item id
           example: 3
+        prescriptionId:
+          type: integer
+          format: int32
+          description: Source prescription ID (therapyID, lab code, or operationRow id)
         hashCode:
           type: integer
           format: int32
@@ -8538,6 +8721,30 @@ components:
       - billId
       - date
       - user
+    BillPrescriptionDTO:
+      type: object
+      description: Unbilled patient prescription item (therapy, lab exam, or operation)
+      properties:
+        prescriptionId:
+          type: integer
+          format: int32
+          description: Source prescription ID (therapyID, lab code, or operationRow id)
+        group:
+          type: string
+          description: "Item group: MED, EXA, or OPE"
+        itemId:
+          type: string
+          description: Item code or ID matching OH_PRICES.PRC_ITEM
+        description:
+          type: string
+          description: Human-readable item description
+        quantity:
+          type: integer
+          format: int32
+          description: Remaining quantity to bill
+        date:
+          type: string
+          description: Prescription date in ISO-8601 format
     FullBillDTO:
       type: object
       properties:
@@ -9123,6 +9330,10 @@ components:
           format: int32
           description: Lock
           example: 0
+        variable:
+          type: boolean
+          description: Whether the price is variable and entered at billing time
+          example: false
         editable:
           type: boolean
           readOnly: true

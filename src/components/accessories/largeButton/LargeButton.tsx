@@ -13,8 +13,8 @@ const LargeButton: FunctionComponent<IProps> = ({
 }) => {
 	return (
 		<Button
-			{...props}
 			data-cy="large-button"
+			{...props}
 			className={`largeButton ${className}`}
 			variant={variant}
 			onClick={handleClick ?? onClick}
