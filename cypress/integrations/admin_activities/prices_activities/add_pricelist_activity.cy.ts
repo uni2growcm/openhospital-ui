@@ -4,9 +4,6 @@ import { permissionList } from '../../../../src/mocks/fixtures/permissionList';
 
 const PRICE_LISTS_PATH = '/admin/prices/lists';
 
-// Same as cy.authenticate(), plus forcing the i18next-browser-languagedetector
-// localStorage key to English in the SAME onBeforeLoad (see accounting_payments_activity.cy.ts
-// for why a separate cy.reload() after cy.authenticate() doesn't work reliably).
 const visitEn = (path: string) => {
 	cy.visit(path, {
 		onBeforeLoad(w) {

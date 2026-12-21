@@ -4,9 +4,6 @@ import { permissionList } from '../../../../src/mocks/fixtures/permissionList';
 
 const PRICE_BROWSER_PATH = '/admin/prices';
 
-// Same as cy.authenticate(), plus forcing the i18next-browser-languagedetector
-// localStorage key to English in the SAME onBeforeLoad (see accounting_payments_activity.cy.ts
-// for why a separate cy.reload() after cy.authenticate() doesn't work reliably).
 const visitEn = (path: string) => {
 	cy.visit(path, {
 		onBeforeLoad(w) {
@@ -47,8 +44,6 @@ describe('Price Browser Activity specs', () => {
 		cy.dataCy('save-prices').click();
 		cy.dataCy('dialog-info').contains('Prices have been saved successfully!');
 		cy.dataCy('approve-dialog').click();
-		// Wait for the dialog's close animation to finish so it can't cover the
-		// next test's first click (MUI Dialog fades out over ~225ms).
 		cy.dataCy('dialog-info').should('not.exist');
 	});
 
@@ -64,8 +59,6 @@ describe('Price Browser Activity specs', () => {
 
 	it('should duplicate a price list by factor', () => {
 		cy.dataCy('duplicate-pricelist').first().click();
-		// The duplicate dialog's buttons have no data-cy; Cancel is first, Ok is last
-		// in DialogActions (see PricesTable.tsx).
 		cy.get('.MuiDialog-container .MuiDialogActions-root button').last().click();
 		cy.dataCy('dialog-info').contains(
 			'The price list has been duplicated successfully!',

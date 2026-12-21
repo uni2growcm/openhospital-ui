@@ -99,8 +99,7 @@ export const FilterButton = ({ field, onChange }: IOwnProps) => {
 			? (get(formik.errors, fieldName) as string)
 			: '';
 	};
-
-	// biome-ignore lint/correctness/useExhaustiveDependencies: debounce must restart only when the form values change, not when formik's recreated-every-render submitForm identity changes
+  
 	useEffect(() => {
 		const submit = setTimeout(() => {
 			formik.submitForm();
