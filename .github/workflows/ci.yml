@@ -11,7 +11,26 @@ jobs:
     runs-on: ubuntu-latest
 
     steps:
-      - uses: actions/checkout@v1
+      - uses: actions/checkout@v4
+      - name: Cache OpenAPI Generator JAR
+        id: cache-openapi-jar
+        uses: actions/cache@v4
+        with:
+          path: ~/.openapi-generator-cli
+          key: openapi-generator-cli-${{ hashFiles('openapitools.json') }}
+      - name: Download OpenAPI Generator JAR
+        if: steps.cache-openapi-jar.outputs.cache-hit != 'true'
+        run: |
+          VERSION=$(node -p "require('./openapitools.json')['generator-cli'].version")
+          mkdir -p ~/.openapi-generator-cli
+          JAR_PATH="$HOME/.openapi-generator-cli/${VERSION}.jar"
+          TMP_PATH="${JAR_PATH}.tmp"
+          (curl -fsSL --retry 5 --retry-delay 5 --retry-all-errors \
+            "https://maven-central.storage-download.googleapis.com/maven2/org/openapitools/openapi-generator-cli/${VERSION}/openapi-generator-cli-${VERSION}.jar" \
+            -o "$TMP_PATH" || \
+          curl -fsSL --retry 5 --retry-delay 5 --retry-all-errors \
+            "https://repo1.maven.org/maven2/org/openapitools/openapi-generator-cli/${VERSION}/openapi-generator-cli-${VERSION}.jar" \
+            -o "$TMP_PATH") && mv "$TMP_PATH" "$JAR_PATH"
       - name: Installing...
         run: npm i
       - name: Building...
@@ -23,7 +42,26 @@ jobs:
     runs-on: ubuntu-latest
 
     steps:
-      - uses: actions/checkout@v1
+      - uses: actions/checkout@v4
+      - name: Cache OpenAPI Generator JAR
+        id: cache-openapi-jar
+        uses: actions/cache@v4
+        with:
+          path: ~/.openapi-generator-cli
+          key: openapi-generator-cli-${{ hashFiles('openapitools.json') }}
+      - name: Download OpenAPI Generator JAR
+        if: steps.cache-openapi-jar.outputs.cache-hit != 'true'
+        run: |
+          VERSION=$(node -p "require('./openapitools.json')['generator-cli'].version")
+          mkdir -p ~/.openapi-generator-cli
+          JAR_PATH="$HOME/.openapi-generator-cli/${VERSION}.jar"
+          TMP_PATH="${JAR_PATH}.tmp"
+          (curl -fsSL --retry 5 --retry-delay 5 --retry-all-errors \
+            "https://maven-central.storage-download.googleapis.com/maven2/org/openapitools/openapi-generator-cli/${VERSION}/openapi-generator-cli-${VERSION}.jar" \
+            -o "$TMP_PATH" || \
+          curl -fsSL --retry 5 --retry-delay 5 --retry-all-errors \
+            "https://repo1.maven.org/maven2/org/openapitools/openapi-generator-cli/${VERSION}/openapi-generator-cli-${VERSION}.jar" \
+            -o "$TMP_PATH") && mv "$TMP_PATH" "$JAR_PATH"
       - name: Installing...
         run: npm i
       - name: Testing...
@@ -33,7 +71,26 @@ jobs:
     runs-on: ubuntu-latest
 
     steps:
-      - uses: actions/checkout@v1
+      - uses: actions/checkout@v4
+      - name: Cache OpenAPI Generator JAR
+        id: cache-openapi-jar
+        uses: actions/cache@v4
+        with:
+          path: ~/.openapi-generator-cli
+          key: openapi-generator-cli-${{ hashFiles('openapitools.json') }}
+      - name: Download OpenAPI Generator JAR
+        if: steps.cache-openapi-jar.outputs.cache-hit != 'true'
+        run: |
+          VERSION=$(node -p "require('./openapitools.json')['generator-cli'].version")
+          mkdir -p ~/.openapi-generator-cli
+          JAR_PATH="$HOME/.openapi-generator-cli/${VERSION}.jar"
+          TMP_PATH="${JAR_PATH}.tmp"
+          (curl -fsSL --retry 5 --retry-delay 5 --retry-all-errors \
+            "https://maven-central.storage-download.googleapis.com/maven2/org/openapitools/openapi-generator-cli/${VERSION}/openapi-generator-cli-${VERSION}.jar" \
+            -o "$TMP_PATH" || \
+          curl -fsSL --retry 5 --retry-delay 5 --retry-all-errors \
+            "https://repo1.maven.org/maven2/org/openapitools/openapi-generator-cli/${VERSION}/openapi-generator-cli-${VERSION}.jar" \
+            -o "$TMP_PATH") && mv "$TMP_PATH" "$JAR_PATH"
       - name: Installing...
         run: npm i
       - name: Type Checking...
@@ -43,7 +100,26 @@ jobs:
     runs-on: ubuntu-latest
 
     steps:
-      - uses: actions/checkout@v1
+      - uses: actions/checkout@v4
+      - name: Cache OpenAPI Generator JAR
+        id: cache-openapi-jar
+        uses: actions/cache@v4
+        with:
+          path: ~/.openapi-generator-cli
+          key: openapi-generator-cli-${{ hashFiles('openapitools.json') }}
+      - name: Download OpenAPI Generator JAR
+        if: steps.cache-openapi-jar.outputs.cache-hit != 'true'
+        run: |
+          VERSION=$(node -p "require('./openapitools.json')['generator-cli'].version")
+          mkdir -p ~/.openapi-generator-cli
+          JAR_PATH="$HOME/.openapi-generator-cli/${VERSION}.jar"
+          TMP_PATH="${JAR_PATH}.tmp"
+          (curl -fsSL --retry 5 --retry-delay 5 --retry-all-errors \
+            "https://maven-central.storage-download.googleapis.com/maven2/org/openapitools/openapi-generator-cli/${VERSION}/openapi-generator-cli-${VERSION}.jar" \
+            -o "$TMP_PATH" || \
+          curl -fsSL --retry 5 --retry-delay 5 --retry-all-errors \
+            "https://repo1.maven.org/maven2/org/openapitools/openapi-generator-cli/${VERSION}/openapi-generator-cli-${VERSION}.jar" \
+            -o "$TMP_PATH") && mv "$TMP_PATH" "$JAR_PATH"
       - name: Installing...
         run: npm i
       - name: Linting...
@@ -54,6 +130,25 @@ jobs:
 
     steps:
       - uses: actions/checkout@v4
+      - name: Cache OpenAPI Generator JAR
+        id: cache-openapi-jar
+        uses: actions/cache@v4
+        with:
+          path: ~/.openapi-generator-cli
+          key: openapi-generator-cli-${{ hashFiles('openapitools.json') }}
+      - name: Download OpenAPI Generator JAR
+        if: steps.cache-openapi-jar.outputs.cache-hit != 'true'
+        run: |
+          VERSION=$(node -p "require('./openapitools.json')['generator-cli'].version")
+          mkdir -p ~/.openapi-generator-cli
+          JAR_PATH="$HOME/.openapi-generator-cli/${VERSION}.jar"
+          TMP_PATH="${JAR_PATH}.tmp"
+          (curl -fsSL --retry 5 --retry-delay 5 --retry-all-errors \
+            "https://maven-central.storage-download.googleapis.com/maven2/org/openapitools/openapi-generator-cli/${VERSION}/openapi-generator-cli-${VERSION}.jar" \
+            -o "$TMP_PATH" || \
+          curl -fsSL --retry 5 --retry-delay 5 --retry-all-errors \
+            "https://repo1.maven.org/maven2/org/openapitools/openapi-generator-cli/${VERSION}/openapi-generator-cli-${VERSION}.jar" \
+            -o "$TMP_PATH") && mv "$TMP_PATH" "$JAR_PATH"
       # https://github.com/cypress-io/github-action
       - name: Cypress run
         uses: cypress-io/github-action@v6
