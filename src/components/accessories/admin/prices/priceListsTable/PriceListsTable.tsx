@@ -26,7 +26,7 @@ import ConfirmationDialog from '../../../confirmationDialog/ConfirmationDialog';
 import InfoBox from '../../../infoBox/InfoBox';
 import type { TFilterField } from '../../../table/filter/types';
 import Table from '../../../table/Table';
-import classes from './PricesTable.module.scss';
+import classes from './PriceListsTable.module.scss';
 
 interface IOwnProps {
 	onEdit: (row: any) => void;
@@ -34,7 +34,11 @@ interface IOwnProps {
 	headerActions?: ReactNode;
 }
 
-export const PricesTable = ({ onEdit, onDelete, headerActions }: IOwnProps) => {
+export const PriceListsTable = ({
+	onEdit,
+	onDelete,
+	headerActions,
+}: IOwnProps) => {
 	const dispatch = useAppDispatch();
 	const { t } = useTranslation();
 	const infoBoxRef = useRef<HTMLDivElement>(null);
@@ -208,14 +212,19 @@ export const PricesTable = ({ onEdit, onDelete, headerActions }: IOwnProps) => {
 									}}
 									handleSecondaryButtonClick={() => ({})}
 								/>
-								<Dialog open={!!duplicateRow} onClose={closeDuplicateDialog}>
+								<Dialog
+									open={!!duplicateRow}
+									onClose={closeDuplicateDialog}
+									fullWidth
+									maxWidth="xs"
+								>
 									<DialogTitle>{t('pricelist.duplicateTitle')}</DialogTitle>
 									<DialogContent
 										sx={{
 											display: 'flex',
 											flexDirection: 'column',
 											gap: 2,
-											minWidth: 280,
+											pt: '8px !important',
 										}}
 									>
 										<TextField

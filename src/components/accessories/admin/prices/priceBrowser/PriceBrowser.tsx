@@ -312,8 +312,13 @@ export const PriceBrowser = () => {
 							value={currentTab}
 							onChange={(_event, newValue) => setCurrentTab(newValue)}
 							aria-label="price-categories"
-							variant="scrollable"
-							scrollButtons="auto"
+							variant="standard"
+							sx={{
+								flexWrap: 'wrap',
+								'& .MuiTabs-flexContainer': {
+									flexWrap: 'wrap',
+								},
+							}}
 						>
 							<Tab label={t('pricelist.all')} value="all" />
 							{CATEGORIES.map((category) => (

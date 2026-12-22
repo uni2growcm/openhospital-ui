@@ -45,7 +45,10 @@
 
     &.halfWidth {
       width: 50%;
-      @include susy-media($smartphone) {
+      @include susy-media($tablet_port) {
+        width: 100%;
+      }
+      @include susy-media($medium-down) {
         width: 100%;
       }
     }
@@ -80,6 +83,8 @@
 
   .priceListForm__buttonSet {
     display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
     margin-top: 25px;
     padding: 0px 15px;
     flex-direction: row-reverse;

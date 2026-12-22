@@ -13,7 +13,7 @@ import {
 } from '../../../../state/prices';
 import Button from '../../button/Button';
 import classes from './Prices.module.scss';
-import PricesTable from './pricesTable';
+import PriceListsTable from './priceListsTable';
 
 export const Prices = () => {
 	const navigate = useNavigate();
@@ -42,7 +42,7 @@ export const Prices = () => {
 	return (
 		<AdminActivityContent title={t('nav.prices')}>
 			<div className={classes.prices} data-cy="prices-table">
-				<PricesTable
+				<PriceListsTable
 					onEdit={handleEdit}
 					onDelete={handleDelete}
 					headerActions={
