@@ -17,6 +17,12 @@ export const priceSlice = createSlice({
 		deletePriceListReset: (state) => {
 			state.deletePriceList = initial.deletePriceList;
 		},
+		updatePricesReset: (state) => {
+			state.updatePrices = initial.updatePrices;
+		},
+		copyPriceListReset: (state) => {
+			state.copyPriceList = initial.copyPriceList;
+		},
 	},
 	extraReducers: (builder) =>
 		builder
@@ -43,6 +49,18 @@ export const priceSlice = createSlice({
 			})
 			.addCase(thunks.getPriceLists.rejected, (state, action) => {
 				state.getPriceLists = ApiResponse.error(action.payload);
+			})
+			// Get Prices Others
+			.addCase(thunks.getPricesOthers.pending, (state) => {
+				state.getPricesOthers = ApiResponse.loading();
+			})
+			.addCase(thunks.getPricesOthers.fulfilled, (state, action) => {
+				state.getPricesOthers = isEmpty(action.payload)
+					? ApiResponse.empty()
+					: ApiResponse.value(action.payload);
+			})
+			.addCase(thunks.getPricesOthers.rejected, (state, action) => {
+				state.getPricesOthers = ApiResponse.error(action.payload);
 			})
 			// Create Price List
 			.addCase(thunks.createPriceList.pending, (state) => {
@@ -73,6 +91,26 @@ export const priceSlice = createSlice({
 			})
 			.addCase(thunks.deletePriceList.rejected, (state, action) => {
 				state.deletePriceList = ApiResponse.error(action.payload);
+			})
+			// Update Prices
+			.addCase(thunks.updatePrices.pending, (state) => {
+				state.updatePrices = ApiResponse.loading();
+			})
+			.addCase(thunks.updatePrices.fulfilled, (state, action) => {
+				state.updatePrices = ApiResponse.value(action.payload);
+			})
+			.addCase(thunks.updatePrices.rejected, (state, action) => {
+				state.updatePrices = ApiResponse.error(action.payload);
+			})
+			// Copy Price List
+			.addCase(thunks.copyPriceList.pending, (state) => {
+				state.copyPriceList = ApiResponse.loading();
+			})
+			.addCase(thunks.copyPriceList.fulfilled, (state, action) => {
+				state.copyPriceList = ApiResponse.value(action.payload);
+			})
+			.addCase(thunks.copyPriceList.rejected, (state, action) => {
+				state.copyPriceList = ApiResponse.error(action.payload);
 			}),
 });
 
@@ -80,4 +118,6 @@ export const {
 	createPriceListReset,
 	updatePriceListReset,
 	deletePriceListReset,
+	updatePricesReset,
+	copyPriceListReset,
 } = priceSlice.actions;

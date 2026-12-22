@@ -9,7 +9,7 @@ info:
     url: https://github.com/informatici/openhospital-api?tab=GPL-3.0-1-ov-file#readme
   version: 0.1.0
 servers:
-- url: http://localhost
+- url: http://localhost:8080
 security:
 - bearerAuth: []
 tags:
@@ -628,6 +628,35 @@ paths:
         schema:
           type: integer
           format: int32
+      responses:
+        "200":
+          description: OK
+          content:
+            application/json:
+              schema:
+                type: boolean
+      security:
+      - bearerAuth: []
+  /pricelists/{id}/prices:
+    put:
+      tags:
+      - Price Lists
+      operationId: updatePrices
+      parameters:
+      - name: id
+        in: path
+        required: true
+        schema:
+          type: integer
+          format: int32
+      requestBody:
+        content:
+          application/json:
+            schema:
+              type: array
+              items:
+                $ref: "#/components/schemas/PriceDTO"
+        required: true
       responses:
         "200":
           description: OK
@@ -9118,6 +9147,7 @@ components:
           format: double
           description: Price
           example: 1500
+          minimum: 0.0
         lock:
           type: integer
           format: int32
@@ -9130,6 +9160,8 @@ components:
           type: integer
           format: int32
           readOnly: true
+        variable:
+          type: boolean
       required:
       - description
       - group

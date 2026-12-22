@@ -1,0 +1,60 @@
+@import "../../../../../styles/variables";
+@import "../../../../../../node_modules/susy/sass/susy";
+
+.priceBrowser {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+
+  .header {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-bottom: 16px;
+
+    @include susy-media($smartphone_small) {
+      button {
+        width: 100%;
+      }
+    }
+  }
+
+  .selectRow {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    flex-wrap: wrap;
+    margin-bottom: 16px;
+    width: 50%;
+
+    @include susy-media($tablet_port) {
+      width: 100%;
+    }
+
+    @include susy-media($medium-down) {
+      width: 100%;
+    }
+  }
+
+  .categories {
+    display: grid;
+    gap: 12px;
+    margin-top: 12px;
+  }
+
+  .actions {
+    display: flex;
+    justify-content: flex-end;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-top: 20px;
+
+    @include susy-media($smartphone_small) {
+      button {
+        width: 100%;
+      }
+    }
+  }
+}

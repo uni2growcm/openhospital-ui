@@ -99,15 +99,14 @@ export const FilterButton = ({ field, onChange }: IOwnProps) => {
 			? (get(formik.errors, fieldName) as string)
 			: '';
 	};
-
+  
 	useEffect(() => {
 		const submit = setTimeout(() => {
 			formik.submitForm();
 		}, 250);
 
-		return () => clearInterval(submit);
-		// eslint-disable-next-line react-hooks/exhaustive-deps
-	}, [formik.submitForm]);
+		return () => clearTimeout(submit);
+	}, [formik.values]);
 
 	return (
 		<div>
